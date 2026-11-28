@@ -2,7 +2,7 @@
   "manual": "Keyword Reference Manual",
   "version": "2026.11",
   "generated": "2026-11-04",
-  "document_count": 986,
+  "document_count": 985,
   "documents": [
     {
       "path": "01-keyword-usage-and-syntax/complex-can-code.md",
@@ -79,19 +79,6 @@
         "zh-CN": {
           "path": "02-keywords/01-system/01-status/AllStat.zh.md",
           "sha256": "305b9779715c5ee2145b2d47eee49d981e0c0306a5f7797e7226ef403b4aeea5"
-        }
-      }
-    },
-    {
-      "path": "02-keywords/01-system/01-status/DebugData.md",
-      "keyword": "DebugData",
-      "last_updated": "2026-05-28",
-      "doc_revision": "2026.06",
-      "sha256": "b89b403430342153ba03cb24f03d8527821bca15323aa9ff08fdecc498573669",
-      "variants": {
-        "zh-CN": {
-          "path": "02-keywords/01-system/01-status/DebugData.zh.md",
-          "sha256": "6fbc368610f59db677d54ae1bb0fb4ec2507d9b899349e9f33768623db644f34"
         }
       }
     },
@@ -295,11 +282,11 @@
       "keyword": "RNDDebug",
       "last_updated": "2026-05-28",
       "doc_revision": "2026.06",
-      "sha256": "994ed5242c8b3d7c2ef0051692fa2b597e67b6cf878aab994ed8652524cf7524",
+      "sha256": "b7c67c9ccf8a20c5219a74db8871d7b39f096f5f758d383c348de6855cb1e04f",
       "variants": {
         "zh-CN": {
           "path": "02-keywords/01-system/02-operation/RNDDebug.zh.md",
-          "sha256": "10333b4b461b8f5024f4898850b01c7a567287abade715da09e09ddef2a158e9"
+          "sha256": "1f60b215ac9a8a4bdd103e096bb50d88e23eb9152ec6f45ccb7da4d8f6a9b327"
         }
       }
     },
