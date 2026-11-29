@@ -22,7 +22,7 @@ attributes:
   scaling: 1.0
   implemented: final
 overrides: {}
-last_updated: '2026-11-01'
+last_updated: '2026-11-29'
 doc_revision: '2026.11'
 ---
 # EventOn
@@ -33,7 +33,7 @@ Arms event generation; loads the first compare position and is mutually exclusiv
 
 `EventOn = 1` arms the position-compare engine: the controller loads the first compare position (according to [EventType](EventType.md)) and starts watching the feedback position so an output pulse is fired each time a configured compare position is crossed. It should be set while the axis is at a position before the first requested event (smaller than [EventBegPos](EventBegPos.md) when moving in the positive direction) to prevent unexpected behavior.
 
-Arming is a `0 → 1` edge: writing `EventOn = 1` while it is already `1` does not restart the sequence. The finite by-gap validation below still runs on that write; if it fails, the command returns error 14 and preserves the current `EventOn` value. On firmware providing [EventLoad](EventLoad.md), `EventOn = 1` with `EventType = 3` is instead refused with error 151 unless the prepared table is Ready, including a repeated `EventOn = 1` during a run; the current `EventOn` value is preserved. Disarm before changing the window or gap. The `0 → 1` transition resets [EventCntr](EventCntr.md) to `0` (and, on standalone products, clears the position-capture enable since the two functions share the same pin).
+Arming is a `0 → 1` edge: writing `EventOn = 1` while it is already `1` does not restart the sequence. The finite by-gap validation below still runs on that write; if it fails, the command returns error 14 and preserves the current `EventOn` value. On firmware providing [EventLoad](EventLoad.md), `EventOn = 1` with `EventType = 3` is instead refused with error 151 unless the prepared table is Ready, including a repeated `EventOn = 1` during a run; the current `EventOn` value is preserved. Disarm before changing the window or gap. Outside prepared table mode, the `0 → 1` transition resets [EventCntr](EventCntr.md) to `0` (and, on standalone products, clears the position-capture enable since the two functions share the same pin).
 
 ## How it works
 
@@ -54,7 +54,7 @@ The first compare position is reported in [EventNextPos](EventNextPos.md).
 
 ### Per-cycle compare → fire → advance
 
-Once armed, each control cycle the engine compares the feedback position against [EventNextPos](EventNextPos.md). When the position reaches the compare point in the expected direction, the output pulse is fired, [EventCntr](EventCntr.md) increments, and the next compare position is prepared:
+For the single-event, fixed-gap and software-table modes, each control cycle the engine compares the feedback position against [EventNextPos](EventNextPos.md). When the position reaches the compare point in the expected direction, the output pulse is fired, the event is counted, and the next compare position is prepared:
 
 - **Single event** — generation stops; `EventOn` returns to `0`.
 - **By gap** — the compare point advances by [EventGap](EventGap.md). Generation continues until the point passes [EventEndPos](EventEndPos.md), then stops and `EventOn` returns to `0` (unless continuous operation is forced by [EventAlwaysOn](EventAlwaysOn.md)).
@@ -97,6 +97,6 @@ AEventOn            ; query the current state
 
 - [EventType](EventType.md) — determines which position is loaded first
 - [EventNextPos](EventNextPos.md) — reports the next compare position while armed
-- [EventCntr](EventCntr.md) — reset to 0 on the 0 → 1 arming edge
+- [EventCntr](EventCntr.md) — when the pulse count resets and updates
 - [EventAlwaysOn](EventAlwaysOn.md) — forces continuous (endless) by-gap generation
 - [LockEn](../03-encoder/03-event-based-feedback-logging/LockEn-AuxLockEn.md) — position capture; shares the same pin on standalone products

@@ -1,6 +1,6 @@
 ---
 keyword: EventCntr
-summary: Counts events generated since the last EventOn; resettable by the user.
+summary: Reports the event pulse count for the axis.
 availability:
 - controller
 - ci-master
@@ -22,31 +22,21 @@ attributes:
   scaling: 1.0
   implemented: final
 overrides: {}
-last_updated: '2026-05-28'
-doc_revision: '2026.06'
+last_updated: '2026-11-29'
+doc_revision: '2026.11'
 ---
 # EventCntr
 
-Counts events generated since the last EventOn; resettable by the user.
+Reports the event pulse count for the axis.
 
-## Overview
+## When to read the count
 
-`EventCntr` counts the events that have occurred since the last time [EventOn](EventOn.md) was armed. Use it to confirm how many event pulses were produced during a move or to verify expected event coverage against the configured table or range.
+On a Central-i incremental-encoder axis in fixed-gap mode ([EventType](EventType.md) = 1), the controller refreshes the count after an event indication. The reading can lag behind the pulses.
 
-## How it works
+In hardware-buffered table mode (EventType = 3) using [EventLoad](EventLoad.md), preparing the table resets the count to zero. Repeated reads of `EventCntr` during the run still return zero, even after pulses have fired. When the remote signals the end of the table, the controller reads the final count and checks it against the number of selected entries. Wait for [EventStatus](EventStatus.md) to show Complete (bit 3) with Fault (bit 4) clear, then read the final count.
 
-The controller increments `EventCntr` by one each time the event output fires — that is, on every position crossing that produces a pulse (including the final event of a single-event or table sequence). The counter is reset to `0` on the [EventOn](EventOn.md) `0 → 1` arming edge, so each armed run starts the count from zero. The user may also reset it at any time by writing `0`.
-
-Because it is incremented per fired pulse, `EventCntr` is the reliable way to confirm short events that may be too brief to observe through [EventLoopback](EventLoopback.md).
-
-## Examples
+Other modes normally reset the count when [EventOn](EventOn.md) changes from 0 to 1. You can also write 0 to reset it. The drive rejects counter writes while it owns a prepared table job.
 
 ```text
-AEventCntr          ; read the number of events since the last EventOn
-AEventCntr=0         ; reset the counter
+AEventCntr
 ```
-
-## See also
-
-- [EventOn](EventOn.md) — toggling it resets this counter
-- [EventNextPos](EventNextPos.md) — position of the next event to be generated

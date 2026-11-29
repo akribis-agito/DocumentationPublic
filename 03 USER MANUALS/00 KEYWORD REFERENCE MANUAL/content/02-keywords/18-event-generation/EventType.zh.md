@@ -22,7 +22,7 @@ attributes:
   scaling: 1.0
   implemented: final
 overrides: {}
-last_updated: '2026-11-01'
+last_updated: '2026-11-29'
 doc_revision: '2026.11'
 language: zh-CN
 ---
@@ -54,7 +54,7 @@ language: zh-CN
 
 ### AGM800 与 AGM800-EC 原有引擎硬件表
 
-在提供 [EventLoad](EventLoad.md) 的固件中，模式 3 在使能前完整加载所选范围，最多 2048 行。[EventTblMode](EventTblMode.md) 可选择所有行使用首个所选行的脉冲与输出设置，或使用解析后的逐行设置。每次运行都必须重新加载。FPGA 自主推进，不为每个事件离线读取计数或下一位置。`EventCntr` 在完成时刷新一次；需要中间值时，应显式查询。
+在提供 [EventLoad](EventLoad.md) 的固件中，模式 3 在使能前完整加载所选范围，最多 2048 行。[EventTblMode](EventTblMode.md) 可选择所有行使用首个所选行的脉冲与输出设置，或使用解析后的逐行设置。每次运行都必须重新加载。FPGA 自主推进，不为每个事件离线读取计数或下一位置。表运行期间读取 [EventCntr](EventCntr.zh.md) 仍返回 0。Complete 置位后可读取最终计数。
 
 模式 3 将通常用于 1/T 的状态位用于事件表的故障与运行结束状态，公开的 `Vel[4]` 为零。此模式不能使用 1/T；切换到其他模式后，须取得新的计时数据才能恢复。锁存捕获仍可按其正常配置使用。
 

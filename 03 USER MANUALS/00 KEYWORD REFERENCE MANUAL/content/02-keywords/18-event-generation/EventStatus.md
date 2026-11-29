@@ -21,7 +21,7 @@ attributes:
   scaling: 1.0
   implemented: final
 overrides: {}
-last_updated: '2026-11-01'
+last_updated: '2026-11-29'
 doc_revision: '2026.11'
 ---
 # EventStatus
@@ -36,7 +36,7 @@ Read-only scalar flags for the AGM800 and AGM800-EC original-engine preload (`Ev
 | 3 | 8 | Complete: the run has completed. |
 | 4 | 16 | Fault: the load or run failed; stop and explicitly reload. |
 
-Loading is local firmware state. Ready is set by the firmware when a single read-back at the end of the load confirms that the hardware accepted the complete table. A hardware fault and the end of a run are detected from the normal cyclic hardware status; automatic per-event offline counter/next-position reads are not needed. `EventCntr` is refreshed once after completion. Use an explicit inquiry if an intermediate count is needed.
+Loading is local firmware state. Ready is set by the firmware when a single read-back at the end of the load confirms that the hardware accepted the complete table. A hardware fault and the end of a run are detected from the normal cyclic hardware status; automatic per-event offline counter/next-position reads are not needed. During the run, [EventCntr](EventCntr.md) reads zero. Read the final count once EventStatus shows Complete.
 
 Issue [EventLoad](EventLoad.md) after configuration, wait until Ready is set and Fault is clear, then arm with `EventOn=1`. `EventOn=0` stops/cancels and discards the job. Reconnect never resumes it. Relevant edits invalidate readiness and are refused during active operation. No error acknowledgement command is required.
 

@@ -21,7 +21,7 @@ attributes:
   scaling: 1.0
   implemented: final
 overrides: {}
-last_updated: '2026-11-01'
+last_updated: '2026-11-29'
 doc_revision: '2026.11'
 language: zh-CN
 ---
@@ -37,7 +37,7 @@ language: zh-CN
 | 3 | 8 | Complete：本次运行已完成。 |
 | 4 | 16 | Fault：加载或运行失败；停止后须显式重新加载。 |
 
-Loading 是固件本地状态。Ready 由固件在加载结束时进行一次读回、确认硬件已接受完整的表后置位。硬件故障及运行结束通过正常的硬件周期状态检测，无需为每个事件自动离线读取计数或下一位置。`EventCntr` 在完成后刷新一次；需要中间计数时可显式查询。
+Loading 是固件本地状态。Ready 由固件在加载结束时进行一次读回、确认硬件已接受完整的表后置位。硬件故障及运行结束通过正常的硬件周期状态检测，无需为每个事件自动离线读取计数或下一位置。表运行期间读取 [EventCntr](EventCntr.zh.md) 仍返回 0。Complete 置位后可读取最终计数。
 
 配置完成后执行 [EventLoad](EventLoad.md)，等待 Ready 为 1 且 Fault 为 0，再用 `EventOn=1` 使能。`EventOn=0` 停止或取消并丢弃任务。重连不会恢复运行。相关修改会使就绪状态失效，运行期间不允许修改。无需错误确认命令。
 

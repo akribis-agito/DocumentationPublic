@@ -22,7 +22,7 @@ attributes:
   scaling: 1.0
   implemented: final
 overrides: {}
-last_updated: '2026-11-01'
+last_updated: '2026-11-29'
 doc_revision: '2026.11'
 language: zh-CN
 ---
@@ -34,7 +34,7 @@ language: zh-CN
 
 `EventOn = 1` 使能位置比较引擎：控制器加载第一个比较位置（根据 [EventType](EventType.md)），并开始监测反馈位置，每当跨越一个已配置的比较位置时触发输出脉冲。应在轴位于第一个请求事件之前的位置时设置（正向运动时小于 [EventBegPos](EventBegPos.md)），以防止意外行为。
 
-使能为 `0 → 1` 边沿触发：在已为 `1` 时写入 `EventOn = 1` 不会重新启动序列。该写入仍会执行下述有限按间隔配置检查；检查失败时，命令返回错误 14，并保留当前 `EventOn` 值。在提供 [EventLoad](EventLoad.md) 的固件上，`EventType = 3` 时若已准备的表未处于 Ready 状态，`EventOn = 1` 将改为返回错误 151 而被拒绝（运行期间再次写入 `EventOn = 1` 亦然），并保留当前 `EventOn` 值。更改窗口或间隔前，请先禁用事件生成。`0 → 1` 跳变会将 [EventCntr](EventCntr.md) 复位为 `0`（在独立产品上，还会清除位置捕获使能，因为两者共用同一引脚）。
+使能为 `0 → 1` 边沿触发：在已为 `1` 时写入 `EventOn = 1` 不会重新启动序列。该写入仍会执行下述有限按间隔配置检查；检查失败时，命令返回错误 14，并保留当前 `EventOn` 值。在提供 [EventLoad](EventLoad.md) 的固件上，`EventType = 3` 时若已准备的表未处于 Ready 状态，`EventOn = 1` 将改为返回错误 151 而被拒绝（运行期间再次写入 `EventOn = 1` 亦然），并保留当前 `EventOn` 值。更改窗口或间隔前，请先禁用事件生成。除预加载表模式外，`0 → 1` 跳变会将 [EventCntr](EventCntr.md) 复位为 `0`（在独立产品上，还会清除位置捕获使能，因为两者共用同一引脚）。
 
 ## 工作原理
 
@@ -55,7 +55,7 @@ language: zh-CN
 
 ### 每周期比较 → 触发 → 推进
 
-使能后，引擎在每个控制周期将反馈位置与 [EventNextPos](EventNextPos.md) 进行比较。当位置在预期方向上到达比较点时，触发输出脉冲，[EventCntr](EventCntr.md) 递增，并准备下一个比较位置：
+对于单事件、固定间隔和软件表模式，引擎在每个控制周期将反馈位置与 [EventNextPos](EventNextPos.md) 进行比较。当位置在预期方向上到达比较点时，触发输出脉冲，记录该事件，并准备下一个比较位置：
 
 - **单次事件** — 生成停止；`EventOn` 返回 `0`。
 - **按间隔** — 比较点按 [EventGap](EventGap.md) 推进。生成持续直至比较点越过 [EventEndPos](EventEndPos.md)，然后停止，`EventOn` 返回 `0`（除非由 [EventAlwaysOn](EventAlwaysOn.md) 强制连续运行）。
@@ -98,6 +98,6 @@ AEventOn            ; 查询当前状态
 
 - [EventType](EventType.md) — 决定首先加载的位置
 - [EventNextPos](EventNextPos.md) — 使能时报告下一个比较位置
-- [EventCntr](EventCntr.md) — 在 0 → 1 使能边沿时复位为 0
+- [EventCntr](EventCntr.md) — 脉冲计数的复位与更新时间
 - [EventAlwaysOn](EventAlwaysOn.md) — 强制连续（无限）按间隔生成
 - [LockEn](../03-encoder/03-event-based-feedback-logging/LockEn-AuxLockEn.md) — 位置捕获；在独立产品上共用同一引脚

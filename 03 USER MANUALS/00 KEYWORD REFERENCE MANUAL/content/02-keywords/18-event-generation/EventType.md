@@ -22,7 +22,7 @@ attributes:
   scaling: 1.0
   implemented: final
 overrides: {}
-last_updated: '2026-11-01'
+last_updated: '2026-11-29'
 doc_revision: '2026.11'
 ---
 # EventType
@@ -53,7 +53,7 @@ A compare match is edge-detected: exactly one output action is produced each tim
 
 ### AGM800 and AGM800-EC original-engine hardware tables
 
-On firmware providing [EventLoad](EventLoad.md), mode 3 loads the entire selected range before arming, up to 2048 rows. Use [EventTblMode](EventTblMode.md) to choose the first selected row's pulse/output settings for all rows, or resolved per-row settings. Every run requires a fresh load. The FPGA advances autonomously without per-event offline counter/next-position reads. `EventCntr` is refreshed once at completion; request an explicit inquiry if an intermediate value is needed.
+On firmware providing [EventLoad](EventLoad.md), mode 3 loads the entire selected range before arming, up to 2048 rows. Use [EventTblMode](EventTblMode.md) to choose the first selected row's pulse/output settings for all rows, or resolved per-row settings. Every run requires a fresh load. The FPGA advances autonomously without per-event offline counter/next-position reads. During the run, [EventCntr](EventCntr.md) reads zero. Read the final count once EventStatus shows Complete.
 
 In mode 3 the status bits normally used by 1/T carry the table's fault and end-of-run status, and public `Vel[4]` is zero. 1/T cannot be used in this mode; other modes resume it only after fresh timing data. Lock capture remains available subject to its normal configuration.
 

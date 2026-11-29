@@ -1,6 +1,6 @@
 ---
 keyword: EventCntr
-summary: 统计自上次 EventOn 以来生成的事件数；可由用户重置。
+summary: 报告轴的事件脉冲计数。
 availability:
 - controller
 - ci-master
@@ -22,32 +22,22 @@ attributes:
   scaling: 1.0
   implemented: final
 overrides: {}
-last_updated: '2026-05-28'
-doc_revision: '2026.06'
+last_updated: '2026-11-29'
+doc_revision: '2026.11'
 language: zh-CN
 ---
 # EventCntr
 
-统计自上次 EventOn 以来生成的事件数；可由用户重置。
+报告轴的事件脉冲计数。
 
-## 概述
+## 何时读取计数
 
-`EventCntr` 统计自上次置位 [EventOn](EventOn.md) 以来发生的事件数。使用它可确认运动过程中产生了多少事件脉冲，或验证相对于已配置的表或范围的预期事件覆盖情况。
+在 Central-i 增量编码器轴上，固定间隔模式（[EventType](EventType.zh.md) = 1）在收到事件指示后刷新计数。读数可能滞后于实际脉冲数。
 
-## 工作原理
+使用 [EventLoad](EventLoad.zh.md) 的硬件缓冲表模式（EventType = 3）在准备表时将计数清零。表运行期间，即使已经输出脉冲，反复读取 `EventCntr` 仍会得到 0。远端报告表结束后，控制器读取最终计数，并与所选表项数核对。确认 [EventStatus](EventStatus.zh.md) 的 Complete 位（位 3）已置位且 Fault 位（位 4）为零，再读取最终计数。
 
-控制器每次事件输出触发时将 `EventCntr` 加一——即在每个产生脉冲的位置越过时（包括单次事件或表序列的最后一个事件）。计数器在 [EventOn](EventOn.md) `0 → 1` 置位边沿时重置为 `0`，因此每次置位运行都从零开始计数。用户也可以随时写入 `0` 来重置它。
-
-由于它按触发脉冲递增，`EventCntr` 是确认短暂事件的可靠方式，这些事件可能太短暂而无法通过 [EventLoopback](EventLoopback.md) 观测。
-
-## 示例
+其他模式通常在 [EventOn](EventOn.zh.md) 从 0 变为 1 时清零。可写入 0 手动清零；驱动器接管并处理硬件缓冲表期间，写入请求会被拒绝。
 
 ```text
-AEventCntr          ; read the number of events since the last EventOn
-AEventCntr=0         ; reset the counter
+AEventCntr
 ```
-
-## 另请参阅
-
-- [EventOn](EventOn.md) — 切换它将重置此计数器
-- [EventNextPos](EventNextPos.md) — 下一个将要生成的事件的位置

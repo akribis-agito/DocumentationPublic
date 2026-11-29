@@ -10329,13 +10329,13 @@
     {
       "path": "02-keywords/18-event-generation/EventCntr.md",
       "keyword": "EventCntr",
-      "last_updated": "2026-05-28",
-      "doc_revision": "2026.06",
-      "sha256": "7463486313fe09e3b719d58bddb39927704c76499342858707628240948ba397",
+      "last_updated": "2026-11-29",
+      "doc_revision": "2026.11",
+      "sha256": "b2126c06b4f6b36829e3d34b29a0569d5855c1856b6f0036fd0bb7bb593b2293",
       "variants": {
         "zh-CN": {
           "path": "02-keywords/18-event-generation/EventCntr.zh.md",
-          "sha256": "e673828587a84edf445f9e18d473da95a6fd0f1e7fd2cec9633b86f11dc4dcbb"
+          "sha256": "df2f907ac2790a15878b5038c6c55b01c4380b99d5e6bfa01ae2f896dce77904"
         }
       }
     },
@@ -10420,13 +10420,13 @@
     {
       "path": "02-keywords/18-event-generation/EventOn.md",
       "keyword": "EventOn",
-      "last_updated": "2026-11-01",
+      "last_updated": "2026-11-29",
       "doc_revision": "2026.11",
-      "sha256": "2b232cdfc3d4bdb8fae8753b0e08149f0a2ce1e0cb2e57de9b672763cce9f195",
+      "sha256": "2ebc86f678c130a23bfc38a96be8d831b496daf445ad280ffe5372e325237e11",
       "variants": {
         "zh-CN": {
           "path": "02-keywords/18-event-generation/EventOn.zh.md",
-          "sha256": "69fa2d5e76cb89c2d82879d68e9d45f6010b02cf38b35262f462da08de4a11cc"
+          "sha256": "423562c8498bbf9fc012de9e365b39e2c3fd45ae735592d79be93bd425bab556"
         }
       }
     },
@@ -10498,13 +10498,13 @@
     {
       "path": "02-keywords/18-event-generation/EventStatus.md",
       "keyword": "EventStatus",
-      "last_updated": "2026-11-01",
+      "last_updated": "2026-11-29",
       "doc_revision": "2026.11",
-      "sha256": "06a197e4159ecdaa4072188f2620441b025d650e29af235c7e38464bd9053b99",
+      "sha256": "86563d139b199b9520e7829a4b347fd0fafce3c9f550a2c5b071cc13eddddf1e",
       "variants": {
         "zh-CN": {
           "path": "02-keywords/18-event-generation/EventStatus.zh.md",
-          "sha256": "02884210f9675a0e4e60ffd554b9b94b99acb18d000d10c11561bd243483b23f"
+          "sha256": "4960e6d4127a90b4bd6864459fa486644ec77e740365afad0ce97768762b70bb"
         }
       }
     },
@@ -10628,13 +10628,13 @@
     {
       "path": "02-keywords/18-event-generation/EventType.md",
       "keyword": "EventType",
-      "last_updated": "2026-11-01",
+      "last_updated": "2026-11-29",
       "doc_revision": "2026.11",
-      "sha256": "a59eb6d004047ca6e18141d9fac1ff6230fe99c851ceb8063baf79a5d1709af6",
+      "sha256": "ad8f4b454d016642d8c8c0d662dd219a9af541a9d84faa8688085446c646b59a",
       "variants": {
         "zh-CN": {
           "path": "02-keywords/18-event-generation/EventType.zh.md",
-          "sha256": "27d0fddcd0061160460c698b3159652420ac532386f03eb05a36087eaa12c0cf"
+          "sha256": "00ea4e871ed5d79e306fe56c3c689a8c81511dfcbc3394c55cdabf4eb759bfde"
         }
       }
     },
