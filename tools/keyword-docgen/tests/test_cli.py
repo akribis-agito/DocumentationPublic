@@ -125,12 +125,13 @@ def test_append_propagates_facts_into_zh_sidecar(tmp_path):
     kw = docs / "02-keywords" / "11-control-tuning"
     (kw / "PosGain.zh.md").write_text(
         "---\nkeyword: PosGain\nlanguage: zh-CN\nsummary: 比例增益。\n---\n"
-        "# PosGain\n\n中文正文\n"
+        "# PosGain\n\n中文正文\n",
+        encoding="utf-8",
     )
 
     run_scan(docs)
 
-    zh_fm, zh_body = split_doc((kw / "PosGain.zh.md").read_text())
+    zh_fm, zh_body = split_doc((kw / "PosGain.zh.md").read_text(encoding="utf-8"))
     assert zh_fm["language"] == "zh-CN"
     assert zh_fm["summary"] == "比例增益。"          # translated, preserved
     assert zh_fm["can_code"] == 2                  # generated fact propagated

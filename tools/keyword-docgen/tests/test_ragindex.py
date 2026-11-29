@@ -121,7 +121,8 @@ def test_cli_rag_export_emits_zh_chunk(tmp_path):
     )
     (content / "02-keywords" / "PosGain.zh.md").write_text(
         "---\nkeyword: PosGain\nlanguage: zh-CN\nsummary: 译文\ncan_code: 100\n"
-        "attributes:\n  scope: axis\n---\n# PosGain\n\n中文。\n"
+        "attributes:\n  scope: axis\n---\n# PosGain\n\n中文。\n",
+        encoding="utf-8",
     )
     manifest = {"documents": [{
         "path": "02-keywords/PosGain.md", "keyword": "PosGain",
@@ -137,7 +138,7 @@ def test_cli_rag_export_emits_zh_chunk(tmp_path):
               "--manifest", str(mpath), "--out", str(out)])
     assert rc == 0
 
-    recs = [json.loads(ln) for ln in out.read_text().splitlines()]
+    recs = [json.loads(ln) for ln in out.read_text(encoding="utf-8").splitlines()]
     assert len(recs) == 2
     en = next(r for r in recs if r["id"] == "02-keywords/PosGain.md")
     zh = next(r for r in recs if r["id"] == "02-keywords/PosGain.zh.md")
@@ -167,7 +168,7 @@ def test_cli_rag_export(tmp_path):
               "--manifest", str(mpath), "--out", str(out)])
     assert rc == 0
 
-    lines = out.read_text().splitlines()
+    lines = out.read_text(encoding="utf-8").splitlines()
     assert len(lines) == 1
     rec = json.loads(lines[0])
     assert rec["keyword"] == "PosGain"

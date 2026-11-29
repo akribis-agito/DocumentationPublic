@@ -201,7 +201,8 @@ def test_stamp_corpus_adds_zh_variant_and_keeps_en_record(tmp_path):
     zh_body = "# PosGain\n\n中文正文\n"
     zh.write_text(
         "---\nkeyword: PosGain\nlanguage: zh-CN\nsummary: 译文\n"
-        "attributes:\n  range:\n  - 0\n  - 20000\n---\n" + zh_body
+        "attributes:\n  range:\n  - 0\n  - 20000\n---\n" + zh_body,
+        encoding="utf-8",
     )
     _git(tmp_path, "add", "-A")
     _git(tmp_path, "commit", "-m", "init", date="2026-05-20T10:00:00")
@@ -232,7 +233,9 @@ def test_stamp_corpus_zh_variant_does_not_disturb_en_stamp(tmp_path):
     content, pg, ag = _make_corpus(tmp_path)
     zh = pg.with_name("PosGain.zh.md")
     zh.write_text(
-        "---\nkeyword: PosGain\nlanguage: zh-CN\nsummary: 译文\n---\n中文\n")
+        "---\nkeyword: PosGain\nlanguage: zh-CN\nsummary: 译文\n---\n中文\n",
+        encoding="utf-8",
+    )
     _git(tmp_path, "add", "-A")
     _git(tmp_path, "commit", "-m", "init", date="2026-05-20T10:00:00")
 
