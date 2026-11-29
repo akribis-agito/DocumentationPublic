@@ -1,6 +1,6 @@
 ---
 keyword: CIOfflineData
-summary: Per-axis array holding the payload sent during a Central-i offline (simulation) transaction.
+summary: Request and result fields for an offline register transaction on the selected axis.
 availability:
 - controller
 - ci-master
@@ -27,39 +27,35 @@ doc_revision: '2026.06'
 ---
 # CIOfflineData
 
-Per-axis array holding the payload sent during a Central-i offline (simulation) transaction.
+Request and result fields for an offline register transaction on the selected axis.
 
-## Overview
+## AGM800 / AGM800-EC
 
-`CIOfflineData` is the per-axis request/response buffer for a single Central-i **offline** transaction — a non-cyclic "mailbox" read or write to one register inside the connected remote unit. Unlike the synchronous channel (which exchanges control data every cycle), the offline channel carries occasional, addressed messages: query the value of a remote register, or assign a value to it. You set up the buffer, call [CIOfflineSend](CIOfflineSend.md), and then read the reply back from the same array. It is saved to flash. Index `[0]` is unused; the fields are `[1]`–`[5]`.
+On AGM800 and AGM800-EC, prepare the request in [CIOfflineData](CIOfflineData.md) and execute `CIOfflineSend` on the same axis. The command uses mailbox 2 to access the remote register and waits for its own transaction to finish.
 
-## How it works
+| Index | Meaning |
+|---|---|
+| [1] | Message type (0 to read, 1 to write) |
+| [2] | Remote register address |
+| [3] | Value to write |
+| [4] | Value from the last successful read |
+| [5] | Transaction result (zero for success, otherwise a remote or local error) |
 
-| Index | Field | Meaning |
-|-------|-------|---------|
-| [1] | Message type | `0` = query (read a remote register), `1` = assignment (write a remote register) |
-| [2] | Opcode | The address of the remote register to read or write |
-| [3] | Value to assign | The value to write (used only when message type is `1`) |
-| [4] | Inquired value | The value returned by the remote (filled on a successful query) |
-| [5] | Acknowledge / error | `0` = acknowledged; any other value is the error code returned by the remote |
+Check the command reply and `CIOfflineData[5]` before using `CIOfflineData[4]`. Only a successful read updates [4]. After a failed read it still holds the previous value.
 
-[CIOfflineSend](CIOfflineSend.md) builds the outgoing offline message from elements [1]–[3], transmits it on the port's offline mailbox, waits for the reply, and writes the result into [4] (for a query) and [5] (the ack/error). The exchange is also recorded in the offline log buffers ([OfflineALog](OfflineALog.md) / [OfflineBLog](OfflineBLog.md)).
+Execute [CIOfflineSend](CIOfflineSend.md) to submit the request.
 
-This is an expert mechanism for reading or setting individual remote-unit registers directly; in normal operation the firmware itself uses the offline channel during [CIConnect](CIConnect.md) to read the remote's identity.
+## Example
 
-## Examples
+Set `ACIOfflineData[2]` to the remote register address, then query it on the same axis.
 
 ```text
-ACIOfflineData[1]=0   ; message type: query (read)
-ACIOfflineData[2]=...  ; opcode: the remote register address to read
-ACIOfflineSend         ; perform the transaction
-ACIOfflineData[4]      ; read back the value returned by the remote
-ACIOfflineData[5]      ; 0 = ok, non-zero = error code
+ACIOfflineData[1]=0
+ACIOfflineSend
+ACIOfflineData[5]   ; check the command reply and transaction result
+ACIOfflineData[4]   ; use only after a successful read
 ```
 
-## See also
+## Standalone controllers
 
-- [CIOfflineDef](CIOfflineDef.md) — offline-channel definition (frequency / filter)
-- [CIOfflineSend](CIOfflineSend.md) — transmit this transaction and capture the reply
-- [OfflineALog](OfflineALog.md) / [OfflineBLog](OfflineBLog.md) — offline message logs
-- [CISyncDef](CISyncDef.md) — the synchronous (per-cycle) channel, by contrast
+Standalone controllers access local FPGA registers directly. Set [1] to 0 or 1 for a 32-bit read or write, or 2 or 3 for a 16-bit read or write. A 16-bit read returns a signed value. Use its low 16 bits for an unsigned register. Check the command reply for the result.

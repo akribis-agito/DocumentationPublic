@@ -77,6 +77,14 @@ On AGM800 and AGM800-EC firmware implementing [EventLoad](EventLoad.md), `EventT
 `EventOn=0` stops/cancels and discards the prepared run. Reload the selected range for every run; there is no retained-window or reconnect-resume workflow. Relevant table, coordinate, source or pulse-setting changes invalidate a prepared load and are refused during an active run. Other event types retain their existing arming behavior.
 
 
+### If arming returns error 151 on AGM800 or AGM800-EC
+
+| When `EventOn=1` is refused | What to do |
+|---|---|
+| A previous event request is still awaiting a reply, or the controller is waiting for the remote to confirm that the previous sequence is disabled. | Wait for the exchange to finish, then try arming again. |
+| The remote disable operation failed, or a CNC fixed-gap event command failed and the controller could no longer disable the sequence through that channel. | Reconnect the remote before arming again. |
+| A hardware event table (`EventType=3`) is still loading, was cancelled, or its settings changed after loading. | Check [EventStatus](EventStatus.md). If loading is in progress, wait for Ready. For a cancelled or changed table, follow the [EventLoad](EventLoad.md) recovery procedure and wait for Ready before arming. |
+
 ## Examples
 
 ```text

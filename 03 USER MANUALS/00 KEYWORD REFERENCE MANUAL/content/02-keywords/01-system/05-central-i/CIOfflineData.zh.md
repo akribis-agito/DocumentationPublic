@@ -1,6 +1,6 @@
 ---
 keyword: CIOfflineData
-summary: 保存 Central-i 离线（仿真）事务期间所发送有效载荷的轴级数组。
+summary: 所选轴的离线寄存器请求和结果。
 availability:
 - controller
 - ci-master
@@ -28,39 +28,35 @@ language: zh-CN
 ---
 # CIOfflineData
 
-保存 Central-i 离线（仿真）事务期间所发送有效载荷的轴级数组。
+所选轴的离线寄存器请求和结果。
 
-## 概述
+## AGM800 / AGM800-EC
 
-`CIOfflineData` 是用于单次 Central-i **离线**事务的轴级请求/响应缓冲区——即对所连接远程单元内某个寄存器进行的非周期“信箱”读写。与同步通道（每个周期交换控制数据）不同，离线通道承载的是偶发的、带地址的消息：查询某个远程寄存器的值，或为其赋值。你先设置该缓冲区，调用 [CIOfflineSend](CIOfflineSend.md)，然后从同一数组中读回回复。它会保存至闪存。索引 `[0]` 未使用；字段为 `[1]`–`[5]`。
+在 AGM800 和 AGM800-EC 上，先将请求写入所选轴的 [CIOfflineData](CIOfflineData.zh.md)，再执行 `CIOfflineSend`。命令通过邮箱 2 访问远端寄存器，等待本次请求完成后返回。
 
-## 工作原理
+| 下标 | 含义 |
+|---|---|
+| [1] | 消息类型：0 为读取，1 为写入 |
+| [2] | 远端寄存器地址 |
+| [3] | 要写入的值 |
+| [4] | 上一次成功读取的值 |
+| [5] | 事务结果：0 为成功，非零为远端或本地错误 |
 
-| 索引 | 字段 | 含义 |
-|-------|-------|---------|
-| [1] | 消息类型 | `0` = 查询（读取远程寄存器），`1` = 赋值（写入远程寄存器） |
-| [2] | Opcode | 要读取或写入的远程寄存器地址 |
-| [3] | 待赋值的值 | 要写入的值（仅当消息类型为 `1` 时使用） |
-| [4] | 查询所得值 | 远程返回的值（查询成功时填入） |
-| [5] | 确认 / 错误 | `0` = 已确认；任何其他值为远程返回的错误码 |
+先检查命令应答和 `CIOfflineData[5]`。只有读取成功时，`CIOfflineData[4]` 才会更新。读取失败时，该字段保留上一次成功读取的值。
 
-[CIOfflineSend](CIOfflineSend.md) 由元素 [1]–[3] 构建外发的离线消息，在端口的离线信箱上发送，等待回复，并将结果写入 [4]（用于查询）和 [5]（确认/错误）。该交换过程也记录在离线日志缓冲区（[OfflineALog](OfflineALog.md) / [OfflineBLog](OfflineBLog.md)）中。
-
-这是一个直接读取或设置远程单元单个寄存器的专家级机制；在正常运行中，固件本身会在 [CIConnect](CIConnect.md) 期间使用离线通道来读取远程单元的标识。
+执行 [CIOfflineSend](CIOfflineSend.zh.md) 发送请求。
 
 ## 示例
 
+先将远端寄存器地址写入 `ACIOfflineData[2]`，再在同一轴上执行读取。
+
 ```text
-ACIOfflineData[1]=0   ; message type: query (read)
-ACIOfflineData[2]=...  ; opcode: the remote register address to read
-ACIOfflineSend         ; perform the transaction
-ACIOfflineData[4]      ; read back the value returned by the remote
-ACIOfflineData[5]      ; 0 = ok, non-zero = error code
+ACIOfflineData[1]=0
+ACIOfflineSend
+ACIOfflineData[5]   ; 检查命令应答和事务结果
+ACIOfflineData[4]   ; 仅读取成功时使用
 ```
 
-## 另请参阅
+## 独立控制器
 
-- [CIOfflineDef](CIOfflineDef.md) — 离线通道定义（频率 / 滤波器）
-- [CIOfflineSend](CIOfflineSend.md) — 发送此事务并捕获回复
-- [OfflineALog](OfflineALog.md) / [OfflineBLog](OfflineBLog.md) — 离线消息日志
-- [CISyncDef](CISyncDef.md) — 与之相对的同步（每周期）通道
+独立控制器直接访问本地 FPGA 寄存器。[1] 的取值 0、1、2、3 分别表示 32 位读、32 位写、16 位读和 16 位写。16 位读按有符号数返回。如需无符号值，取结果的低 16 位。检查命令应答以确认操作结果。

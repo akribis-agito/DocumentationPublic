@@ -41,5 +41,4 @@ Because its meaning is reserved and may differ between builds, do not rely on `R
 
 ## See also
 
-- [DebugData](../01-status/DebugData.md) — development/test scratch array
 - [DoNothing](DoNothing.md) — supported no-op for communication checks

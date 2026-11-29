@@ -42,5 +42,4 @@ language: zh-CN
 
 ## 另请参阅
 
-- [DebugData](../01-status/DebugData.md) — 开发/测试暂存数组
 - [DoNothing](DoNothing.md) — 受支持的空操作，用于通信检查
