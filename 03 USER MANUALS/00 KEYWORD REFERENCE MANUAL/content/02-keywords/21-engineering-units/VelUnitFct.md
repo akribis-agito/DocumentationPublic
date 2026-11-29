@@ -20,8 +20,8 @@ attributes:
   scaling: 1.0
   implemented: final
 overrides: {}
-last_updated: '2026-05-29'
-doc_revision: '2026.06'
+last_updated: '2026-11-29'
+doc_revision: '2026.11'
 ---
 # VelUnitFct
 
@@ -31,7 +31,7 @@ Scale factor between internal velocity units and the selected velocity engineeri
 
 `VelUnitFct` holds the floating-point scale factor that relates the controller's internal velocity units to the engineering unit you want to work in for the **velocity** quantity. The single factor applies to every keyword in the velocity unit group (see [VelUnitGrp](VelUnitGrp.md)), and the engineering unit it represents is labelled by [VelUnitUnt](VelUnitUnt.md). The factor takes effect as part of the global engineering-units feature, which is switched on per axis with [UserUnitsEn](UserUnitsEn.md).
 
-This keyword is available from central-i v5 only.
+Available on standalone controllers and Central-i masters running v5 firmware.
 
 ## How it works
 

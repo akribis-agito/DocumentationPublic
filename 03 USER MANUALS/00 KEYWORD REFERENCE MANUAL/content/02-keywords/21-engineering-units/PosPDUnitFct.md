@@ -20,8 +20,8 @@ attributes:
   scaling: 1.0
   implemented: final
 overrides: {}
-last_updated: '2026-05-29'
-doc_revision: '2026.06'
+last_updated: '2026-11-29'
+doc_revision: '2026.11'
 ---
 # PosPDUnitFct
 
@@ -41,7 +41,7 @@ The factor is stored in flash, so it persists across power cycles.
 
 Global User Units and the embedded P/D scaling [PDUsrUnits](../10-motion/06-motion-mode-pulse-and-direction-pd/PDUsrUnits.md) are mutually exclusive on the same axis. Use one or the other for the P/D position; enabling both raises a conflict when an affected keyword is accessed.
 
-This keyword is available from v5 (central-i) only.
+Available on standalone controllers and Central-i masters running v5 firmware.
 
 ## Examples
 

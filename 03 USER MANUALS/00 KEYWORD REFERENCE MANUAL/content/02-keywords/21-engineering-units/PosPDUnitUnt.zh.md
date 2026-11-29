@@ -22,8 +22,8 @@ attributes:
   scaling: 1.0
   implemented: final
 overrides: {}
-last_updated: '2026-05-29'
-doc_revision: '2026.06'
+last_updated: '2026-11-29'
+doc_revision: '2026.11'
 language: zh-CN
 ---
 # PosPDUnitUnt
@@ -49,7 +49,7 @@ language: zh-CN
 
 标签保存在闪存中，因此在重新上电后依然保留。
 
-此关键字仅在 v5 (central-i) 中可用。
+独立控制器和 Central-i 主站均支持此功能（v5 固件）。
 
 ## 示例
 

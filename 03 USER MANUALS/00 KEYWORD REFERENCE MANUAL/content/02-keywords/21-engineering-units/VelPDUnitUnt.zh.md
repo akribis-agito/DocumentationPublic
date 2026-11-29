@@ -22,8 +22,8 @@ attributes:
   scaling: 1.0
   implemented: final
 overrides: {}
-last_updated: '2026-05-29'
-doc_revision: '2026.06'
+last_updated: '2026-11-29'
+doc_revision: '2026.11'
 language: zh-CN
 ---
 # VelPDUnitUnt
@@ -49,7 +49,7 @@ language: zh-CN
 
 标签存储在闪存中，因此在重新上电后保持有效。
 
-本关键字仅适用于 v5（central-i）及以上版本。
+独立控制器和 Central-i 主站均支持此功能（v5 固件）。
 
 ## 示例
 

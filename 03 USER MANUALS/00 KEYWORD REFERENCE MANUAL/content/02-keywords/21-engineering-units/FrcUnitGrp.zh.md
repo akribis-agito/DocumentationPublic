@@ -22,8 +22,8 @@ attributes:
   scaling: 1.0
   implemented: final
 overrides: {}
-last_updated: '2026-05-29'
-doc_revision: '2026.06'
+last_updated: '2026-11-29'
+doc_revision: '2026.11'
 language: zh-CN
 ---
 # FrcUnitGrp
@@ -34,7 +34,7 @@ language: zh-CN
 
 `FrcUnitGrp` 报告哪些关键字构成全局工程单位功能的**力**单位组。当通过 [FrcUnitFct](FrcUnitFct.md) 和 [FrcUnitUnt](FrcUnitUnt.md) 更改力工程单位时，这些与力相关的关键字的值将被统一重新解释。列表由固件固定；读取该关键字可以确认力单位变更具体影响哪些关键字。
 
-该关键字仅在 central-i v5 中可用。
+独立控制器和 Central-i 主站均支持此功能（v5 固件）。
 
 ## 工作原理
 

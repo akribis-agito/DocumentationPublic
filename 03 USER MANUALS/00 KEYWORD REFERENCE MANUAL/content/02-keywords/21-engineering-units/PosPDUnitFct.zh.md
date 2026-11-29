@@ -20,8 +20,8 @@ attributes:
   scaling: 1.0
   implemented: final
 overrides: {}
-last_updated: '2026-05-29'
-doc_revision: '2026.06'
+last_updated: '2026-11-29'
+doc_revision: '2026.11'
 language: zh-CN
 ---
 # PosPDUnitFct
@@ -42,7 +42,7 @@ language: zh-CN
 
 全局用户单位与嵌入式 P/D 缩放 [PDUsrUnits](../10-motion/06-motion-mode-pulse-and-direction-pd/PDUsrUnits.md) 在同一轴上互斥。对 P/D 位置只能选择其中一种；同时启用两者时，访问受影响的关键字将报告冲突。
 
-此关键字仅在 v5 (central-i) 中可用。
+独立控制器和 Central-i 主站均支持此功能（v5 固件）。
 
 ## 示例
 

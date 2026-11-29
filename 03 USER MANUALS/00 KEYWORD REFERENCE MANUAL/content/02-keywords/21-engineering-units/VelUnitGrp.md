@@ -22,8 +22,8 @@ attributes:
   scaling: 1.0
   implemented: final
 overrides: {}
-last_updated: '2026-05-29'
-doc_revision: '2026.06'
+last_updated: '2026-11-29'
+doc_revision: '2026.11'
 ---
 # VelUnitGrp
 
@@ -33,7 +33,7 @@ Read-only list of the keywords that belong to the velocity unit group.
 
 `VelUnitGrp` reports which keywords make up the **velocity** unit group of the global engineering-units feature. These are the velocity-related keywords whose values are reinterpreted together when the velocity engineering unit is changed through [VelUnitFct](VelUnitFct.md) and [VelUnitUnt](VelUnitUnt.md). The list is fixed by the firmware; reading it lets you confirm exactly which keywords a velocity-unit change affects.
 
-This keyword is available from central-i v5 only.
+Available on standalone controllers and Central-i masters running v5 firmware.
 
 ## How it works
 

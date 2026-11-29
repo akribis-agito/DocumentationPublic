@@ -20,8 +20,8 @@ attributes:
   scaling: 1.0
   implemented: final
 overrides: {}
-last_updated: '2026-05-29'
-doc_revision: '2026.06'
+last_updated: '2026-11-29'
+doc_revision: '2026.11'
 language: zh-CN
 ---
 # PosUnitFct
@@ -32,7 +32,7 @@ language: zh-CN
 
 `PosUnitFct` 保存一个浮点型比例系数，用于将控制器内部位置单位与您希望使用的**位置**工程单位相关联。该单一系数适用于位置单位组中的所有关键字（参见 [PosUnitGrp](PosUnitGrp.md)），其所代表的工程单位由 [PosUnitUnt](PosUnitUnt.md) 标注。该系数作为全局工程单位功能的一部分生效，通过 [UserUnitsEn](UserUnitsEn.md) 在每个轴上单独开启。
 
-此关键字仅在 central-i v5 中可用。
+独立控制器和 Central-i 主站均支持此功能（v5 固件）。
 
 ## 工作原理
 

@@ -22,8 +22,8 @@ attributes:
   scaling: 1.0
   implemented: final
 overrides: {}
-last_updated: '2026-05-29'
-doc_revision: '2026.06'
+last_updated: '2026-11-29'
+doc_revision: '2026.11'
 ---
 # PosUnitGrp
 
@@ -33,7 +33,7 @@ Read-only list of the keywords that belong to the position unit group.
 
 `PosUnitGrp` reports which keywords make up the **position** unit group of the global engineering-units feature. These are the position-related keywords whose values are reinterpreted together when the position engineering unit is changed through [PosUnitFct](PosUnitFct.md) and [PosUnitUnt](PosUnitUnt.md). The list is fixed by the firmware; reading it lets you confirm exactly which keywords a position-unit change affects.
 
-This keyword is available from central-i v5 only.
+Available on standalone controllers and Central-i masters running v5 firmware.
 
 ## How it works
 

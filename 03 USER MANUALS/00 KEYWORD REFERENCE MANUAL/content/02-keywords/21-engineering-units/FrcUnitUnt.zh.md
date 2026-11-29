@@ -22,8 +22,8 @@ attributes:
   scaling: 1.0
   implemented: final
 overrides: {}
-last_updated: '2026-05-29'
-doc_revision: '2026.06'
+last_updated: '2026-11-29'
+doc_revision: '2026.11'
 language: zh-CN
 ---
 # FrcUnitUnt
@@ -34,7 +34,7 @@ language: zh-CN
 
 `FrcUnitUnt` 保存**力工程单位的名称**——与 [FrcUnitFct](FrcUnitFct.md) 中的比例系数配套显示的文本标签，例如 `N` 或 `mN`。它记录了力分组（参见 [FrcUnitGrp](FrcUnitGrp.md)）当前所使用的单位。该标签仅用于描述：它与数值一同显示，但本身不执行任何换算——数值换算由 [FrcUnitFct](FrcUnitFct.md) 设置。
 
-此关键字仅在 central-i v5 中可用。
+独立控制器和 Central-i 主站均支持此功能（v5 固件）。
 
 ## 工作原理
 

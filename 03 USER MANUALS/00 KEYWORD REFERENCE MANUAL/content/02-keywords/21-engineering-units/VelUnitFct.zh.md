@@ -20,8 +20,8 @@ attributes:
   scaling: 1.0
   implemented: final
 overrides: {}
-last_updated: '2026-05-29'
-doc_revision: '2026.06'
+last_updated: '2026-11-29'
+doc_revision: '2026.11'
 language: zh-CN
 ---
 # VelUnitFct
@@ -32,7 +32,7 @@ language: zh-CN
 
 `VelUnitFct` 保存将控制器内部速度单位与您所需**速度**工程单位关联的浮点比例因子。该单一因子适用于速度单位组中的所有关键字（参见 [VelUnitGrp](VelUnitGrp.md)），其所代表的工程单位由 [VelUnitUnt](VelUnitUnt.md) 标注。该因子作为全局工程单位功能的一部分生效，该功能通过 [UserUnitsEn](UserUnitsEn.md) 按轴开启。
 
-本关键字仅适用于 central-i v5 及以上版本。
+独立控制器和 Central-i 主站均支持此功能（v5 固件）。
 
 ## 工作原理
 

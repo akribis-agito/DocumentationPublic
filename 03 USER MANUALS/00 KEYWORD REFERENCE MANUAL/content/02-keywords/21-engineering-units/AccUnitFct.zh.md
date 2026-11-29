@@ -20,8 +20,8 @@ attributes:
   scaling: 1.0
   implemented: final
 overrides: {}
-last_updated: '2026-05-29'
-doc_revision: '2026.06'
+last_updated: '2026-11-29'
+doc_revision: '2026.11'
 language: zh-CN
 ---
 # AccUnitFct
@@ -32,7 +32,7 @@ language: zh-CN
 
 `AccUnitFct` 存储浮点缩放因子，用于将控制器的内部加速度单位与您希望使用的**加速度**工程单位相关联。该单一因子适用于加速度单位组中的每个关键字（参见 [AccUnitGrp](AccUnitGrp.md)），其所代表的工程单位由 [AccUnitUnt](AccUnitUnt.md) 标注。该因子作为全局工程单位功能的一部分生效，该功能通过 [UserUnitsEn](UserUnitsEn.md) 按轴启用。
 
-该关键字仅在 central-i v5 中可用。
+独立控制器和 Central-i 主站均支持此功能（v5 固件）。
 
 ## 工作原理
 

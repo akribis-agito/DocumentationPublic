@@ -22,8 +22,8 @@ attributes:
   scaling: 1.0
   implemented: final
 overrides: {}
-last_updated: '2026-05-29'
-doc_revision: '2026.06'
+last_updated: '2026-11-29'
+doc_revision: '2026.11'
 ---
 # AccUnitGrp
 
@@ -33,7 +33,7 @@ Read-only list of the keywords that belong to the acceleration unit group.
 
 `AccUnitGrp` reports which keywords make up the **acceleration** unit group of the global engineering-units feature. These are the acceleration-related keywords whose values are reinterpreted together when the acceleration engineering unit is changed through [AccUnitFct](AccUnitFct.md) and [AccUnitUnt](AccUnitUnt.md). The list is fixed by the firmware; reading it lets you confirm exactly which keywords an acceleration-unit change affects.
 
-This keyword is available from central-i v5 only.
+Available on standalone controllers and Central-i masters running v5 firmware.
 
 ## How it works
 

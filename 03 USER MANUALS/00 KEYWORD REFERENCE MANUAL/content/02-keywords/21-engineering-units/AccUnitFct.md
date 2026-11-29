@@ -20,8 +20,8 @@ attributes:
   scaling: 1.0
   implemented: final
 overrides: {}
-last_updated: '2026-05-29'
-doc_revision: '2026.06'
+last_updated: '2026-11-29'
+doc_revision: '2026.11'
 ---
 # AccUnitFct
 
@@ -31,7 +31,7 @@ Scale factor between internal acceleration units and the selected acceleration e
 
 `AccUnitFct` holds the floating-point scale factor that relates the controller's internal acceleration units to the engineering unit you want to work in for the **acceleration** quantity. The single factor applies to every keyword in the acceleration unit group (see [AccUnitGrp](AccUnitGrp.md)), and the engineering unit it represents is labelled by [AccUnitUnt](AccUnitUnt.md). The factor takes effect as part of the global engineering-units feature, which is switched on per axis with [UserUnitsEn](UserUnitsEn.md).
 
-This keyword is available from central-i v5 only.
+Available on standalone controllers and Central-i masters running v5 firmware.
 
 ## How it works
 

@@ -2,7 +2,7 @@
 
 This category groups the keywords of the global engineering-units subsystem. They let a host application present and accept a set of related keyword values in a chosen engineering unit (for example mm, deg/s, or N) instead of the controller's internal units, without changing how the control loop itself runs.
 
-The feature is available from central-i v5 only.
+Available on standalone controllers and Central-i masters running v5 firmware.
 
 ![Internal units pass through a scale factor (UnitFct) to an engineering unit labelled by UnitUnt; the group (UnitGrp) lists the keywords the conversion applies to, and UserUnitsEn is the master enable](units-model.svg)
 

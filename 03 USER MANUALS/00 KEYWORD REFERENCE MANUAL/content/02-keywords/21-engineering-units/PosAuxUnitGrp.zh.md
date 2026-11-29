@@ -22,8 +22,8 @@ attributes:
   scaling: 1.0
   implemented: final
 overrides: {}
-last_updated: '2026-06-02'
-doc_revision: '2026.06'
+last_updated: '2026-11-29'
+doc_revision: '2026.11'
 language: zh-CN
 ---
 # PosAuxUnitGrp
@@ -55,7 +55,7 @@ language: zh-CN
 
 全局用户单位与嵌入式辅助缩放 [AuxUsrUnits](../03-encoder/01-general-settings/UsrUnits-AuxUsrUnits.md) 在同一轴上互斥。若 `UserUnitsEn` 已开启且 `AuxUsrUnits` 也设置了非默认缩放，则访问该分组中具有辅助用户单位缩放的成员时将报告冲突。该检查仅涵盖携带辅助用户单位缩放的成员（AuxPos、AuxIndexPos、AuxModRev）；AuxEncAbsVal 列于此处仅供参考，不受用户单位缩放影响，访问时不会触发冲突。
 
-此关键字仅在 v5 (central-i) 中可用。
+独立控制器和 Central-i 主站均支持此功能（v5 固件）。
 
 ## 示例
 

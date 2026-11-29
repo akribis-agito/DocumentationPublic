@@ -11228,336 +11228,336 @@
       "keyword": "00-overview",
       "last_updated": "2026-10-10",
       "doc_revision": "2026.11",
-      "sha256": "010dbbadb969e65a6ad52c66ba3748d072fd58f7c5c9f38678fe6bf58324deb4",
+      "sha256": "beae96102036a2375b575ae3200dcc077a11cfb2658cfad4dfba525a0a4cada2",
       "variants": {
         "zh-CN": {
           "path": "02-keywords/21-engineering-units/00-overview.zh.md",
-          "sha256": "730440653b2e298d2d154758015c0f69b084468dc66342252a78f6481470fb0b"
+          "sha256": "c236538349048b8671cc86d9b17c5793d4e4bd978dba60e48f075412c2441ccc"
         }
       }
     },
     {
       "path": "02-keywords/21-engineering-units/AccUnitFct.md",
       "keyword": "AccUnitFct",
-      "last_updated": "2026-05-29",
-      "doc_revision": "2026.06",
-      "sha256": "b33d5e6bb982e71ef2bca657b229aa80b345ac18593ecc0198765498279eb5be",
+      "last_updated": "2026-11-29",
+      "doc_revision": "2026.11",
+      "sha256": "f267dd1b7d70bb68952e75bb1d526cbb74585f20ddaa9a313c3a310377ae66ec",
       "variants": {
         "zh-CN": {
           "path": "02-keywords/21-engineering-units/AccUnitFct.zh.md",
-          "sha256": "f3b617f7ddc9e6b72a8c9a01c37ae0d2abcf6a45ecab5bf917189b14fa93951f"
+          "sha256": "342361ebfc9ba0f164c84f2bedfe7dc1f0e505d1aeedd48c2e812f932cf310ee"
         }
       }
     },
     {
       "path": "02-keywords/21-engineering-units/AccUnitGrp.md",
       "keyword": "AccUnitGrp",
-      "last_updated": "2026-05-29",
-      "doc_revision": "2026.06",
-      "sha256": "df6b3c036a49cae6d8ff91833f3a4ec6bf65b1dcf79b7c514fa22e2ddd76afbd",
+      "last_updated": "2026-11-29",
+      "doc_revision": "2026.11",
+      "sha256": "2e39d026147c6680a9aa058e500e34469d00bc0399527f07f3045b2dc821652b",
       "variants": {
         "zh-CN": {
           "path": "02-keywords/21-engineering-units/AccUnitGrp.zh.md",
-          "sha256": "742dc34042448c929f0f765f73c7fd02f1b3346003b8414954110b26660c7835"
+          "sha256": "3634c736589302ac7402544ee16ebaa59a6db5b2580da679e2bcb6a93a614045"
         }
       }
     },
     {
       "path": "02-keywords/21-engineering-units/AccUnitUnt.md",
       "keyword": "AccUnitUnt",
-      "last_updated": "2026-05-29",
-      "doc_revision": "2026.06",
-      "sha256": "2fcaa87c1c81c51065ee779d4603d62c02ef86f1f4496c7fb8ae9f4f85888be1",
+      "last_updated": "2026-11-29",
+      "doc_revision": "2026.11",
+      "sha256": "0dcb9247600d9fb3fb4488a4271501dab800a3d074169ca55a0ddfceb3806b7f",
       "variants": {
         "zh-CN": {
           "path": "02-keywords/21-engineering-units/AccUnitUnt.zh.md",
-          "sha256": "6d0ecd8315378dcf3ff3454f989736332b291b86c4ed6845d8a90b2ab85411f9"
+          "sha256": "1bdb5e6a1fbb9fbc37877ef4b57783b9c7bb2209018a82e1eeefb9326b689d64"
         }
       }
     },
     {
       "path": "02-keywords/21-engineering-units/FrcUnitFct.md",
       "keyword": "FrcUnitFct",
-      "last_updated": "2026-05-29",
-      "doc_revision": "2026.06",
-      "sha256": "9ef64c0f77af6106f69bbbfcc8b06439b8fded86f1034c0508d67a11741b1af8",
+      "last_updated": "2026-11-29",
+      "doc_revision": "2026.11",
+      "sha256": "1e41ce683ca8a68b048b8c50d46d55cf2e69d479a0e0a9ae824ff46061458c40",
       "variants": {
         "zh-CN": {
           "path": "02-keywords/21-engineering-units/FrcUnitFct.zh.md",
-          "sha256": "a14ae4174549d1f6e850f54ce6b1ba4efe9f8eaed69cf483019806fa4dc916a3"
+          "sha256": "4b90f1cde20174acd0fae47d10c745ae03578ae64e6c7fc76673faf10e3c1358"
         }
       }
     },
     {
       "path": "02-keywords/21-engineering-units/FrcUnitGrp.md",
       "keyword": "FrcUnitGrp",
-      "last_updated": "2026-05-29",
-      "doc_revision": "2026.06",
-      "sha256": "8ecc394316eeae5725672a49b1c83919096f8ebee5a99c33293af99854d6d26a",
+      "last_updated": "2026-11-29",
+      "doc_revision": "2026.11",
+      "sha256": "7ce685fa146e32865e6730b04d5af7cc925e1d5a9081f9831a5158c5adb9dda3",
       "variants": {
         "zh-CN": {
           "path": "02-keywords/21-engineering-units/FrcUnitGrp.zh.md",
-          "sha256": "f4b38b9d34f2e0ecbb777deeaf8e6c06bba7c3655c9a87f8adb56f38c9152865"
+          "sha256": "4031b1d02745b3dde6b91e42d64e8c1228ed5fda3bb4b9d08891055a7512af21"
         }
       }
     },
     {
       "path": "02-keywords/21-engineering-units/FrcUnitUnt.md",
       "keyword": "FrcUnitUnt",
-      "last_updated": "2026-05-29",
-      "doc_revision": "2026.06",
-      "sha256": "667a755ffc06cd96d7eef0fa1596f86cd58c32a246c2d2a7cc2e11cfd03cbd9d",
+      "last_updated": "2026-11-29",
+      "doc_revision": "2026.11",
+      "sha256": "116ad943ebb3e793361bbf14c8f410007f0cf6185b8b01f76cfecbd2fd7576fe",
       "variants": {
         "zh-CN": {
           "path": "02-keywords/21-engineering-units/FrcUnitUnt.zh.md",
-          "sha256": "fcd3d20a902589c8ea322a50bf4160d7ffb0f87800258d38d0266a6a38a69102"
+          "sha256": "2c086a8f9228ac3fc0242f55ace55779cdcffff282303dddb3ea7e0f7ef5ca1c"
         }
       }
     },
     {
       "path": "02-keywords/21-engineering-units/PosAuxUnitFct.md",
       "keyword": "PosAuxUnitFct",
-      "last_updated": "2026-05-29",
-      "doc_revision": "2026.06",
-      "sha256": "5728b1e391c19b0d5869990d7e2acf9f1afbdd0347d167931e0309e3f504f93b",
+      "last_updated": "2026-11-29",
+      "doc_revision": "2026.11",
+      "sha256": "19c315aa2825905b1797a3c9a98b58ce92499aeb52a7812a23305e3d992c1592",
       "variants": {
         "zh-CN": {
           "path": "02-keywords/21-engineering-units/PosAuxUnitFct.zh.md",
-          "sha256": "4ed8134ea4a528f78412606dec1a2b6f65fc0f405fad59594e8d86b9497eedb8"
+          "sha256": "55e8e6426e827c4a437c6f78ca88e9132f7117210f1202d9e25ca91407851ed8"
         }
       }
     },
     {
       "path": "02-keywords/21-engineering-units/PosAuxUnitGrp.md",
       "keyword": "PosAuxUnitGrp",
-      "last_updated": "2026-06-02",
-      "doc_revision": "2026.06",
-      "sha256": "67d62cedd9b4b978d1329be5d8820fb29981ecd0400d1522dbce189d0356af61",
+      "last_updated": "2026-11-29",
+      "doc_revision": "2026.11",
+      "sha256": "55679e8db71cbf1ac22e340f3eecf1ad1fa2a62a473478fcff3add7c70ad5c08",
       "variants": {
         "zh-CN": {
           "path": "02-keywords/21-engineering-units/PosAuxUnitGrp.zh.md",
-          "sha256": "73053a4fe1fdc13e529f620ed60b5549cb10df039959d213b0cb0f99cecd8ca0"
+          "sha256": "bc73f2ef25b883dfbe9e4753210ff813fdc4a8250d1e06b2e2fe745b100cad0c"
         }
       }
     },
     {
       "path": "02-keywords/21-engineering-units/PosAuxUnitUnt.md",
       "keyword": "PosAuxUnitUnt",
-      "last_updated": "2026-05-29",
-      "doc_revision": "2026.06",
-      "sha256": "a06c9d38ed8555d4105bba965da3d8f206db5be5da4ea04eba8ab4236c3e9540",
+      "last_updated": "2026-11-29",
+      "doc_revision": "2026.11",
+      "sha256": "f4630ba7d9888d90f55a8589dcb12a81253eacfe72c65348a2746730120746e6",
       "variants": {
         "zh-CN": {
           "path": "02-keywords/21-engineering-units/PosAuxUnitUnt.zh.md",
-          "sha256": "f09a8dc2fa9ca66f04891e033d6e037b9a1a33b91bd747e14538db52e5b2ebee"
+          "sha256": "8926d137b5311991fd28521541398cfe0390039f3c1c6e0b039868ca9bb379d5"
         }
       }
     },
     {
       "path": "02-keywords/21-engineering-units/PosPDUnitFct.md",
       "keyword": "PosPDUnitFct",
-      "last_updated": "2026-05-29",
-      "doc_revision": "2026.06",
-      "sha256": "67bdfccb494103f6e8f7b2bc7858501fd9689171d8db18dc84bb16169c21c6d0",
+      "last_updated": "2026-11-29",
+      "doc_revision": "2026.11",
+      "sha256": "e4ed695b36246b490c3ccfe9ecbdd31c6297b21c1364ad4281e8d6ef355c1c53",
       "variants": {
         "zh-CN": {
           "path": "02-keywords/21-engineering-units/PosPDUnitFct.zh.md",
-          "sha256": "c3e6182588c3881af7a2a741c3af07873a8cf942db72247bb816872055d65592"
+          "sha256": "dc7acc303959ff4bb55297711f35c16f4aec0d688cc69421df2745c263489b5a"
         }
       }
     },
     {
       "path": "02-keywords/21-engineering-units/PosPDUnitGrp.md",
       "keyword": "PosPDUnitGrp",
-      "last_updated": "2026-05-29",
-      "doc_revision": "2026.06",
-      "sha256": "70b087c605889ffb2dc9c454e5c10bb141b4cbd88317d3468cc0ee319b4e5be2",
+      "last_updated": "2026-11-29",
+      "doc_revision": "2026.11",
+      "sha256": "a8835e1f80c3752e43ad0fc7b1fb4de653ad61a523be328436969241b34b5cc6",
       "variants": {
         "zh-CN": {
           "path": "02-keywords/21-engineering-units/PosPDUnitGrp.zh.md",
-          "sha256": "ea5a574dbbf51e5d4728021787a905695158c6c589b568bd16769e69ff200730"
+          "sha256": "732d69453f00963c8828de3b84b348fd1e3c82aa1c36e36654b801e72a9acebf"
         }
       }
     },
     {
       "path": "02-keywords/21-engineering-units/PosPDUnitUnt.md",
       "keyword": "PosPDUnitUnt",
-      "last_updated": "2026-05-29",
-      "doc_revision": "2026.06",
-      "sha256": "ae443af769cb3b7da660630fb03302586da1fa774c8c242a2bcd0147886eacdd",
+      "last_updated": "2026-11-29",
+      "doc_revision": "2026.11",
+      "sha256": "eebac935922d1960ef6591ad9a7d34b2f65104bcb0b8de1aeb497ce576c7287e",
       "variants": {
         "zh-CN": {
           "path": "02-keywords/21-engineering-units/PosPDUnitUnt.zh.md",
-          "sha256": "0aedd44abc5efa71243496562bc4c9ec655353d489513bd405d4bf197343519a"
+          "sha256": "2aa6ebbc51106103fe776136bd3b77914e63a0215cf5c239c2f76cede018e88f"
         }
       }
     },
     {
       "path": "02-keywords/21-engineering-units/PosUnitFct.md",
       "keyword": "PosUnitFct",
-      "last_updated": "2026-05-29",
-      "doc_revision": "2026.06",
-      "sha256": "3e692bf0df0977850bb76ed31f55878cba12ba718a116ed22a9f4b3c4b56b452",
+      "last_updated": "2026-11-29",
+      "doc_revision": "2026.11",
+      "sha256": "87b8f2a2c1c272fe9d66002295afd9f19d90dda27b07c5ddacba7f28da363d4b",
       "variants": {
         "zh-CN": {
           "path": "02-keywords/21-engineering-units/PosUnitFct.zh.md",
-          "sha256": "2b0c00a86f0cf70cdd0a967ecf102d08a7199ae331278ab2511fae1ef96fc49e"
+          "sha256": "53759157482d27be9ee1fa3ac942a8a599c175af7eea313f30fb41cc4ba3b696"
         }
       }
     },
     {
       "path": "02-keywords/21-engineering-units/PosUnitGrp.md",
       "keyword": "PosUnitGrp",
-      "last_updated": "2026-05-29",
-      "doc_revision": "2026.06",
-      "sha256": "55004aa30410bb85eac1d82e3d9666095fed19a9524ae6cf0ca6e0f1a2410106",
+      "last_updated": "2026-11-29",
+      "doc_revision": "2026.11",
+      "sha256": "52c103e77fa90fe9706440be1194ad1709f0a07acd5da193d55a2c24f80943c4",
       "variants": {
         "zh-CN": {
           "path": "02-keywords/21-engineering-units/PosUnitGrp.zh.md",
-          "sha256": "8c715c745f33a7b5430207bbd4095517ac1b866dbb31aa440dce39519399fed2"
+          "sha256": "46c470df9407ad734f92346b468c2078bfced08ced570ad7da0f9cb610a2921d"
         }
       }
     },
     {
       "path": "02-keywords/21-engineering-units/PosUnitUnt.md",
       "keyword": "PosUnitUnt",
-      "last_updated": "2026-05-29",
-      "doc_revision": "2026.06",
-      "sha256": "d4b4bedcd1aa2cf1a72d119ec70c8ef44d69250b22f23b53cfce6a1d5f9b7801",
+      "last_updated": "2026-11-29",
+      "doc_revision": "2026.11",
+      "sha256": "6a578381e37e01f2d85ed5a8ded61e8cd8dc7771ee8025f3d0ef1fe9f6792009",
       "variants": {
         "zh-CN": {
           "path": "02-keywords/21-engineering-units/PosUnitUnt.zh.md",
-          "sha256": "6cf8c6d62a90c4f91c3c12a166396db81cc044f0b0960febd2184328fd2318be"
+          "sha256": "7c4f4fb918c092a205f1cf67ba91c802892fe13e1dfa6087af5aa14018f1bd78"
         }
       }
     },
     {
       "path": "02-keywords/21-engineering-units/UserUnitsEn.md",
       "keyword": "UserUnitsEn",
-      "last_updated": "2026-10-10",
+      "last_updated": "2026-11-29",
       "doc_revision": "2026.11",
-      "sha256": "c738c3d8738b55702c653128ba98e0582cb260b1a85671e2aeb6970eb7c8d89f",
+      "sha256": "1953f5bb14323d9d828fcb294d2a039487d2834dd4fc97f0644fd1dd2e8697e9",
       "variants": {
         "zh-CN": {
           "path": "02-keywords/21-engineering-units/UserUnitsEn.zh.md",
-          "sha256": "f2f5d6b40a55c5133d0e23a8f6febf1ad7d285666f20ca95aa1795c4421b202f"
+          "sha256": "6ee0e01c8f4be5832a64289f448110ae679cf4c9b01d0a0db60024d884edb4dc"
         }
       }
     },
     {
       "path": "02-keywords/21-engineering-units/VelAuxUnitFct.md",
       "keyword": "VelAuxUnitFct",
-      "last_updated": "2026-10-10",
+      "last_updated": "2026-11-29",
       "doc_revision": "2026.11",
-      "sha256": "f1ec80ee2f50a2fb0be31bac0b69e2bc227235538976b9dad28fdc4f2c2b94d8",
+      "sha256": "b80c76153c387d58cad0ec8a92c0569ae7617cd090cb907e58ad74c6020bc41e",
       "variants": {
         "zh-CN": {
           "path": "02-keywords/21-engineering-units/VelAuxUnitFct.zh.md",
-          "sha256": "f05ee1c2fef07d8456a752ddc80ef17a24b9bfa51c554c31971971e3287f789e"
+          "sha256": "10719f7354b8b0213ad2746521291610d39b7e99760714afea31ff7476f99413"
         }
       }
     },
     {
       "path": "02-keywords/21-engineering-units/VelAuxUnitGrp.md",
       "keyword": "VelAuxUnitGrp",
-      "last_updated": "2026-10-10",
+      "last_updated": "2026-11-29",
       "doc_revision": "2026.11",
-      "sha256": "50dfdd0e05f1cce83c3bf650277f0ad6684c89096feea5d9a251e985fecab9d3",
+      "sha256": "5563de4b1f0c0bc96ada49044710f59f284b0767dc00af189d8f790d8896c6bc",
       "variants": {
         "zh-CN": {
           "path": "02-keywords/21-engineering-units/VelAuxUnitGrp.zh.md",
-          "sha256": "99014113ef512f9ef2e2442587b46ea2907209e0244361eafc26d08cb0541d6a"
+          "sha256": "6211ce3e09b8ff54012985e17dc52143bb136030d9f7439ef2e9c78da0f1a780"
         }
       }
     },
     {
       "path": "02-keywords/21-engineering-units/VelAuxUnitUnt.md",
       "keyword": "VelAuxUnitUnt",
-      "last_updated": "2026-05-29",
-      "doc_revision": "2026.06",
-      "sha256": "f1d7d7ad0949618b034cc263ec3dafa0cdd5e4080232f0df150e92517a0c58d9",
+      "last_updated": "2026-11-29",
+      "doc_revision": "2026.11",
+      "sha256": "c7deebadd9dd415e1af0b0a7ebdf8986859d242f78ce3087edd99ae644cbdacc",
       "variants": {
         "zh-CN": {
           "path": "02-keywords/21-engineering-units/VelAuxUnitUnt.zh.md",
-          "sha256": "8b90b9867cf674c2d2107a9825d5135004094aed962d80a69f7ddf7a5cf1f93c"
+          "sha256": "f42f942892f9b790f441d6243d21ffed790f0930212e57e862d946e9bba8c5fa"
         }
       }
     },
     {
       "path": "02-keywords/21-engineering-units/VelPDUnitFct.md",
       "keyword": "VelPDUnitFct",
-      "last_updated": "2026-10-10",
+      "last_updated": "2026-11-29",
       "doc_revision": "2026.11",
-      "sha256": "ad6a5dc2a6d8db5fbfa5e190aa162d3616005be1179f967135b0a0adbef10bbb",
+      "sha256": "5f17faf38b7f66665bc01dbebec01a0408f94df1b12fa0fc4026f33b97141205",
       "variants": {
         "zh-CN": {
           "path": "02-keywords/21-engineering-units/VelPDUnitFct.zh.md",
-          "sha256": "249aca6ec77f5e5372a922b250132a65281bfa1530390acbe42e5c3debb6d89b"
+          "sha256": "cf1b5d22c984899357e6a841222228f25b6359496550db6daa8b43dcaf75074f"
         }
       }
     },
     {
       "path": "02-keywords/21-engineering-units/VelPDUnitGrp.md",
       "keyword": "VelPDUnitGrp",
-      "last_updated": "2026-10-10",
+      "last_updated": "2026-11-29",
       "doc_revision": "2026.11",
-      "sha256": "a5efce1abdb845cf1698815ad6eec0e825fd84f34de87d041d14aadf7c64217a",
+      "sha256": "e07cd5a504708c0f81e74143a26c893f398779be72782faffc5af10414baa4d2",
       "variants": {
         "zh-CN": {
           "path": "02-keywords/21-engineering-units/VelPDUnitGrp.zh.md",
-          "sha256": "ae0e6716bac63fd919026137cabb8e70ee9f4d24b20483a6e3630fd3659ff7b7"
+          "sha256": "629ca89ebfe19148adb92e68be41e7f41b9b2629b6541b31170270f59af8f3b4"
         }
       }
     },
     {
       "path": "02-keywords/21-engineering-units/VelPDUnitUnt.md",
       "keyword": "VelPDUnitUnt",
-      "last_updated": "2026-05-29",
-      "doc_revision": "2026.06",
-      "sha256": "ebbac2bc3843ef2445909079c70f0e6208f0acbc6fed1e2b81bc08e03a5d479a",
+      "last_updated": "2026-11-29",
+      "doc_revision": "2026.11",
+      "sha256": "a0da6a53bdfbae4dbe772f41044c6991cce92c1e1bf617d924c6db4a136938b5",
       "variants": {
         "zh-CN": {
           "path": "02-keywords/21-engineering-units/VelPDUnitUnt.zh.md",
-          "sha256": "43d47cc69d86afc574c44b4f2c2203b1c4424b413264955e360ec2d085c4f9e9"
+          "sha256": "1fcfa9efe778720211344c4387b0c8d0f19fb8d0007318502d4212ec4e8c4910"
         }
       }
     },
     {
       "path": "02-keywords/21-engineering-units/VelUnitFct.md",
       "keyword": "VelUnitFct",
-      "last_updated": "2026-05-29",
-      "doc_revision": "2026.06",
-      "sha256": "f070a6d5b23c2bc25b834193e80e6b3b47d5304edc605a38ab255457faf42f6c",
+      "last_updated": "2026-11-29",
+      "doc_revision": "2026.11",
+      "sha256": "0526f700feff8c3af7aee28a2d9f4edbc59c8e61df44b07ffe3cc879b84de50d",
       "variants": {
         "zh-CN": {
           "path": "02-keywords/21-engineering-units/VelUnitFct.zh.md",
-          "sha256": "2116680c3ced7145ea419f76fc967fafd4a70f12500aa9c71168c02a0b30e7ff"
+          "sha256": "1371f371af6cc233ed07572fd2ad23b82659d25b06f137d3c1035ec2046a6758"
         }
       }
     },
     {
       "path": "02-keywords/21-engineering-units/VelUnitGrp.md",
       "keyword": "VelUnitGrp",
-      "last_updated": "2026-05-29",
-      "doc_revision": "2026.06",
-      "sha256": "4fdd9176b731ae738652fb33833e1bc45c18e7f60bb3f7b51db2bec947d674b6",
+      "last_updated": "2026-11-29",
+      "doc_revision": "2026.11",
+      "sha256": "225b6d37bf32e49e09220d15a289301e85e6670388928bd02917dba5185a9f9e",
       "variants": {
         "zh-CN": {
           "path": "02-keywords/21-engineering-units/VelUnitGrp.zh.md",
-          "sha256": "eca2bcd8ef92ec1ef89065a5ab1b972ec3f250fc5a8ab325cde8a6ffa712dbb1"
+          "sha256": "1d49a509d19b1e9a81740eab20a9e48711993da1beb9aee70d8988e281ca97de"
         }
       }
     },
     {
       "path": "02-keywords/21-engineering-units/VelUnitUnt.md",
       "keyword": "VelUnitUnt",
-      "last_updated": "2026-05-29",
-      "doc_revision": "2026.06",
-      "sha256": "6aa85d080e3ff108d5ec0f92db8309ceeb3d04ccf57bfe6565bf2bbd4ae0b819",
+      "last_updated": "2026-11-29",
+      "doc_revision": "2026.11",
+      "sha256": "adfbbd45bd9908a4db6e43880c23d5d1cffebb4833f7f97c705d066b83cfbb6d",
       "variants": {
         "zh-CN": {
           "path": "02-keywords/21-engineering-units/VelUnitUnt.zh.md",
-          "sha256": "3d178fa2162784ff9dfba7a3c15f694728516d34c69158411e31c24ad337e48e"
+          "sha256": "0a9681a57f4f2664e297249c87a7d8ba3503db679bb60a5b80964266d00be996"
         }
       }
     },

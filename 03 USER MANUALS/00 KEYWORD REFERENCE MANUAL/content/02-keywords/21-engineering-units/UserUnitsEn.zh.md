@@ -22,7 +22,7 @@ attributes:
   scaling: 1.0
   implemented: final
 overrides: {}
-last_updated: '2026-10-10'
+last_updated: '2026-11-29'
 doc_revision: '2026.11'
 language: zh-CN
 ---
@@ -34,7 +34,7 @@ language: zh-CN
 
 `UserUnitsEn` 用于开启或关闭某个轴上的全局工程单位功能。启用后，属于位置、速度、加速度和力单位组的关键字将以各量对应的系数和单位标签关键字所配置的工程单位进行显示和接受，而非控制器的内部单位。禁用时（默认），轴使用其普通的用户单位行为。
 
-此功能仅在 central-i v5 版本可用。
+独立控制器和 Central-i 主站均支持此功能（v5 固件）。
 
 ## 工作原理
 

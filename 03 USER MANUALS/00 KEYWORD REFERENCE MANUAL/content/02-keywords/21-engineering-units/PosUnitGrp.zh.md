@@ -22,8 +22,8 @@ attributes:
   scaling: 1.0
   implemented: final
 overrides: {}
-last_updated: '2026-05-29'
-doc_revision: '2026.06'
+last_updated: '2026-11-29'
+doc_revision: '2026.11'
 language: zh-CN
 ---
 # PosUnitGrp
@@ -34,7 +34,7 @@ language: zh-CN
 
 `PosUnitGrp` 报告构成全局工程单位功能中**位置**单位组的关键字。这些与位置相关的关键字，在通过 [PosUnitFct](PosUnitFct.md) 和 [PosUnitUnt](PosUnitUnt.md) 更改位置工程单位时，其值会被统一重新解释。该列表由固件固定；读取它可确认位置单位更改所影响的具体关键字。
 
-此关键字仅在 central-i v5 中可用。
+独立控制器和 Central-i 主站均支持此功能（v5 固件）。
 
 ## 工作原理
 

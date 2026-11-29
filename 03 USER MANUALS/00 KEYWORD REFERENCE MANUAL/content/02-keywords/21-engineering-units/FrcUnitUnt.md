@@ -22,8 +22,8 @@ attributes:
   scaling: 1.0
   implemented: final
 overrides: {}
-last_updated: '2026-05-29'
-doc_revision: '2026.06'
+last_updated: '2026-11-29'
+doc_revision: '2026.11'
 ---
 # FrcUnitUnt
 
@@ -33,7 +33,7 @@ Display label (name) of the force engineering unit, stored as a short text strin
 
 `FrcUnitUnt` holds the **name of the force engineering unit** — the text label that goes with the scale factor in [FrcUnitFct](FrcUnitFct.md), for example `N` or `mN`. It documents which unit the force group (see [FrcUnitGrp](FrcUnitGrp.md)) is being presented in. The label is descriptive: it is shown alongside values but does not itself perform any conversion — the numeric conversion is set by [FrcUnitFct](FrcUnitFct.md).
 
-This keyword is available from central-i v5 only.
+Available on standalone controllers and Central-i masters running v5 firmware.
 
 ## How it works
 

@@ -22,8 +22,8 @@ attributes:
   scaling: 1.0
   implemented: final
 overrides: {}
-last_updated: '2026-06-02'
-doc_revision: '2026.06'
+last_updated: '2026-11-29'
+doc_revision: '2026.11'
 ---
 # PosAuxUnitGrp
 
@@ -54,7 +54,7 @@ This grouping is consumed by the host display/units layer; it does not change th
 
 Global User Units and the embedded auxiliary scaling [AuxUsrUnits](../03-encoder/01-general-settings/UsrUnits-AuxUsrUnits.md) are mutually exclusive on the same axis. If `UserUnitsEn` is on and `AuxUsrUnits` is also set to a non-default scaling, accessing one of the scaled members of this group reports a conflict. The check covers only the members that carry auxiliary user-unit scaling (AuxPos, AuxIndexPos, AuxModRev); AuxEncAbsVal is listed for reference but is not user-unit scaled, so accessing it does not raise the conflict.
 
-This keyword is available from v5 (central-i) only.
+Available on standalone controllers and Central-i masters running v5 firmware.
 
 ## Examples
 

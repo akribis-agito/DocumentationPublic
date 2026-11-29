@@ -22,8 +22,8 @@ attributes:
   scaling: 1.0
   implemented: final
 overrides: {}
-last_updated: '2026-05-29'
-doc_revision: '2026.06'
+last_updated: '2026-11-29'
+doc_revision: '2026.11'
 ---
 # AccUnitUnt
 
@@ -33,7 +33,7 @@ Display label (name) of the acceleration engineering unit, stored as a short tex
 
 `AccUnitUnt` holds the **name of the acceleration engineering unit** — the text label that goes with the scale factor in [AccUnitFct](AccUnitFct.md), for example `mm/s2` or `deg/s2`. It documents which unit the acceleration group (see [AccUnitGrp](AccUnitGrp.md)) is being presented in. The label is descriptive: it is shown alongside values but does not itself perform any conversion — the numeric conversion is set by [AccUnitFct](AccUnitFct.md).
 
-This keyword is available from central-i v5 only.
+Available on standalone controllers and Central-i masters running v5 firmware.
 
 ## How it works
 

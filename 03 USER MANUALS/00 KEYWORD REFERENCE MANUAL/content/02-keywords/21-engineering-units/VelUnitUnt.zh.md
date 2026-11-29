@@ -22,8 +22,8 @@ attributes:
   scaling: 1.0
   implemented: final
 overrides: {}
-last_updated: '2026-05-29'
-doc_revision: '2026.06'
+last_updated: '2026-11-29'
+doc_revision: '2026.11'
 language: zh-CN
 ---
 # VelUnitUnt
@@ -34,7 +34,7 @@ language: zh-CN
 
 `VelUnitUnt` 保存**速度工程单位的名称**——与 [VelUnitFct](VelUnitFct.md) 中比例因子配套的文本标签，例如 `mm/s` 或 `deg/s`。它记录速度组（参见 [VelUnitGrp](VelUnitGrp.md)）当前所用的单位。标签为描述性信息：在数值旁显示，但本身不执行任何换算——数值换算由 [VelUnitFct](VelUnitFct.md) 设置。
 
-本关键字仅适用于 central-i v5 及以上版本。
+独立控制器和 Central-i 主站均支持此功能（v5 固件）。
 
 ## 工作原理
 

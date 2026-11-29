@@ -22,8 +22,8 @@ attributes:
   scaling: 1.0
   implemented: final
 overrides: {}
-last_updated: '2026-05-29'
-doc_revision: '2026.06'
+last_updated: '2026-11-29'
+doc_revision: '2026.11'
 language: zh-CN
 ---
 # VelUnitGrp
@@ -34,7 +34,7 @@ language: zh-CN
 
 `VelUnitGrp` 报告哪些关键字构成全局工程单位功能的**速度**单位组。这些关键字的值在通过 [VelUnitFct](VelUnitFct.md) 和 [VelUnitUnt](VelUnitUnt.md) 更改速度工程单位时统一重新解释。该列表由固件固定；读取它可确认速度单位更改影响的确切关键字。
 
-本关键字仅适用于 central-i v5 及以上版本。
+独立控制器和 Central-i 主站均支持此功能（v5 固件）。
 
 ## 工作原理
 

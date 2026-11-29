@@ -22,7 +22,7 @@ attributes:
   scaling: 1.0
   implemented: final
 overrides: {}
-last_updated: '2026-10-10'
+last_updated: '2026-11-29'
 doc_revision: '2026.11'
 ---
 # UserUnitsEn
@@ -33,7 +33,7 @@ Master enable for the global engineering-units feature on an axis.
 
 `UserUnitsEn` turns the global engineering-units feature on or off for an axis. When enabled, the keywords belonging to the position, velocity, acceleration, and force unit groups are intended to be presented and accepted in the engineering units configured by the per-quantity factor and unit-label keywords, rather than in the controller's internal units. When disabled (the default), the axis uses its ordinary user-units behaviour.
 
-This feature is available from central-i v5 only.
+Available on standalone controllers and Central-i masters running v5 firmware.
 
 ## How it works
 

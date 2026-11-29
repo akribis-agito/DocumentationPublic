@@ -22,8 +22,8 @@ attributes:
   scaling: 1.0
   implemented: final
 overrides: {}
-last_updated: '2026-05-29'
-doc_revision: '2026.06'
+last_updated: '2026-11-29'
+doc_revision: '2026.11'
 ---
 # PosPDUnitGrp
 
@@ -52,7 +52,7 @@ This grouping is consumed by the host display/units layer; it does not change th
 
 Global User Units and the embedded P/D scaling [PDUsrUnits](../10-motion/06-motion-mode-pulse-and-direction-pd/PDUsrUnits.md) are mutually exclusive on the same axis. If `UserUnitsEn` is on and `PDUsrUnits` is also set to a non-default scaling, accessing a member of this group reports a conflict.
 
-This keyword is available from v5 (central-i) only.
+Available on standalone controllers and Central-i masters running v5 firmware.
 
 ## Examples
 

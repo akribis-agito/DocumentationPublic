@@ -22,8 +22,8 @@ attributes:
   scaling: 1.0
   implemented: final
 overrides: {}
-last_updated: '2026-05-29'
-doc_revision: '2026.06'
+last_updated: '2026-11-29'
+doc_revision: '2026.11'
 ---
 # PosUnitUnt
 
@@ -33,7 +33,7 @@ Display label (name) of the position engineering unit, stored as a short text st
 
 `PosUnitUnt` holds the **name of the position engineering unit** — the text label that goes with the scale factor in [PosUnitFct](PosUnitFct.md), for example `mm` or `um`. It documents which unit the position group (see [PosUnitGrp](PosUnitGrp.md)) is being presented in. The label is descriptive: it is shown alongside values but does not itself perform any conversion — the numeric conversion is set by [PosUnitFct](PosUnitFct.md).
 
-This keyword is available from central-i v5 only.
+Available on standalone controllers and Central-i masters running v5 firmware.
 
 ## How it works
 
