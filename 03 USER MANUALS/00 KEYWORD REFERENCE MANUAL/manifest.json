@@ -12162,13 +12162,13 @@
     {
       "path": "03-special-features/friction-compensation/FricMethod.md",
       "keyword": "FricMethod",
-      "last_updated": "2026-11-01",
+      "last_updated": "2026-11-29",
       "doc_revision": "2026.11",
-      "sha256": "215f4a1a3dc9f9077ac6a699f2f81be2a57fda00af8d3bc42e6a453dd29ba48d",
+      "sha256": "1384e8b872f3ad411cc346098e3902ec431edf67d867d1255a2472d1abef5bc1",
       "variants": {
         "zh-CN": {
           "path": "03-special-features/friction-compensation/FricMethod.zh.md",
-          "sha256": "4944962d974bae60ce9c0da7339c48606f061d5c3e095cd93bfbaf25065a7aa7"
+          "sha256": "37fe2b8d4bd373c46d7d7ea9ad983bdb3d0bdb4738a97bfad8d4d5bc1617f28a"
         }
       }
     },

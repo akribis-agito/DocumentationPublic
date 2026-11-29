@@ -21,7 +21,7 @@ attributes:
   scaling: 1.0
   implemented: final
 overrides: {}
-last_updated: '2026-11-01'
+last_updated: '2026-11-29'
 doc_revision: '2026.11'
 ---
 # FricMethod
@@ -34,7 +34,7 @@ Selects the friction feedforward model (0 = off, 1 to 5).
 
 | `FricMethod` | Model | What it does |
 |---|---|---|
-| 0 | Off (default) | No friction feedforward. |
+| 0 | Off (default) | Disables the friction model and its viscous term. If [FricQSCOn](FricQSCOn.md) is 1, a short compensation current can still be applied at startup or reversal. |
 | 1 | Stribeck | A smooth Coulomb level plus a breakaway hump that fades with speed. No memory. |
 | 2 | Linear | Ramps from 0 to the Coulomb level across the band, then holds the level. No memory. |
 | 3 | Hysteresis | Switches between the two Coulomb levels when the velocity leaves the band. Remembers the last level inside the band. |
@@ -65,7 +65,8 @@ The range is 0 to 5. Values saved under 5.3.0-rc4 or rc5 are not converted: thos
 
 ```text
 AFricMethod=1      ; Stribeck model
-AFricMethod=0      ; friction feedforward off
+AFricMethod=0      ; turn off the friction model
+AFricQSCOn=0       ; also turn off the startup and reversal compensation
 ```
 
 ## See also

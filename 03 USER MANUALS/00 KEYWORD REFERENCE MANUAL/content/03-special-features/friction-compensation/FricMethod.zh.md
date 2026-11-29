@@ -21,7 +21,7 @@ attributes:
   scaling: 1.0
   implemented: final
 overrides: {}
-last_updated: '2026-11-01'
+last_updated: '2026-11-29'
 doc_revision: '2026.11'
 language: zh-CN
 ---
@@ -35,7 +35,7 @@ language: zh-CN
 
 | `FricMethod` | 模型 | 作用 |
 |---|---|---|
-| 0 | 关闭（默认） | 无摩擦前馈。 |
+| 0 | 关闭（默认） | 关闭摩擦模型及其黏性项。若 [FricQSCOn](FricQSCOn.zh.md) 为 1，起动或换向时仍可产生短时补偿电流。 |
 | 1 | Stribeck | 平滑的库仑电平加上随速度衰减的起动峰。无记忆。 |
 | 2 | 线性 | 在死区带内从 0 斜坡上升到库仑电平，之后保持该电平。无记忆。 |
 | 3 | 滞环 | 速度离开死区带时在两个库仑电平之间切换。在死区带内保持上一次的电平。 |
@@ -66,7 +66,8 @@ $$
 
 ```text
 AFricMethod=1      ; Stribeck 模型
-AFricMethod=0      ; 关闭摩擦前馈
+AFricMethod=0      ; 关闭摩擦模型
+AFricQSCOn=0       ; 同时关闭起动和换向补偿
 ```
 
 ## 另请参阅
