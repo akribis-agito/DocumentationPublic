@@ -6,4 +6,4 @@ This subgroup holds the motor electrical parameters measured by the PCSuite resi
 - [Lm](Lm.md) — measured motor inductance (µH).
 - [RLType](RLType.md) — phase vs line-to-line measurement type.
 - [CurrFBFact](CurrFBFact.md) / [ExtAmpConfig](ExtAmpConfig.md) — scale factor converting an external/remote analog current-sense input into motor current feedback; CurrFBFact is the v4 integer form, ExtAmpConfig[1] is the floating-point scale in current v5 firmware.
-- [ExtClearFault](ExtClearFault.md) — clear a latched fault on an ADP05 external amplifier.
+- [ExtClearFault](ExtClearFault.md) — request a fault clear on an ADP05 external amplifier.

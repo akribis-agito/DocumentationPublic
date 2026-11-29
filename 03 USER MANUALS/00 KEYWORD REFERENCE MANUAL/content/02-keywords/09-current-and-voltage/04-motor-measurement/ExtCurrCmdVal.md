@@ -29,38 +29,11 @@ doc_revision: '2026.11'
 
 Read-only array reporting the actual DAC code sent to the digital-SPI external amplifier, per phase.
 
-## Overview
-
-`ExtCurrCmdVal` only carries a live value on an axis driven by the **digital-SPI external amplifier** ([AmpType](../../02-motor-and-amplifier/AmpType.md) `= 8`) — on any other `AmpType` it is unused. It is a read-only, per-phase array reporting the DAC code the controller is actually sending to the amplifier, in raw counts. The array is 1-indexed: `[1]` = Ia, `[2]` = Ib; index `0` is reserved and not used.
-
-It is a diagnostic value, not a control: being read-only and not saved to flash, it can be read at any time and exists purely so an integrator can confirm what the controller sent, e.g. when the amplifier's own trim is suspect. Writing it is rejected with a read-only error.
-
-## How it works
-
-Each control cycle, for phase index `i`, the controller computes
-
-```
-codeBeforeMidCode = round( gain × (PhaseCurr[i] + ExtAmpConfig[i+1]) )
-ExtCurrCmdVal[i]  = codeBeforeMidCode + 32768                          ; saturated to 0…65535
-```
-
-where `gain = 32768 / AAmpFullScale` (counts/mA) and `32768` is the DAC's mid-code (0 mA at zero phase current and zero offset). See [ExtAmpConfig](ExtAmpConfig.md) for the phase indices and a worked example.
-
-`ExtCurrCmdVal` saturates: if the computed code would fall outside the DAC's 0–65535 range it is clamped to the nearest end, it does not wrap. The value is what is actually written to the amplifier's SPI/DAC register, so it reflects any clamping that occurred, even if the unclamped calculation would have gone further.
-
-> Applies to Central-i v5 only, and only when the axis is configured for the digital-SPI amplifier ([AmpType](../../02-motor-and-amplifier/AmpType.md) `= 8`).
-
-## Examples
+With the axis in digital-SPI amplifier mode ([AmpType](../../02-motor-and-amplifier/AmpType.md) = 8), use these commands to check the two phase outputs on axis A.
 
 ```text
-AExtCurrCmdVal[1]       ; read the DAC code currently sent for Ia
-AExtCurrCmdVal[2]       ; read the DAC code currently sent for Ib
-AExtCurrCmdVal[1]=100   ; rejected: ExtCurrCmdVal is read-only
+AExtCurrCmdVal[1]
+AExtCurrCmdVal[2]
 ```
 
-## See also
-
-- [ExtAmpConfig](ExtAmpConfig.md) — the per-phase mA offset that feeds into this code, with phase indices and a worked example
-- [AAmpFullScale](../../02-motor-and-amplifier/AAmpFullScale.md) — the gain applied between the offset and this code
-- [AmpType](../../02-motor-and-amplifier/AmpType.md) — selects the digital-SPI amplifier mode (8) this keyword applies to
-- [ComtStatus](../../15-commutation/ComtStatus.md) — status `-17`, phasing refused on an axis with an external amplifier
+Index 1 is phase A and index 2 is phase B. The reading is the command sent to the amplifier, in counts from 0 to 65535. A zero phase-current command with zero offset reads 32768. See [ExtAmpConfig](ExtAmpConfig.md) for the phase command offsets.

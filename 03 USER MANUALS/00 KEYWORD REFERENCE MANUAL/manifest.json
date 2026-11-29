@@ -958,11 +958,11 @@
       "keyword": "AAmpFullScale",
       "last_updated": "2026-11-24",
       "doc_revision": "2026.11",
-      "sha256": "a89a251af22e1af178bfd51b08438a3aac119a13a3dc50df4018c3ac8df53bbc",
+      "sha256": "4be58115e2824d013d2b99b35369450bcb7046a1a4eb90d34afd6fe1e08d7aa6",
       "variants": {
         "zh-CN": {
           "path": "02-keywords/02-motor-and-amplifier/AAmpFullScale.zh.md",
-          "sha256": "58f8b6f07a175e996d0b7c10fb63276d1fd7ca35012fa8808b236a6bee0d4143"
+          "sha256": "c2b6df37b6b463e1e497179755124de7e8c1923b4306d1cff10bac68d3c66d92"
         }
       }
     },
@@ -4624,11 +4624,11 @@
       "keyword": "00-overview",
       "last_updated": "2026-11-24",
       "doc_revision": "2026.11",
-      "sha256": "fe5f5d100732997eed54f23c591bd73123823a8fd6b34864fb5d242ec4919f03",
+      "sha256": "b923459075a924a40aa041e467d1e3f35de50875510b246a166f008d41350ff3",
       "variants": {
         "zh-CN": {
           "path": "02-keywords/09-current-and-voltage/04-motor-measurement/00-overview.zh.md",
-          "sha256": "9972f469013edd4d705035f468edebc03786e0c1baab83b435e2fd6e584fb22f"
+          "sha256": "75676644ef5434ca2cb780801f67f9d9fb7b4f5f64c29b3e477658b7719be6b0"
         }
       }
     },
@@ -4650,11 +4650,11 @@
       "keyword": "ExtAmpConfig",
       "last_updated": "2026-11-24",
       "doc_revision": "2026.11",
-      "sha256": "26548ca676be21668083ee7ae695144268b3f46fd63543f8617c8b8d9f0f2247",
+      "sha256": "15d79a4e96ec48e0fb5a103a1354a67364009bbd29b2db837c2f51b6877c7db2",
       "variants": {
         "zh-CN": {
           "path": "02-keywords/09-current-and-voltage/04-motor-measurement/ExtAmpConfig.zh.md",
-          "sha256": "79606b3da2726d32be01faccfbcfd63ef47153d41e1198e52884080cc494e9f8"
+          "sha256": "f757813f4710cab9ef38a5f96126add3f8e16e6c1d4fa2aeb6e49da509820451"
         }
       }
     },
@@ -4663,11 +4663,11 @@
       "keyword": "ExtClearFault",
       "last_updated": "2026-11-24",
       "doc_revision": "2026.11",
-      "sha256": "891243a114a54545cd321117a64e88eca1a1729c1a2f830bcf23904ff3c84cab",
+      "sha256": "f812fc7784f32dac33fa80d9641939a1203c9a981169d135c045f762cc645cd7",
       "variants": {
         "zh-CN": {
           "path": "02-keywords/09-current-and-voltage/04-motor-measurement/ExtClearFault.zh.md",
-          "sha256": "262743e2cedf91877ca6eca95dcd4e0bfad2e36bf47a3f325da50f528f4df73e"
+          "sha256": "44309e4f0d3ccc9e5f4497b6f75e5e0b96eeb347209a577dbfa6ec5e5172f759"
         }
       }
     },
@@ -4676,11 +4676,11 @@
       "keyword": "ExtCurrCmdVal",
       "last_updated": "2026-11-24",
       "doc_revision": "2026.11",
-      "sha256": "834fdaff507cc0f9cc92bc4236c89ae8fd935e865421b6577afb9c8a65a0686f",
+      "sha256": "1ced4dd4fa1b2e7df4567c8591a03612eff849905fef5d641ad6f852d5e097b2",
       "variants": {
         "zh-CN": {
           "path": "02-keywords/09-current-and-voltage/04-motor-measurement/ExtCurrCmdVal.zh.md",
-          "sha256": "d0d8308876e053f0b75aa21ecd45152fc86d6497eae8e3dcb31c38a360ec98d3"
+          "sha256": "792f8dafd10400848e7913b82f465171493443beb35c3010d409cb176d4fb39f"
         }
       }
     },

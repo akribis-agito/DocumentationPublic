@@ -62,17 +62,9 @@ $$
 
 在 [AOutPort](../05-inputs-outputs/03-analog-outputs/AOutPort.md) 上产生 6000 mV。在直线适配器模式（7）下，相同的因子被独立应用于两个相电流参考，驱动两个模拟通道。
 
-### 数字 SPI 指令（AmpType = 8，v5 central-i）
+### 数字 SPI 指令（AmpType = 8）
 
-在 v5 中，`AmpType = 8` 驱动一个数字 SPI 适配器。控制器仍在内部换相，并像直线适配器（模式 7）那样转换相同的两个相电流参考（[IaRef](../09-current-and-voltage/02-motor-variables/IaRef.md)/[IbRef](../09-current-and-voltage/02-motor-variables/IbRef.md)），但将每个发出为一个 16 位 SPI 码（0…65535），而不是模拟电压。该缩放因子使用数字满码，而不是 10 000 mV：
-
-$$
-factor\ \left\lbrack \frac{count}{mA} \right\rbrack = \frac{32768}{\text{AAmpFullScale}}
-$$
-
-中间码 32768 表示 0 A；相电流被映射为 `32768 + factor × PhaseCurr`，并饱和到 0…65535 范围。因此，等于 `AAmpFullScale` 的相电流将达到范围顶端（即高于中间码 32768 计数的半摆幅）。
-
-在施加该系数之前，可以为相电流加上每相偏置（Ia 对应索引 2，Ib 对应索引 3，单位 mA）——见 [ExtAmpConfig](../09-current-and-voltage/04-motor-measurement/ExtAmpConfig.zh.md)；映射后的代码变为 `32768 + factor × (PhaseCurr + phaseOffset)`。实际发送给驱动器的代码由 [ExtCurrCmdVal](../09-current-and-voltage/04-motor-measurement/ExtCurrCmdVal.md) 报告。
+在此模式下，`AAmpFullScale` 设置每相的满量程电流（mA）。相电流指令与偏置均为零时，输出为 32768 个计数。可用 [ExtAmpConfig](../09-current-and-voltage/04-motor-measurement/ExtAmpConfig.zh.md) 设置各相指令偏置，并用 [ExtCurrCmdVal](../09-current-and-voltage/04-motor-measurement/ExtCurrCmdVal.zh.md) 查看输出指令。
 
 ## 示例
 

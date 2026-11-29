@@ -35,4 +35,4 @@ Stop the axis and turn the motor off before issuing this command. It takes no ar
 AExtClearFault
 ```
 
-The controller acknowledges the request and sets the fault-clear bit for one Central-i control cycle on the ADP05. Check the amplifier’s fault indication to confirm that the fault cleared.
+The controller’s reply confirms it accepted the request. Check the amplifier’s fault indicator to see whether the fault cleared.

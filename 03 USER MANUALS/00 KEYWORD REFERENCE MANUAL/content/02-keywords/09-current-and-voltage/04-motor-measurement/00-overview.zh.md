@@ -6,4 +6,4 @@
 - [Lm](Lm.md) — 测得的电机电感（µH）。
 - [RLType](RLType.md) — 相数据与线间数据测量类型。
 - [CurrFBFact](CurrFBFact.md) / [ExtAmpConfig](ExtAmpConfig.zh.md) — 将外部/远程模拟电流检测输入转换为电机电流反馈的比例因子；CurrFBFact 为 v4 整数形式，当前 v5 固件通过 ExtAmpConfig[1] 设置浮点比例。
-- [ExtClearFault](ExtClearFault.zh.md) — 清除 ADP05 外部功率放大器的锁存故障。
+- [ExtClearFault](ExtClearFault.zh.md) — 请求 ADP05 外部功率放大器清除故障。
