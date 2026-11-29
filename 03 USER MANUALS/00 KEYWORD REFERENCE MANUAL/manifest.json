@@ -5441,13 +5441,13 @@
     {
       "path": "02-keywords/10-motion/04-motion-command/Stop.md",
       "keyword": "Stop",
-      "last_updated": "2026-09-29",
+      "last_updated": "2026-11-29",
       "doc_revision": "2026.11",
-      "sha256": "07d78b85f689737d6ed773020937106d0584b6fb32eaf3ad8dde3cc33829d5f2",
+      "sha256": "b12b873830173ca70fcc6ab4ab5b04b8b7b2c80bb7e180d4ebbc4b436e415846",
       "variants": {
         "zh-CN": {
           "path": "02-keywords/10-motion/04-motion-command/Stop.zh.md",
-          "sha256": "1b8f2ce92424ab9b4726b65681a8c76a82f9a410115ec326fd8b8d22b6682940"
+          "sha256": "5d7bfd2aeaab4caa13972b33a0e9c28477bebf298e048ffbb8805ba60790a1a0"
         }
       }
     },
@@ -6507,13 +6507,13 @@
     {
       "path": "02-keywords/10-motion/10-motion-mode-vector/StopVec.md",
       "keyword": "StopVec",
-      "last_updated": "2026-09-29",
+      "last_updated": "2026-11-29",
       "doc_revision": "2026.11",
-      "sha256": "c85d0e4d78623274741036055bca8764066c417834f51f28b9fa72d132f3d71f",
+      "sha256": "12c59aac4a31599e5ed149729a162be2005c74a99703113797cdb345907ee0a7",
       "variants": {
         "zh-CN": {
           "path": "02-keywords/10-motion/10-motion-mode-vector/StopVec.zh.md",
-          "sha256": "07fe4f66657ca8d61488a5d53771d3788293363b9a428ade2e382e2648e8e569"
+          "sha256": "c80053272697a25d1349a1fc6cb25ecbc8687db812b3d971715a4422cfa773d9"
         }
       }
     },
