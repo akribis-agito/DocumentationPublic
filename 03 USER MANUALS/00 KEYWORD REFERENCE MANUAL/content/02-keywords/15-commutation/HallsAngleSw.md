@@ -22,8 +22,8 @@ attributes:
   scaling: 1.0
   implemented: final
 overrides: {}
-last_updated: '2026-06-02'
-doc_revision: '2026.06'
+last_updated: '2026-11-29'
+doc_revision: '2026.11'
 ---
 # HallsAngleSw
 
@@ -31,7 +31,7 @@ Selects how the [HallsAngle](HallsAngle.md) table entries are interpreted: as Ha
 
 ## Overview
 
-`HallsAngleSw` is a mode selector (range 0–1, default 0) that determines how the angles stored in [HallsAngle](HallsAngle.md) are interpreted, and which default angle map the controller installs when `HallsAngle` is left unconfigured. It is an axis-scope, flash-saved parameter available on central-i v5 only; it cannot be changed while the motor is on or in motion.
+`HallsAngleSw` is a mode selector (range 0–1, default 0) that determines how the angles stored in [HallsAngle](HallsAngle.md) are interpreted, and which default angle map the controller installs when `HallsAngle` is left unconfigured. It is an axis-scope, flash-saved parameter on drives that expose this keyword; it cannot be changed while the motor is on or in motion.
 
 | Value | Meaning |
 |---|---|

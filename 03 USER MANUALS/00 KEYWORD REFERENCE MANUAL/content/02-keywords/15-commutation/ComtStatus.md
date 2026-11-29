@@ -10,7 +10,7 @@ attributes:
   scope: axis
   flash: false
   type: array
-  array_size: 11
+  array_size: 13
   data_type: int32
   ok_in_motion: true
   ok_motor_on: true
@@ -22,8 +22,8 @@ attributes:
   scaling: 1.0
   implemented: final
 overrides: {}
-last_updated: '2026-07-29'
-doc_revision: '2026.09'
+last_updated: '2026-11-29'
+doc_revision: '2026.11'
 ---
 # ComtStatus
 
@@ -42,12 +42,19 @@ The array holds the following elements (1-indexed):
 | Index | Description |
 |---|---|
 | `[1]` | Phasing status. Default 0. See the value table below. |
-| `[2]` | Number of consecutive successful jumps during the "jump to zero" search method (`ComtMode[1]=0`). Default 0; the search completes after 3 consecutive in-range jumps. |
-| `[3]` | Bidirectional-search state (central-i v5 only). Reports the progress of a bidirectional commutation search: `0` unused, `1` armed, `2` first direction finished, `3` both directions finished. This index does not exist on v4/standalone. |
+| `[2]` | Consecutive in-range jumps for method 0. See ComtMode[32] for the required count where supported. |
+| `[3]` | Bidirectional search progress. 0 unused, 1 armed, 2 first direction finished, 3 both finished. |
 | `[4]` | VBus learning status. 0 idle, 1 running, 2 finished, -1 retry limit, -2 voltage saturation, -3 unexpected motor-off, -4 wrong domain. |
 | `[5]` | Learned peak voltage in PWM codes on firmware with the revised search. |
+| `[6]` | Half the difference between the two bidirectional results, an estimate of friction bias. In 0.01 electrical degree. −1 means unmeasured. |
+| `[7]` | RMS residual of the detent curve fit, a measure of scatter between detents. In 0.01 electrical degree. −1 means unmeasured. |
+| `[8]` | Measured travel of the consecutive good jumps relative to expected travel. 10000 means an exact match. 0 means unmeasured. |
+| `[9]` | Method 5 upper phase-A search bound, in 0.01 electrical degree. Starts at +18000. |
+| `[10]` | Method 5 lower phase-A search bound, in 0.01 electrical degree. Starts at −18000. |
 | `[11]` | Phasing method in use. Zero before the first run. |
 | `[12]` | Signed 32-bit completion counter. Increments on success, decrements on failure and wraps. Read before triggering and compare afterward. |
+
+Read only the indices offered by the drive. The method 0 accuracy readings [6]–[8] reset at the start of a phasing run. Method 5 narrows [9] and [10] after each probe. The bounds hold between probes and remain after another method runs. Check [1] to see whether a search is active. During fine Hall learning on an axis with Hall sensors, a reading of 0 or 7 stops the learn immediately. Check the Hall signals and wiring.
 
 `ComtStatus[1]` (phasing status) values:
 
@@ -70,10 +77,10 @@ The array holds the following elements (1-indexed):
 | -7 | Illegal halls sequence detected. |
 | -8 | Central-I failure during commutation process. |
 | -9, -10, -11, -12 | Illegal halls sequence is detected during learn process. |
-| -14 | Commutation failed: incorrect direction detected during the search (central-i v5 only). |
-| -15 | Commutation failed: a hard stop was reached during the search (central-i v5 only). |
-| -16 | Commutation failed: no Hall transition was found during fine Hall learning (central-i v5 only). |
-| -17 | Commutation refused: phasing would drive voltage directly into an external amplifier, which is not allowed. The axis is turned off (central-i v5 only). |
+| -14 | Commutation failed: incorrect direction detected during the search. |
+| -15 | Commutation failed: a hard stop was reached during the search. |
+| -16 | Commutation failed: no Hall transition was found during fine Hall learning. |
+| -17 | Commutation refused: phasing would drive voltage directly into an external amplifier, which is not allowed. The axis is turned off. |
 | -18 | Automatic VBus learning failed. Read `[4]` for the reason. |
 | -19 | Invalid step count. Method 0 requires ComtMode[3] ≥ 1 and method 5 requires ComtMode[21] ≥ 1. |
 

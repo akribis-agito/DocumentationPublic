@@ -9070,50 +9070,50 @@
       "keyword": "00-overview",
       "last_updated": "2026-05-29",
       "doc_revision": "2026.06",
-      "sha256": "a06df4f2b4263d8223e639e823f9219199f10862b30ff4936235beb6381de45a",
+      "sha256": "8c46ab517f8713b12f097cbed17c976f847ad8144d68762b84b9f574c6fe3113",
       "variants": {
         "zh-CN": {
           "path": "02-keywords/15-commutation/00-overview.zh.md",
-          "sha256": "6f1bc0322826444a6e166ce44dbc1c4ee997f1064d60fa792462581a5a775679"
+          "sha256": "fdef71153f555069f7dd962e482601bb7c4ada888e17c64c311709cdeb798fbb"
         }
       }
     },
     {
       "path": "02-keywords/15-commutation/ComtAng.md",
       "keyword": "ComtAng",
-      "last_updated": "2026-05-30",
-      "doc_revision": "2026.06",
-      "sha256": "6bd01c52706668d90a3f35ba2fe2b872b27f2aae0cfeff1518b41e0b0b46877c",
+      "last_updated": "2026-11-29",
+      "doc_revision": "2026.11",
+      "sha256": "d8c724791898960609d38ba83034794b9199ff9c01a49dd370bd8c2a83fad41d",
       "variants": {
         "zh-CN": {
           "path": "02-keywords/15-commutation/ComtAng.zh.md",
-          "sha256": "69fc75cf39ea39567996c8ac6869a50870f84a484daeb54e4e7d8d88aae11144"
+          "sha256": "e3cdcdc45552ea4f549522f32889efd2c2ca45a36d0e8d27b3fbeb049328a129"
         }
       }
     },
     {
       "path": "02-keywords/15-commutation/ComtMode.md",
       "keyword": "ComtMode",
-      "last_updated": "2026-09-25",
-      "doc_revision": "2026.09",
-      "sha256": "9e7bb75210e1f3f8e926e8503d25f6cdca62b0312100bcda240c787c6ea74503",
+      "last_updated": "2026-11-29",
+      "doc_revision": "2026.11",
+      "sha256": "debfc19d9fa24993f9b7d0e609295273803b4cae2ca7c4c09d0076a0f4122c24",
       "variants": {
         "zh-CN": {
           "path": "02-keywords/15-commutation/ComtMode.zh.md",
-          "sha256": "e1750bfd1cf91805bb3991498901c37d9197b4db2d6961b0292b6eaeed0b58e8"
+          "sha256": "2a2d22a23dc3b6f9a6e3328dc87ce331433983a83bc4db08f4a6cab4709a7c06"
         }
       }
     },
     {
       "path": "02-keywords/15-commutation/ComtStatus.md",
       "keyword": "ComtStatus",
-      "last_updated": "2026-07-29",
-      "doc_revision": "2026.09",
-      "sha256": "3efbb31f46c238cd4fe00bb18e48ac69a2f2bcaf8f16e6668aabd1c9572c1798",
+      "last_updated": "2026-11-29",
+      "doc_revision": "2026.11",
+      "sha256": "b0ae82dcfac5705e3d9514f7f85e9c6c4be7313f625a518e7e622f832c27578d",
       "variants": {
         "zh-CN": {
           "path": "02-keywords/15-commutation/ComtStatus.zh.md",
-          "sha256": "c3e05df0235d22a24430d2be9f6e01ff58cd495e0fd391742a6b9a739dd9105a"
+          "sha256": "3e75273e811b213c81f0233859287ad95c30af06862340c1d9a849075991b968"
         }
       }
     },
@@ -9133,26 +9133,26 @@
     {
       "path": "02-keywords/15-commutation/HallsAngle.md",
       "keyword": "HallsAngle",
-      "last_updated": "2026-05-29",
-      "doc_revision": "2026.06",
-      "sha256": "5ec293ac73ef15f3c7de052f4889bed219a82fcb59e3da2b62b19fcf2dd9487d",
+      "last_updated": "2026-11-29",
+      "doc_revision": "2026.11",
+      "sha256": "d4368998ebcf1912138f007eba6a0be61e0b7825e600b9a0ad9e623cc3b644e0",
       "variants": {
         "zh-CN": {
           "path": "02-keywords/15-commutation/HallsAngle.zh.md",
-          "sha256": "25aa96bbe82d0ed44b4048ede1a3539d37a09fbf19f9b82bf6c221dfff793e3d"
+          "sha256": "4d9cf6be93d3c71d9de445a388bea66d7210dadcc819faf3ccd217f8fe1689cd"
         }
       }
     },
     {
       "path": "02-keywords/15-commutation/HallsAngleSw.md",
       "keyword": "HallsAngleSw",
-      "last_updated": "2026-06-02",
-      "doc_revision": "2026.06",
-      "sha256": "c1ab9d3914c6715739dba1dcb961ced5c0443c05577e7988385ed04f302eb292",
+      "last_updated": "2026-11-29",
+      "doc_revision": "2026.11",
+      "sha256": "31da56d874633b87773f5c913240944477a4277615559c8d830eef1d056e6392",
       "variants": {
         "zh-CN": {
           "path": "02-keywords/15-commutation/HallsAngleSw.zh.md",
-          "sha256": "3a0eee128339709da857b4ae1c108fbaf223bfd99272db5bbc38d4f822f639d7"
+          "sha256": "a1a66bbd4562b05a4f237822429b94742f72b00cdf1ae899531aa4c302e585f4"
         }
       }
     },

@@ -17,52 +17,31 @@ The category contains:
 | 3 | [ComtStatus](ComtStatus.md) | Commutation process status |
 | 4 | [HallsValue](HallsValue.md) | Raw Hall-sensor state |
 | 5 | [HallsAngle](HallsAngle.md) | Electrical angle mapped to each Hall state |
-| 6 | [HallsAngleSw](HallsAngleSw.md) | How the HallsAngle entries are interpreted (central-i v5) |
+| 6 | [HallsAngleSw](HallsAngleSw.md) | How the HallsAngle entries are interpreted  |
 | 7 | [HallOnlyFilt](HallOnlyFilt.md) | Filter for the Hall-only commutation angle |
 
-## Walk-through: initialize commutation with Hall + index
+## Choosing a phasing method in PCSuite
 
-A typical setup for a brushless motor with Hall sensors and an encoder index is "rough then fine": start from the angle implied by the Hall state so the axis can move immediately, then refine to the exact electrical-angle zero at the next encoder index pulse. This is commutation method `3` (Hall + special-encoder switching).
+Start with the axis’s angle source. PCSuite offers the searches supported by the connected drive. A search can move the motor. Check the available travel and support gravity- or spring-loaded axes as required for commissioning.
 
-1. **Select the method and when it runs.** With [ComtMode](ComtMode.md)`[19] = 0` (default) the controller runs the commutation automatically after power-on. The method is set in `[1]`:
+| Angle source | How to use it |
+|---|---|
+| Incremental encoder | Jump to detent (method 0) uses a series of electrical steps to check the direction and distance moved. Minimal motion (method 5) narrows the angle range when limiting movement matters. |
+| Absolute encoder (method 2) | Start from a commissioned electrical zero. On a drive with zero learning, use a method 0 learn pass to record the zero before relying on method 2. |
+| Special encoder (method 3) | The encoder’s startup code gives a rough angle. Status 300 means the axis can move. Crossing the encoder index refines the angle. |
+| Hall + encoder (method 4) or Hall only (method 6) | Method 4 starts from the Hall table, permits motion at status 400 and refines the angle at a suitable Hall transition. Method 6 uses the Hall angle continuously. |
+| Known electrical angle (method 7) | Apply a known angle at the present position. The drive accepts it without a search or independent check. A wrong angle can destabilize an enabled axis. See [ComtMode](ComtMode.md) for input units. |
 
-   ```text
-   AComtMode[1]=3       ; method 3: Hall + special-encoder switching (wait for index)
-   AComtMode[19]=0      ; run automatically after power-on (default)
-   ```
+### Open-loop and closed-loop searches
 
-2. **Confirm the Hall mapping is sane.** Method `3` relies on [HallsValue](HallsValue.md) (the raw Hall state, expected to read `1..6`; values `0` and `7` are illegal) and on the [HallsAngle](HallsAngle.md) table that maps each legal Hall state to its electrical angle. With the motor stationary you should see `AHallsValue` in `1..6` and `AHallsAngle` configured for your motor.
+**Open-loop search.** Methods 0 and 5 can use voltage or, where supported, regulated current. Enter the peak phasing current in mA for current-domain searches. Method 0 also offers voltage learning on supported drives. Enter the target current and the drive finds the required voltage before continuing into phasing. External-amplifier axes refuse voltage-domain phasing. [ComtStatus](ComtStatus.md) identifies the voltage-learning result, search window and final status separately.
 
-3. **Enable the motor and let phasing run.** When commutation starts, [ComtStatus](ComtStatus.md)`[1]` advances through:
+**Closed-loop search.** First commission a stable position loop and check the travel needed for the measurement. Both searches use the data recorder.
 
-   | Value | Meaning |
-   |---|---|
-   | `1` | In progress |
-   | `300` | Rough commutation done (from Halls); waiting for the index pulse |
-   | `100` | Successfully finished — fine angle locked at the index |
+- Hall state search moves the axis through the selected travel and records Hall transitions against electrical angle to measure the motor’s Hall table. A short sweep can miss transitions. Check the reported coverage. If the motor is enabled, PCSuite asks before turning it off to write the table.
+- Minimum current search is useful when a spring or gravity loads the axis. It compares the current needed to hold one or more positions at different electrical angles. Choose curve fit or golden-section search. PCSuite offers this for sources other than user-defined angle when the drive reports a completion counter. If the measured angle deviation varies along the stroke, check encoder resolution, pole pairs and magnetic pitch.
+- PCSuite applies a valid correction immediately. An incremental encoder keeps it for the session. An absolute encoder gets an updated zero. A corrected Hall table can be written only with the motor off. Check the status log for what was stored before saving parameters. If communication is interrupted, verify the phasing method, motor state and angle before continuing.
 
-   ```text
-   AMotorOn=1               ; enable the motor; phasing begins
-   AComtStatus[1]           ; 1, then 300 (rough done), then 100 (fine done)
-   ```
+### Reading the result
 
-   For this method the controller sets [StatReg](../07-status-and-faults/StatReg.md) bit 0 (commutation complete) already at the rough stage (`AComtStatus[1]` = `300`), so the axis can produce torque and move immediately — a small motion can be commanded to bring the encoder index under the read head if it has not been crossed yet. When the index pulse arrives, the controller snaps the commutation angle to the index reference and `AComtStatus[1]` reads `100`; this refines the angle but does not itself change bit 0, which was already set.
-
-4. **Verify and proceed.** For this method `StatReg` bit 0 is already set at the rough stage (status `300`), so normal motion is enabled before the index refines the angle:
-
-   ```text
-   AComtAng                 ; the resulting electrical angle in use
-   AStatReg                 ; bit 0 set = commutation complete
-   ```
-
-   If `AComtStatus[1]` reports a negative value, see the value table in [ComtStatus](ComtStatus.md) (for example `-7` for an illegal Hall sequence — usually a wiring problem).
-
-5. **Re-trigger if needed.** To re-run commutation on demand without changing the method, write the special value `1282` into the `[5]` slot (the controller acts only with the motor off and clears the slot back to `0`):
-
-   ```text
-   AMotorOn=0
-   AComtMode[5]=1282        ; re-run commutation now
-   AMotorOn=1
-   ```
-
-For motors without an index pulse or where the Hall transitions are well-trusted, use method `4` (wait for the next Hall transition instead of the index) — the rough-done value is `400`. For motors without Hall sensors, the search-based methods (`0`, `5`) apply a small command and observe the response; for absolute encoders use method `2` (no motion required, reads a previously stored zero from `ComtMode[4]`). Hall-only continuous commutation is method `6`, optionally filtered by [HallOnlyFilt](HallOnlyFilt.md).
+[ComtAng](ComtAng.md) shows the live electrical angle. [ComtStatus](ComtStatus.md) gives the search progress, accuracy readings and outcome. The method 5 window remains visible after the search. For a fast run, compare the completion counter before and after the trigger to confirm the outcome.
