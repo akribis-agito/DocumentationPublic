@@ -43,7 +43,7 @@ overrides:
   agm800-ec:
     units: scaling
     scaling: 1.073741824
-last_updated: '2026-10-10'
+last_updated: '2026-11-30'
 doc_revision: '2026.11'
 ---
 # JerkInDec
@@ -123,7 +123,7 @@ AJerkInDec           ; read current value
 | Data type | 32-bit integer | float |
 | Units | none, value × 1000 internally | user units (jerk in user units/s³, used directly) |
 
-In **v5** `JerkInDec` is a floating-point value in user jerk units, passed to the same structured profiler without the ×1000 factor. **v5 is central-i only.**
+In **v5** `JerkInDec` is a floating-point value in user jerk units, passed to the same structured profiler without the ×1000 factor. In v5, jerk-limited motion is available on Central-i and standalone products except the AGD301-ET variants.
 
 ## See also
 

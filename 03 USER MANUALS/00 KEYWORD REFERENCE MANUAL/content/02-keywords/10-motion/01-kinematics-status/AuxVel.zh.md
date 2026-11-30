@@ -48,7 +48,7 @@ overrides:
   agm800-ec:
     units: scaling
     scaling: 1.024
-last_updated: '2026-10-10'
+last_updated: '2026-11-30'
 doc_revision: '2026.11'
 language: zh-CN
 ---
@@ -88,7 +88,7 @@ AAuxVel             ; read the auxiliary velocity
 
 ## 版本间差异
 
-在 **v5（central-i）** 中，`AuxVel` 是 64 位；单差分微分不变。数据类型/范围的差异显示在 frontmatter 中。**v5 仅适用于 central-i。**
+在 **v5（central-i）** 中，`AuxVel` 是 64 位；单差分微分不变。数据类型/范围的差异显示在 frontmatter 中。在独立式 v5 控制器上，`AuxVel` 使用 32 位有符号整数。
 
 ## 另请参阅
 

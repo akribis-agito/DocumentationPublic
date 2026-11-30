@@ -22,8 +22,8 @@ attributes:
   scaling: 1.0
   implemented: final
 overrides: {}
-last_updated: '2026-06-02'
-doc_revision: '2026.06'
+last_updated: '2026-11-30'
+doc_revision: '2026.11'
 language: zh-CN
 ---
 # GantryVelFFW
@@ -62,7 +62,7 @@ AGantryVelFFW[1]    ; read the current value
 - **逐轴生效** — 龙门配对的每个轴各自使用其 `GantryVelFFW`（第一轴 = 线性/共模环，第二轴 = 偏摆/相位环）。非龙门轴的值被接受但不使用。
 - **超出范围** — 超出每元素 `0`–`50000` 的值将被拒绝。
 - **保存** — 可保存至闪存。
-- **平台** — 仅限 v5 Central-i。v4 上不存在 `GantryVelFFW`。
+- **平台** — 适用于独立式和 Central-i v5 控制器上配置为龙门运行的轴。v4 上不存在 `GantryVelFFW`。
 
 ## 另请参阅
 

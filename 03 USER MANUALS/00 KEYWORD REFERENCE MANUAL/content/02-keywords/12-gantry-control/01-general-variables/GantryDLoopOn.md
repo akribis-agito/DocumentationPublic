@@ -22,8 +22,8 @@ attributes:
   scaling: 1.0
   implemented: final
 overrides: {}
-last_updated: '2026-05-29'
-doc_revision: '2026.06'
+last_updated: '2026-11-30'
+doc_revision: '2026.11'
 ---
 # GantryDLoopOn
 
@@ -62,7 +62,7 @@ AGantryDLoopOn       ; read the configured mode
 - **`GantryDLoopOn = 1` without a valid [GantryFdbkSrc](../02-gantry-kinematic-feedback/GantryFdbkSrc.md)** — the load-feedback pointer falls back to zero and the linear loop has no live reference; configure `GantryFdbkSrc` before enabling gantry.
 - **Yaw loop is unchanged** — the differential (yaw) loop still runs on the motor encoders in both modes; only the linear measurement source changes.
 - **Save** — flash-saveable; reloaded at boot.
-- **Platform** — v5 central-i only. There is no dual-loop gantry on v4.
+- **Platform** — Standalone and Central-i v5 on axes configured for gantry operation. There is no dual-loop gantry on v4.
 
 ## See also
 

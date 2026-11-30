@@ -22,7 +22,7 @@ attributes:
   scaling: 1.0
   implemented: final
 overrides: {}
-last_updated: '2026-10-10'
+last_updated: '2026-11-30'
 doc_revision: '2026.11'
 language: zh-CN
 ---
@@ -151,7 +151,7 @@ APosErr                       ; final tracking error in user units
 | 正弦 PTP 模式 | 不存在 | 识别正弦 PTP 和正弦 PTP-repetitive 模式 |
 | 位置限位 / 速度 | 32 位 | 64 位 |
 
-成功的 `Begin` 所设置的位（[MotionStat](../05-motion-status/MotionStat.md) bit 0/9、[MotionReason](../05-motion-status/MotionReason.md) `= 0`）保持不变。**v5 仅适用于 central-i。**
+成功的 `Begin` 所设置的位（[MotionStat](../05-motion-status/MotionStat.md) bit 0/9、[MotionReason](../05-motion-status/MotionReason.md) `= 0`）保持不变。
 
 ## 另请参阅
 

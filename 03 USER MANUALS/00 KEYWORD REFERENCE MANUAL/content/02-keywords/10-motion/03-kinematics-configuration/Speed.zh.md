@@ -48,7 +48,7 @@ overrides:
   agm800-ec:
     units: scaling
     scaling: 1.024
-last_updated: '2026-10-10'
+last_updated: '2026-11-30'
 doc_revision: '2026.11'
 language: zh-CN
 ---
@@ -115,7 +115,7 @@ ASpeed               ; read current value
 
 ## 版本间的变更
 
-在 **v4** 中，`Speed` 是 32 位整数。在 **v5（central-i）** 中，它是 64 位整数，与 64 位位置流水线匹配。规划器对 `Speed` 的使用（PTP 中取幅值、点动中带符号）保持不变。**v5 仅适用于 central-i**——在 standalone 上，`Speed` 仍为 v4 的 32 位值。
+在 **v4** 中，`Speed` 是 32 位整数。在 **v5（central-i）** 中，它是 64 位整数，与 64 位位置流水线匹配。规划器对 `Speed` 的使用（PTP 中取幅值、点动中带符号）保持不变。在独立式 v5 控制器上，`Speed` 使用 32 位有符号整数。
 
 ## 另请参阅
 

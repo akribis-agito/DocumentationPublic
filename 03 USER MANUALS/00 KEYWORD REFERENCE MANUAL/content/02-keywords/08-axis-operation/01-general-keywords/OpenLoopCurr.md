@@ -90,8 +90,8 @@ overrides:
     range:
     - -14140
     - 14140
-last_updated: '2026-05-29'
-doc_revision: '2026.06'
+last_updated: '2026-11-30'
+doc_revision: '2026.11'
 ---
 # OpenLoopCurr
 
@@ -132,7 +132,7 @@ AOpenLoopCurr=1000   ; apply a 1000 mA current reference
 
 ## Changes between versions
 
-In **v5 (central-i)** `OpenLoopCurr` is stored as a 32-bit float rather than the v4 integer, so a fractional milliampere reference can be commanded; the range and behaviour are otherwise unchanged. **v5 is central-i only** — on the standalone product `OpenLoopCurr` remains the v4 integer value.
+In **v5 (central-i)** `OpenLoopCurr` is stored as a 32-bit float rather than the v4 integer, so a fractional milliampere reference can be commanded; the range and behaviour are otherwise unchanged. Standalone v5 uses single-precision floating point for `OpenLoopCurr`.
 
 ## See also
 

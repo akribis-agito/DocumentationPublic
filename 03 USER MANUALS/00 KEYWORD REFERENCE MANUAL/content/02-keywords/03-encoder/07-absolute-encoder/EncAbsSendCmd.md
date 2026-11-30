@@ -22,8 +22,8 @@ attributes:
   scaling: 1.0
   implemented: final
 overrides: {}
-last_updated: '2026-09-25'
-doc_revision: '2026.09'
+last_updated: '2026-11-30'
+doc_revision: '2026.11'
 ---
 # EncAbsSendCmd
 
@@ -68,7 +68,7 @@ Because the transaction blocks while it waits for the encoder, and the parameter
 | In motion | Allowed | Refused with error 21 ("The parameter assignment or function call are not valid during motion") |
 | Encoder type | Not checked: set [EncType](../01-general-settings/EncType-AuxEncType.md) = 8 first. With another encoder type the command writes to that encoder's interface settings. | Not applicable (refused on the central-i master) |
 
-On **v5** the encoder EEPROM interface is not available: `EncAbsSendCmd` is refused on the central-i master, so [EncAbsWRType](EncAbsWRType.md), [EncAbsAddr](EncAbsAddr.md), [EncAbsWData](EncAbsWData.md) and [EncAbsRData](EncAbsRData.md) have no effect there. Position feedback from a Tamagawa encoder ([EncType](../01-general-settings/EncType-AuxEncType.md) = 8) over central-i is not affected. **v5 is central-i only.**
+On **Central-i v5** the encoder EEPROM interface is not available: `EncAbsSendCmd` is refused on the central-i master, so [EncAbsWRType](EncAbsWRType.md), [EncAbsAddr](EncAbsAddr.md), [EncAbsWData](EncAbsWData.md) and [EncAbsRData](EncAbsRData.md) have no effect there. Position feedback from a Tamagawa encoder ([EncType](../01-general-settings/EncType-AuxEncType.md) = 8) over central-i is not affected.
 
 ## Examples
 

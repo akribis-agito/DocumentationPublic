@@ -22,8 +22,8 @@ attributes:
   scaling: 1.0
   implemented: final
 overrides: {}
-last_updated: '2026-06-02'
-doc_revision: '2026.06'
+last_updated: '2026-11-30'
+doc_revision: '2026.11'
 language: zh-CN
 ---
 # GantryFdbkSrc
@@ -56,7 +56,7 @@ AGantryFdbkSrc       ; 读取已配置的源代码
 - **在错误轴上设置**——仅在主轴上查询；在其他轴上的写入被存储但被忽略。
 - **接入偏移**——龙门接入时，控制器计算负载源与当前 [PosRef](../../10-motion/01-kinematics-status/PosRef.md) 之间的偏移，使报告的线性位置不发生跳变。
 - **保存**——可保存至闪存；指针在启动时重新解析。
-- **平台**——仅限 v5 central-i。
+- **平台**——适用于独立式和 Central-i v5 控制器上配置为龙门运行的轴。
 
 ## 另请参阅
 

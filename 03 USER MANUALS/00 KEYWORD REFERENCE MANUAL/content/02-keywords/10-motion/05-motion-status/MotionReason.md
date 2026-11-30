@@ -22,8 +22,8 @@ attributes:
   scaling: 1.0
   implemented: partial
 overrides: {}
-last_updated: '2026-05-29'
-doc_revision: '2026.06'
+last_updated: '2026-11-30'
+doc_revision: '2026.11'
 ---
 # MotionReason
 
@@ -94,7 +94,7 @@ The codes cluster into a handful of families, and reading the cluster usually te
 | Highest reason code | 40 | **41** |
 | Value 41 | not defined | A jog move ended because it decelerated to a stop at a forward or reverse software position limit (the reason code paired with [MotionStat](MotionStat.md) bit 20). |
 
-In **v5** a jog-specific software-limit reason code 41 was added (forward or reverse). Codes 0–40 are unchanged. **v5 is central-i only.**
+In **v5** a jog-specific software-limit reason code 41 was added (forward or reverse). Codes 0–40 are unchanged.
 
 ## Examples
 

@@ -27,8 +27,8 @@ overrides:
     range:
     - -2251799813685248
     - 2251799813685247
-last_updated: '2026-05-29'
-doc_revision: '2026.06'
+last_updated: '2026-11-30'
+doc_revision: '2026.11'
 ---
 # Targets
 
@@ -71,7 +71,7 @@ To step through all three from a user program, copy each entry into `AbsTrgt` an
 
 ## Changes between versions
 
-In **v5 (central-i)** the entries are 64-bit integers with the larger range shown in the frontmatter, matching the 64-bit position pipeline. **v5 is central-i only**, so on standalone `Targets` remains a v4 32-bit array.
+In **v5 (central-i)** the entries are 64-bit integers with the larger range shown in the frontmatter, matching the 64-bit position pipeline. Standalone v5 uses signed 32-bit integers for `Targets`.
 
 ## See also
 

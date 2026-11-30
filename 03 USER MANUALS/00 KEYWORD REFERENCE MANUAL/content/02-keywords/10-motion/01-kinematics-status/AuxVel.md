@@ -48,7 +48,7 @@ overrides:
   agm800-ec:
     units: scaling
     scaling: 1.024
-last_updated: '2026-10-10'
+last_updated: '2026-11-30'
 doc_revision: '2026.11'
 ---
 # AuxVel
@@ -87,7 +87,7 @@ AAuxVel             ; read the auxiliary velocity
 
 ## Changes between versions
 
-In **v5 (central-i)** `AuxVel` is 64-bit; the single-difference derivative is unchanged. The data-type/range difference is shown in the frontmatter. **v5 is central-i only.**
+In **v5 (central-i)** `AuxVel` is 64-bit; the single-difference derivative is unchanged. The data-type/range difference is shown in the frontmatter. Standalone v5 uses signed 32-bit integers for `AuxVel`.
 
 ## See also
 

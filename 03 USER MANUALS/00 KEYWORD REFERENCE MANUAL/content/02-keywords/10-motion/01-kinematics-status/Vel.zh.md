@@ -48,7 +48,7 @@ overrides:
   agm800-ec:
     units: scaling
     scaling: 1.024
-last_updated: '2026-10-28'
+last_updated: '2026-11-30'
 doc_revision: '2026.11'
 language: zh-CN
 ---
@@ -135,7 +135,7 @@ AVel[4]             ; read the 1/T velocity measurement
 
 ## 版本变更
 
-在 **v5（central-i）** 中，速度数组为 64 位，`Vel[1]` 的选择方式相同（主编码器 / 双环辅助编码器 / 模拟测速机 / 龙门）。数据类型和范围差异见前置数据。**v5 仅适用于 central-i**，因此在独立模式下 `Vel` 仍为 v4 的 32 位数组。
+在 **v5（central-i）** 中，速度数组为 64 位，`Vel[1]` 的选择方式相同（主编码器 / 双环辅助编码器 / 模拟测速机 / 龙门）。数据类型和范围差异见前置数据。在独立式 v5 控制器上，`Vel` 使用 32 位有符号整数。
 
 ## 另请参阅
 

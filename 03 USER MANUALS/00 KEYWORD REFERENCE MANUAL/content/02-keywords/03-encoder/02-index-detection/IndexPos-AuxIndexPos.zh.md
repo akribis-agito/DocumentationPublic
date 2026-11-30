@@ -1,7 +1,7 @@
 ---
 summary: 记录最近一次检测到编码器索引时的位置。
-last_updated: '2026-05-29'
-doc_revision: '2026.06'
+last_updated: '2026-11-30'
+doc_revision: '2026.11'
 language: zh-CN
 ---
 # IndexPos/AuxIndexPos
@@ -33,7 +33,7 @@ language: zh-CN
 |---|---|---|
 | Stored width | 32-bit | 64-bit |
 
-在 **v5** 中，索引位置以 64 位值保存，与该固件中其他位置计数器所用的更宽位宽相匹配；**v4** 存储 32 位值。除此之外，该关键字的取值与用法保持不变。**v5 仅限 central-i。**
+在 **Central-i v5** 中，索引位置以 64 位值保存，与该固件中其他位置计数器所用的更宽位宽相匹配；**v4** 存储 32 位值。除此之外，该关键字的取值与用法保持不变。在独立式 v5 控制器上，`IndexPos` 和 `AuxIndexPos` 使用 32 位有符号整数。
 
 ## 示例
 

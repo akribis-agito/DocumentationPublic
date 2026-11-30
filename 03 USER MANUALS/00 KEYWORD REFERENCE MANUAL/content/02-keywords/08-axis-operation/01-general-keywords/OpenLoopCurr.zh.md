@@ -90,8 +90,8 @@ overrides:
     range:
     - -14140
     - 14140
-last_updated: '2026-05-29'
-doc_revision: '2026.06'
+last_updated: '2026-11-30'
+doc_revision: '2026.11'
 language: zh-CN
 ---
 # OpenLoopCurr
@@ -133,7 +133,7 @@ AOpenLoopCurr=1000   ; apply a 1000 mA current reference
 
 ## 版本间变更
 
-在 **v5（central-i）** 中，`OpenLoopCurr` 存储为 32 位浮点数而非 v4 的整数，因此可指令小数毫安级的参考；范围和行为在其他方面保持不变。**v5 仅适用于 central-i**——在 standalone 产品上 `OpenLoopCurr` 仍为 v4 整数值。
+在 **v5（central-i）** 中，`OpenLoopCurr` 存储为 32 位浮点数而非 v4 的整数，因此可指令小数毫安级的参考；范围和行为在其他方面保持不变。在独立式 v5 控制器上，`OpenLoopCurr` 使用单精度浮点数。
 
 ## 另请参阅
 

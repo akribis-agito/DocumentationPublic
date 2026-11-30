@@ -43,7 +43,7 @@ overrides:
   agm800-ec:
     units: scaling
     scaling: 1.048576
-last_updated: '2026-10-10'
+last_updated: '2026-11-30'
 doc_revision: '2026.11'
 language: zh-CN
 ---
@@ -116,7 +116,7 @@ ADecel               ; read current deceleration
 
 ## 版本变更
 
-在 **v4** 中，`Decel` 为 32 位整数；在 **v5 (central-i)** 中，为单精度浮点数。超前计算、`AccelFact` 缩放、`EmrgDec` 替代以及急动度交互行为保持不变。**v5 仅适用于 central-i。**
+在 **v4** 中，`Decel` 为 32 位整数；在 **v5 (central-i)** 中，为单精度浮点数。超前计算、`AccelFact` 缩放、`EmrgDec` 替代以及急动度交互行为保持不变。在独立式 v5 控制器上，`Decel` 使用单精度浮点数。
 
 ## 另请参阅
 

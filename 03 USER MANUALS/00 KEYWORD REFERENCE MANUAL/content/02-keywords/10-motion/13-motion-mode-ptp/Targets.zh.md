@@ -27,8 +27,8 @@ overrides:
     range:
     - -2251799813685248
     - 2251799813685247
-last_updated: '2026-05-29'
-doc_revision: '2026.06'
+last_updated: '2026-11-30'
+doc_revision: '2026.11'
 language: zh-CN
 ---
 # Targets
@@ -72,7 +72,7 @@ ABegin               ; and move there
 
 ## 版本间变更
 
-在 **v5（central-i）** 中，条目为 64 位整数，范围如 frontmatter 所示，与 64 位位置流水线匹配。**v5 仅适用于 central-i**，因此在独立型设备上 `Targets` 仍为 v4 的 32 位数组。
+在 **v5（central-i）** 中，条目为 64 位整数，范围如 frontmatter 所示，与 64 位位置流水线匹配。在独立式 v5 控制器上，`Targets` 使用 32 位有符号整数。
 
 ## 另请参阅
 

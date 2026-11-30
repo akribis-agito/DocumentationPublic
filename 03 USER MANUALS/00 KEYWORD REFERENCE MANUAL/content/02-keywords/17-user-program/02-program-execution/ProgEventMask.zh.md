@@ -27,8 +27,8 @@ overrides:
     range:
     - -2251799813685248
     - 2251799813685247
-last_updated: '2026-06-02'
-doc_revision: '2026.06'
+last_updated: '2026-11-30'
+doc_revision: '2026.11'
 language: zh-CN
 ---
 # ProgEventMask
@@ -50,7 +50,7 @@ language: zh-CN
 
 ## 版本间变更
 
-在 v4（独立版和 Central-i v4）上，掩码存储为 32 位有符号整数；[ProgEventVal](ProgEventVal.md) 同样如此。在 Central-i v5 上，`ProgEventMask` 和 `ProgEventVal` 均扩展为 64 位有符号整数，因此可以对 64 位状态字（例如宽位图）进行全宽掩码和比较。
+在 v4 和独立式 v5 控制器上，掩码存储为 32 位有符号整数；[ProgEventVal](ProgEventVal.md) 同样如此。在 Central-i v5 上，`ProgEventMask` 和 `ProgEventVal` 均扩展为 64 位有符号整数，因此可以对 64 位状态字（例如宽位图）进行全宽掩码和比较。
 
 ## 示例
 

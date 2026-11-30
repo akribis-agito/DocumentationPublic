@@ -26,8 +26,8 @@ overrides:
     range:
     - -1
     - 23
-last_updated: '2026-09-25'
-doc_revision: '2026.09'
+last_updated: '2026-11-30'
+doc_revision: '2026.11'
 language: zh-CN
 ---
 # MotionMode
@@ -81,7 +81,7 @@ language: zh-CN
 | Mode 22 | 未定义 | **PVAJ** —— 在本轴上执行下载的位置/速度/加速度/加加速度列表（[PVAJ 概述](../15-motion-mode-pvaj/00-overview.md)） |
 | Mode 23 | 未定义 | **MultiAxisPVAJ** —— 将同一列表作为单一协调运动跨多个轴执行 |
 
-v5 新增了两种正弦曲线点到点模式，以及两种 PVAJ 模式（22/23）—— 后者遵循下载的轨迹表，而非由控制器计算的曲线，参见 [PVAJ 概述](../15-motion-mode-pvaj/00-overview.md)。PVAJ 模式**仅适用于 AGM800**，且要求列表在 `Begin` 之前完成校验与使能。与其他 PTP 系列模式一样，正弦模式（20/21）受 `Begin` 在 [MaxVel](../../06-protections/03-motion/general-maximum-limits/MaxVel.md)（错误 271）和 [MaxAcc](../../06-protections/03-motion/general-maximum-limits/MaxAcc.md)（错误 324）上的双重闸门约束。**v5 仅适用于 central-i。**
+Central-i v5 新增了两种正弦曲线点到点模式，以及两种 PVAJ 模式（22/23）—— 后者遵循下载的轨迹表，而非由控制器计算的曲线，参见 [PVAJ 概述](../15-motion-mode-pvaj/00-overview.md)。PVAJ 模式**仅适用于 AGM800**，且要求列表在 `Begin` 之前完成校验与使能。与其他 PTP 系列模式一样，正弦模式（20/21）受 `Begin` 在 [MaxVel](../../06-protections/03-motion/general-maximum-limits/MaxVel.md)（错误 271）和 [MaxAcc](../../06-protections/03-motion/general-maximum-limits/MaxAcc.md)（错误 324）上的双重闸门约束。
 
 ## 示例
 

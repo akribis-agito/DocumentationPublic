@@ -22,8 +22,8 @@ attributes:
   scaling: 1.0
   implemented: final
 overrides: {}
-last_updated: '2026-06-02'
-doc_revision: '2026.06'
+last_updated: '2026-11-30'
+doc_revision: '2026.11'
 ---
 # GantryFdbkSrc
 
@@ -55,7 +55,7 @@ AGantryFdbkSrc       ; read the configured source code
 - **Set on wrong axis** — consulted on the master axis only; writes elsewhere are stored but ignored.
 - **Engagement offset** — at gantry engagement the controller computes an offset between the load source and the current [PosRef](../../10-motion/01-kinematics-status/PosRef.md) so the reported linear position does not jump.
 - **Save** — flash-saveable; the pointer is re-resolved at boot.
-- **Platform** — v5 central-i only.
+- **Platform** — Standalone and Central-i v5 on axes configured for gantry operation.
 
 ## See also
 

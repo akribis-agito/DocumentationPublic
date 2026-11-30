@@ -22,8 +22,8 @@ attributes:
   scaling: 1.0
   implemented: final
 overrides: {}
-last_updated: '2026-06-02'
-doc_revision: '2026.06'
+last_updated: '2026-11-30'
+doc_revision: '2026.11'
 language: zh-CN
 ---
 # CIDeviceType
@@ -80,7 +80,7 @@ ACIDeviceType=0x00000003
 
 ## 版本间变更
 
-v5 是仅 Central-i 的 64 位固件。它在上述驱动器/I/O/仿真类别之外新增了一个真实设备类别（值 0x5），并增加了额外的驱动器适配器子类型变体。类别编码以及驱动器/I/O/仿真值在其他方面保持不变。
+Central-i v5 在上述驱动器/I/O/仿真类别之外新增了一个真实设备类别（值 0x5），并增加了额外的驱动器适配器子类型变体。类别编码以及驱动器/I/O/仿真值在其他方面保持不变。
 
 ## 另请参阅
 

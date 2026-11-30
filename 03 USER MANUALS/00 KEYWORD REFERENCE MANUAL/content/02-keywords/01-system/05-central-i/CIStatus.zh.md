@@ -22,7 +22,7 @@ attributes:
   scaling: 1.0
   implemented: final
 overrides: {}
-last_updated: '2026-09-29'
+last_updated: '2026-11-30'
 doc_revision: '2026.11'
 language: zh-CN
 ---
@@ -100,7 +100,7 @@ ACIStatus[4]                   ; count of synchronous-message errors
 - **在 [CIDisconnect](CIDisconnect.md) 之后。** 所有报告的元素都清零为 `0`：状态机读为 `0`（disabled），三个错误计数复位，最后错误字段清零。
 - **上电。** 每个端口的初始状态为 `0`（disabled）；[CIAutoConnect](CIAutoConnect.md) 会在启动期间将端口驱至 `1`（in process）再到 `3`（connected）。在端口连接之前，[CIIdentity](CIIdentity.md) 同样无意义。
 - **仿真设备。** 当 [CIDeviceType](CIDeviceType.md) 设为仿真类时，端口在 [CIConnect](CIConnect.md) 时直接跳到 `3`（connected）——错误计数器保持为零，因为并无真实帧交换。
-- **独立式产品。** Central-i 端口在独立式硬件上不存在；该关键字在那里没有有意义的读数。v5 固件仅为 central-i，因此 `CIStatus` 在 v5 中始终相关。
+- **独立式产品。** Central-i 端口在独立式硬件上不存在；该关键字在那里没有有意义的读数。
 
 ## 另请参阅
 

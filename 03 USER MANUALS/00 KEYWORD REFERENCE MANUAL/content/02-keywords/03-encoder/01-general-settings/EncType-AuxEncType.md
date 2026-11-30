@@ -1,7 +1,7 @@
 ---
 summary: Selects the encoder feedback type (incremental, SIN/COS, absolute, or analog).
-last_updated: '2026-09-25'
-doc_revision: '2026.09'
+last_updated: '2026-11-30'
+doc_revision: '2026.11'
 ---
 # EncType/AuxEncType
 
@@ -52,7 +52,7 @@ For an analog SIN/COS encoder, also refer to [SinCosSetup](SinCosSetup-AuxSinCos
 | Tamagawa (value 8) | Supported on a standalone controller. On a central-i master, do not use it as the main encoder: `EncType=8` repeatedly changes an unrelated remote-drive setting (see the caution above) | Supported (central-i) |
 | `EncAbsBits` / `AuxEncAbsBits` with a Tamagawa encoder on central-i | Must be set by hand, before selecting type 8 (the write is refused afterwards) | Must be set by hand; the write is accepted at any time |
 
-Both versions enumerate encoder types up to value 8 (Tamagawa). As always, supported types are ultimately determined by the product hardware. **v5 is central-i only.**
+Both versions enumerate encoder types up to value 8 (Tamagawa). As always, supported types are ultimately determined by the product hardware.
 
 ## Examples
 

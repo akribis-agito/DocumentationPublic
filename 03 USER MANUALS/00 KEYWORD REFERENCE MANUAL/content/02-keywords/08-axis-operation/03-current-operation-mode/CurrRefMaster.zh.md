@@ -62,8 +62,8 @@ overrides:
     range:
     - 0
     - 5
-last_updated: '2026-06-02'
-doc_revision: '2026.06'
+last_updated: '2026-11-30'
+doc_revision: '2026.11'
 language: zh-CN
 ---
 # CurrRefMaster
@@ -72,7 +72,7 @@ language: zh-CN
 
 ## 概述
 
-`CurrRefMaster` 是从动驱动模式中使用的主轴索引（从 0 开始）：从轴从主轴的 `CurrRef` 复制其电流参考（`CurrRef`）。它仅在 [CurrCmdSrc](CurrCmdSrc.md) = 3 时适用，该值仅存在于 central-i v5 固件中。
+`CurrRefMaster` 是从动驱动模式中使用的主轴索引（从 0 开始）：从轴从主轴的 `CurrRef` 复制其电流参考（`CurrRef`）。它仅在 [CurrCmdSrc](CurrCmdSrc.md) = 3 时适用。
 
 ## 工作原理
 
@@ -103,7 +103,7 @@ ACurrRefMaster=0     ; copy current reference from axis A
 - **主轴不在电流模式** —— 从轴仍复制 `CurrRef[master]`；如果主轴处于位置或速度模式，从轴跟随位置 / 速度环在 `CurrRef` 中所保持的值。
 - **超出范围** —— 超过轴数量的值被拒绝。
 - **保存** —— 可保存至闪存。
-- **平台** —— 仅 v5 central-i。
+- **平台** —— 适用于独立式和 Central-i v5 控制器。跟随另一轴需要多轴控制器。
 
 ## 另请参阅
 

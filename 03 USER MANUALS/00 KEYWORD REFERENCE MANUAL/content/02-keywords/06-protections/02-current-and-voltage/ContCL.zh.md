@@ -107,8 +107,8 @@ overrides:
     - 10
     - 7070
     default: 7070
-last_updated: '2026-05-30'
-doc_revision: '2026.06'
+last_updated: '2026-11-30'
+doc_revision: '2026.11'
 language: zh-CN
 ---
 # ContCL
@@ -166,7 +166,7 @@ $$
 
 ## 版本间变化
 
-在 **v4** 中 `ContCL` 是 32 位整数；在 **v5**（仅 central-i）中它是 32 位浮点数（`float32`）。I²t 机制保持不变。
+在 **v4** 中 `ContCL` 是 32 位整数；在 **v5** 中它是 32 位浮点数（`float32`）。I²t 机制保持不变。
 
 ## 示例
 

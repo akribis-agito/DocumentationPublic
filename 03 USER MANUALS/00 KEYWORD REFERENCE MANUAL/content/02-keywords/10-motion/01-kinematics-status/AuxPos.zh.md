@@ -27,8 +27,8 @@ overrides:
     range:
     - -2251799813685248
     - 2251799813685247
-last_updated: '2026-06-02'
-doc_revision: '2026.06'
+last_updated: '2026-11-30'
+doc_revision: '2026.11'
 language: zh-CN
 ---
 # AuxPos
@@ -70,7 +70,7 @@ AAuxPos=0           ; preset to zero (axis must be disabled)
 
 ## 版本间差异
 
-在 **v5（central-i）** 中，`AuxPos` 是 64 位值；其读取、双环和误差映射用途相同。数据类型/范围的差异显示在 frontmatter 中。**v5 仅适用于 central-i**，因此在 standalone 上 `AuxPos` 仍为 v4 的 32 位值。
+在 **v5（central-i）** 中，`AuxPos` 是 64 位值；其读取、双环和误差映射用途相同。数据类型/范围的差异显示在 frontmatter 中。在独立式 v5 控制器上，`AuxPos` 使用 32 位有符号整数。
 
 ## 另请参阅
 

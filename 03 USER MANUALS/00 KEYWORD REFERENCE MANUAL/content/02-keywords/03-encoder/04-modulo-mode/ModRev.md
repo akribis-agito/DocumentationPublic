@@ -22,8 +22,8 @@ attributes:
   scaling: 1.0
   implemented: final
 overrides: {}
-last_updated: '2026-05-29'
-doc_revision: '2026.06'
+last_updated: '2026-11-30'
+doc_revision: '2026.11'
 ---
 # ModRev
 
@@ -101,7 +101,7 @@ AModRev=0            ; disable modulo mode
 |---|---|---|
 | Wrapped position pipeline | 32-bit ([Pos](../../10-motion/01-kinematics-status/Pos.md) is 32-bit) | **64-bit** ([Pos](../../10-motion/01-kinematics-status/Pos.md) is 64-bit) |
 
-In **v5** the feedback pipeline moved to 64-bit, so the wrap arithmetic operates on a 64-bit `Pos` and the references. The divisor range is unchanged. **v5 is central-i only.**
+On **Central-i v5** the feedback pipeline moved to 64-bit, so the wrap arithmetic operates on a 64-bit `Pos` and the references. The divisor range is unchanged.
 
 ## See also
 

@@ -22,8 +22,8 @@ attributes:
   scaling: 1.0
   implemented: final
 overrides: {}
-last_updated: '2026-05-29'
-doc_revision: '2026.06'
+last_updated: '2026-11-30'
+doc_revision: '2026.11'
 ---
 # CurrCmdSrc
 
@@ -42,25 +42,26 @@ The controller generates the current reference according to the value as follows
 | 0 | Analog current command input | `CurrRef` is set directly from the filtered analog input configured as the current command (see [AInMode](../../../02-keywords/05-inputs-outputs/02-analog-inputs/AInMode.md)). The axis stays in current mode for [CurrCmdHTime](CurrCmdHTime.md)`[1]` (or indefinitely if it is negative). |
 | 1 | User-defined table | `CurrRef` steps through the [CurrCmdVal](CurrCmdVal.md) table, ramping toward each entry at [CurrCmdSlope](CurrCmdSlope.md) and holding it for [CurrCmdHTime](CurrCmdHTime.md), advancing via [CurrCmdIndex](CurrCmdIndex.md). |
 | 2 | User-defined table (interpolated) | Same handling as value 1 in current firmware — interpolated handling is reserved for a future release. |
-| 3 | Master axis current command | `CurrRef` is copied from the master axis' `CurrRef` (master selected by [CurrRefMaster](CurrRefMaster.md)). Timed by [CurrCmdHTime](CurrCmdHTime.md)`[1]` exactly like the analog source. **central-i v5 only.** |
+| 3 | Master axis current command | `CurrRef` is copied from the master axis' `CurrRef` (master selected by [CurrRefMaster](CurrRefMaster.md)). Timed by [CurrCmdHTime](CurrCmdHTime.md)`[1]` exactly like the analog source. |
+| 4 | Cyclic EtherCAT current command | On drives supporting cyclic torque control, the EtherCAT master supplies the command. |
 
 Any unexpected value forces `CurrRef` to 0.
 
 Whichever source is selected, the generated `CurrRef` then passes through the shared current-output stage: it is clamped by the current limits ([CurrLimMode](../../06-protections/02-current-and-voltage/CurrLimMode.md) / [PeakCL](../../06-protections/02-current-and-voltage/PeakCL.md), setting [StatReg](../../07-status-and-faults/StatReg.md) bit 21 when saturated) and inverted by [CurrDir](../../09-current-and-voltage/02-motor-variables/CurrDir.md) before it reaches the current loop. A value above the active limit is clipped regardless of source.
 
-> **Note:** Values 1 and 2 currently behave identically. Value 3 (master-axis slave drive) exists only in the central-i v5 firmware; the standalone/v4 firmware accepts `CurrCmdSrc` of 0–2 only.
+> **Note:** Values 1 and 2 currently behave identically.
 
 ## Examples
 
 ```text
 ACurrCmdSrc=1        ; use the user-defined CurrCmdVal table
-ACurrCmdSrc=3        ; follow a master axis (slave drive, central-i v5)
+ACurrCmdSrc=3        ; follow a master axis (multi-axis drive, v5)
 ```
 
 ### Edge cases
 
 - **Wrong mode** ([OperationMode](../01-general-keywords/OperationMode.md) ≠ 1) — `CurrCmdSrc` is **not consulted**; writes take effect immediately but the new source only applies once the axis enters current mode.
-- **Out of range** — values outside the valid range (`0`–`2` on v4, `0`–`3` on v5) are **rejected** by the parameter table with an out-of-range error, not accepted. (The current generator's fallback that forces `CurrRef = 0` on an unexpected source value is an internal safeguard, not the path taken for a user write the table has already refused.)
+- **Out of range** — values outside the valid range (`0`–`2` on v4, `0`–`4` on v5) are **rejected** by the parameter table with an out-of-range error, not accepted. (The current generator's fallback that forces `CurrRef = 0` on an unexpected source value is an internal safeguard, not the path taken for a user write the table has already refused.)
 - **Source 0 with no analog mapping** — if no analog input is mapped to function 2 (current command) via [AInMode](../../05-inputs-outputs/02-analog-inputs/AInMode.md), `CurrRef` reads as `0`.
 - **Source 3 on v4** — rejected by the v4 parameter table (max value is 2); attempting `CurrCmdSrc = 3` returns an out-of-range error.
 - **Master loss (source 3)** — if [CurrRefMaster](CurrRefMaster.md) points to a stopped or invalid axis the slave's `CurrRef` mirrors whatever the master holds (typically `0`).
@@ -69,7 +70,7 @@ ACurrCmdSrc=3        ; follow a master axis (slave drive, central-i v5)
 
 ## Changes between versions
 
-central-i v5 adds source value 3 (master-axis current command), extending the valid range to 0–3 (standalone/v4: 0–2). Source 3 makes the axis a slave drive that copies the master axis' current reference; see [CurrRefMaster](CurrRefMaster.md).
+In v4 the available sources are 0–2. In v5, source 3 can follow another axis on the same multi-axis controller. Source 4 requires cyclic EtherCAT torque support.
 
 ## See also
 

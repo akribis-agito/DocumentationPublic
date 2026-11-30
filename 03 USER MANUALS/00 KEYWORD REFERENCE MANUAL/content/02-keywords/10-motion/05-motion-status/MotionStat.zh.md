@@ -22,8 +22,8 @@ attributes:
   scaling: 1.0
   implemented: final
 overrides: {}
-last_updated: '2026-05-29'
-doc_revision: '2026.06'
+last_updated: '2026-11-30'
+doc_revision: '2026.11'
 language: zh-CN
 ---
 # MotionStat
@@ -84,7 +84,7 @@ language: zh-CN
 | 位 20 | 未定义 | **点动软件限位到达**（`0x00100000`） |
 | 运动结束清除掩码 | `0xFFFC0000`（清除位 0–17） | `0xFFE00000`（清除位 0–20） |
 
-**v5** 新增位 20，报告点动运动因接近软件位置限位而结束，同时运动结束清除掩码相应扩展。**v5 仅限 central-i。**
+**v5** 新增位 20，报告点动运动因接近软件位置限位而结束，同时运动结束清除掩码相应扩展。
 
 位 20 仅在点动运动时置位，在规划器速度被钳制至使轴恰好在 [FwdPLim](../../06-protections/03-motion/position-limit-protection/FwdPLim.md)/[RevPLim](../../06-protections/03-motion/position-limit-protection/RevPLim.md) 处停止的减速曲线的那个周期置位，并与减速位（5）一同置位。点动减速至规划器速度接近零（一个小的固定阈值）后，运动进入平滑结束等待，并以 [MotionReason](MotionReason.md) = 41 结束。在其他运动模式下，同样的软件限位钳制仅置位减速位（5），从不置位位 20。
 

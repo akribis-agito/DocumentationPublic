@@ -27,8 +27,8 @@ overrides:
     range:
     - -2251799813685248
     - 2251799813685247
-last_updated: '2026-06-02'
-doc_revision: '2026.06'
+last_updated: '2026-11-30'
+doc_revision: '2026.11'
 ---
 # AbsTrgt
 
@@ -131,7 +131,7 @@ If [InTargetStat](../05-motion-status/InTargetStat.md) does not reach 4, either 
 
 ## Changes between versions
 
-In **v5 (central-i)** `AbsTrgt` is a 64-bit integer with the larger range shown in the frontmatter, matching the 64-bit position pipeline; the validation and profiler use are unchanged. **v5 is central-i only**, so on standalone `AbsTrgt` remains the v4 32-bit value.
+In **v5 (central-i)** `AbsTrgt` is a 64-bit integer with the larger range shown in the frontmatter, matching the 64-bit position pipeline; the validation and profiler use are unchanged. Standalone v5 uses signed 32-bit integers for `AbsTrgt`.
 
 ## See also
 

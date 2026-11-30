@@ -22,7 +22,7 @@ attributes:
   scaling: 1.0
   implemented: final
 overrides: {}
-last_updated: '2026-10-10'
+last_updated: '2026-11-30'
 doc_revision: '2026.11'
 ---
 # ForceMotorOn
@@ -34,8 +34,6 @@ Enables the motor before commutation is done, for current-loop tuning only.
 `ForceMotorOn` enables the motor **even though the axis has not been commutated (phased) yet**. Normally the controller refuses to enable an un-phased axis, and it will trip an enabled axis off the instant phasing is found to be missing, because driving an un-phased motor can inject DC current into a single winding. `ForceMotorOn` is the deliberate, guarded exception to that rule: it is intended for **current-loop tuning**, where you need the power stage live while the motor is held under current control before phasing has been performed.
 
 Because it overrides a safety interlock, the enable is protected. On a supported axis, writing `ForceMotorOn` only takes effect when the write carries the specific reserved value **`555851`**; any other value is rejected with error `148` and the motor is not forced on. Reading `ForceMotorOn` returns the current state: `1` while the forced-on (un-phased) enable is active, `0` otherwise.
-
-Available on central-i (v5).
 
 The six-axis AGM800-EC configuration supports motion and motor enable only on axes A–F, including simulated motors. The remaining ports retain supported non-motion functions. Read [Identity](../../01-system/01-status/Identity.md) field 23 for the servo-axis count and field 16 for the allocated port count.
 
@@ -73,7 +71,7 @@ AMotorOn=0           ; disable; ForceMotorOn returns to 0 automatically
 - **No-phasing trip** — if an enabled axis is found un-phased while `ForceMotorOn = 0`, it is disabled and [ConFlt](../../07-status-and-faults/ConFlt.md) = `1080` (no phasing detected) is recorded. See [MotorReason](../../07-status-and-faults/MotorReason.md).
 - **Gantry** — gantry control is dropped for an un-phased pair before the force-on proceeds.
 - **Intended use** — current-loop tuning only. Do not use it to attempt position/velocity motion on an un-phased motor.
-- **Platform** — v5 central-i only.
+- **Platform** — Standalone and Central-i v5.
 
 ## See also
 

@@ -27,8 +27,8 @@ overrides:
     - -2251799813685248
     - 2251799813685247
 summary: Read-only feedback position before error-mapping correction.
-last_updated: '2026-05-29'
-doc_revision: '2026.06'
+last_updated: '2026-11-30'
+doc_revision: '2026.11'
 ---
 # PosBeforeMap
 
@@ -64,7 +64,7 @@ APosBeforeMap        ; read the uncorrected feedback position
 - **Main encoder only** — always reflects this axis's main encoder, regardless of the source [MapEncoder](MapEncoder.md) selects for the lookup.
 - **Motor off** — sampled every cycle regardless; useful for diagnostics with the servo off.
 - **With modulus ([ModRev](../03-encoder/04-modulo-mode/ModRev.md) ≠ 0)** — on v5 (central-i), `PosBeforeMap` is re-captured *after* the modulus wrap, so it reflects the rolled-over (in-range) encoder value on the cycle a wrap occurs. On v4 it is captured once *before* the wrap, so it can momentarily read just outside the modulus range on the wrap cycle. The difference is observable only while modulus is active.
-- **Platform** — v5 widens to 64-bit; v4 is 32-bit. Units are user units in both cases.
+- **Platform** — Central-i v5 uses 64 bits. Standalone v5 and v4 use 32 bits. Units are user units in both cases.
 
 ## Changes between versions
 
@@ -73,7 +73,7 @@ APosBeforeMap        ; read the uncorrected feedback position
 | Data type | 32-bit (`long`) | **64-bit (`long long`)** |
 | Range | ±2,147,483,647 | ±2,251,799,813,685,247 |
 
-In **v5** the feedback pipeline is 64-bit, so `PosBeforeMap` mirrors the wider [Pos](../10-motion/01-kinematics-status/Pos.md) range. v5 is **central-i only**; on standalone it remains the 32-bit v4 value.
+On **Central-i v5** the feedback pipeline is 64-bit, so `PosBeforeMap` mirrors the wider [Pos](../10-motion/01-kinematics-status/Pos.md) range. Standalone v5 uses signed 32-bit integers for `PosBeforeMap`.
 
 ## See also
 

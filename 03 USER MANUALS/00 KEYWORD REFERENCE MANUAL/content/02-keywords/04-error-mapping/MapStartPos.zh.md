@@ -27,7 +27,7 @@ overrides:
     - -2251799813685248
     - 2251799813685247
 summary: 各误差映射维度的起始位置，以编码器计数表示。
-last_updated: '2026-10-17'
+last_updated: '2026-11-30'
 doc_revision: '2026.11'
 language: zh-CN
 ---
@@ -77,7 +77,7 @@ AMapStartPos[1]          ; read the start position of the first dimension
 | 数据类型 | 32 位（`long`） | **64 位（`long long`）** |
 | 范围 | ±2,147,483,647 | ±2,251,799,813,685,247 |
 
-在 **v5** 中位置流水线为 64 位，因此映射起始位置以 64 位值存储，以匹配更宽的 [Pos](../10-motion/01-kinematics-status/Pos.md)/[PosBeforeMap](PosBeforeMap.md) 范围。v5 **仅 central-i** 可用；在 standalone 上 `MapStartPos` 仍为 32 位的 v4 值。
+在 **Central-i v5** 中位置流水线为 64 位，因此映射起始位置以 64 位值存储，以匹配更宽的 [Pos](../10-motion/01-kinematics-status/Pos.md)/[PosBeforeMap](PosBeforeMap.md) 范围。在独立式 v5 控制器上，`MapStartPos` 使用 32 位有符号整数。
 
 > **电机使能时修改映射。** 静止时写入将在下一个控制周期生效。由于映射修正的是反馈（[Pos](../10-motion/01-kinematics-status/Pos.md)），修正后的位置可能发生一次阶跃，伺服会使轴移动该阶跃量。若要使变化平缓（轴仍会移动整个修正量：斜坡退出时一次、斜坡接入时一次），请先将 [MapErrOnStep](MapErrOnStep.md) 设为较小的值（斜坡需要 `16384 / MapErrOnStep` 个周期，例如 `16` 约为 1024 个周期；默认值 `0` 和 `16384` 会在一个周期内接入或断开整个修正，本身就是阶跃），再将 [MapType](MapType.md) 设为 `0`，等待断开斜坡完成（约 `16384 / MapErrOnStep` 个控制周期；`Pos` 等于 `PosBeforeMap` 并不可靠，因为斜坡仍在进行时较小的修正值也可能读数为 0）后再修改映射，然后重新开启 `MapType`，使修正值按斜坡重新接入。断开斜坡完成后，实际施加的偏置保持为 0（[MapErrOffset](MapErrOffset.md) 关键字本身保持其值），重新开启映射后按 [MapErrOffRamp](MapErrOffRamp.md) 斜坡恢复。轴运动中时写入被拒绝（错误 21）。在此更改之前的固件上，电机使能时的写入会被拒绝（错误 22）。
 

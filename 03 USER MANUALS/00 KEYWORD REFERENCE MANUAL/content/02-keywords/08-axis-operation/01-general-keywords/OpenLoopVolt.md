@@ -57,8 +57,8 @@ overrides:
     - 0
     - 625.0
     scaling: 3.125
-last_updated: '2026-06-02'
-doc_revision: '2026.06'
+last_updated: '2026-11-30'
+doc_revision: '2026.11'
 ---
 # OpenLoopVolt
 
@@ -100,7 +100,7 @@ AOpenLoopVolt=500    ; set the injection amplitude (PWM scaling, capped at 20%)
 
 ## Changes between versions
 
-In **v5 (central-i)** `OpenLoopVolt` is stored as a 32-bit float rather than the v4 integer, and uses the remote PWM scaling factor; the 20 % PWM cap and the phase-A sinusoid behaviour are unchanged. **v5 is central-i only** — on the standalone product `OpenLoopVolt` remains the v4 integer value.
+In **v5 (central-i)** `OpenLoopVolt` is stored as a 32-bit float rather than the v4 integer, and uses the remote PWM scaling factor; the 20 % PWM cap and the phase-A sinusoid behaviour are unchanged. Standalone v5 uses single-precision floating point for `OpenLoopVolt`.
 
 ## See also
 

@@ -22,7 +22,7 @@ attributes:
   scaling: 1.0
   implemented: final
 overrides: {}
-last_updated: '2026-09-29'
+last_updated: '2026-11-30'
 doc_revision: '2026.11'
 language: zh-CN
 ---
@@ -30,7 +30,7 @@ language: zh-CN
 
 选择向量运动急动限制的应用方式：0 为梯形曲线，1 为急动限制 S 形曲线。
 
-> 仅适用于 v5（central-i）。
+> 在 v5 中，Central-i 及除 AGD301-ET 系列以外的独立式产品支持加加速度限制运动。
 
 ## 概述
 

@@ -27,8 +27,8 @@ overrides:
     range:
     - -2251799813685248
     - 2251799813685247
-last_updated: '2026-06-02'
-doc_revision: '2026.06'
+last_updated: '2026-11-30'
+doc_revision: '2026.11'
 language: zh-CN
 ---
 # ProgEventVal
@@ -51,7 +51,7 @@ AProgEventVal[1]=100 ; threshold of 100 (in the monitored parameter's user units
 
 ## 版本间变更
 
-在 v4（独立版和 central-i v4）中，`ProgEventVal` 为 32 位有符号整数；[ProgEventMask](ProgEventMask.md) 亦同。在 central-i v5 中，两者均扩展为 64 位有符号整数，使更宽的触发源能够以全位宽进行比较。
+在 v4 和独立式 v5 控制器上，`ProgEventVal` 为 32 位有符号整数；[ProgEventMask](ProgEventMask.md) 亦同。在 central-i v5 中，两者均扩展为 64 位有符号整数，使更宽的触发源能够以全位宽进行比较。
 
 ## 另请参阅
 

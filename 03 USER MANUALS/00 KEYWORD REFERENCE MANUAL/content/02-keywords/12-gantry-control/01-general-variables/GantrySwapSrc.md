@@ -22,8 +22,8 @@ attributes:
   scaling: 1.0
   implemented: final
 overrides: {}
-last_updated: '2026-06-02'
-doc_revision: '2026.06'
+last_updated: '2026-11-30'
+doc_revision: '2026.11'
 ---
 # GantrySwapSrc
 
@@ -35,7 +35,7 @@ Selects the position source that decides on-the-fly switching between dual-loop 
 
 When the gantry is configured for dual-loop control ([GantryDLoopOn](GantryDLoopOn.md) = 1) and on-the-fly swapping is enabled, the controller reads the live value of this source each cycle and uses it to decide which feedback the linear position loop should close on: inside a configured position window it uses the load (dual-loop) feedback; outside that window it falls back to the motor-encoder (single-loop) feedback. This lets a gantry use a high-accuracy load measurement only over the part of the travel where that measurement is valid, and revert to the motor encoders elsewhere — without a position jump.
 
-It is axis-scoped (configured on the gantry master), saved to flash, and settable with the motor on but not while in motion. Available on central-i (v5).
+It is axis-scoped (configured on the gantry master), saved to flash, and settable with the motor on but not while in motion.
 
 ## How it works
 
@@ -61,7 +61,7 @@ AGantrySwapSrc        ; read the configured source code
 - **Swapping not enabled** — `GantrySwapSrc` is stored but has no effect unless dual-loop gantry control and on-the-fly swapping are both enabled.
 - **Set on wrong axis** — consulted on the gantry master axis only; writes elsewhere are stored but ignored.
 - **Save** — flash-saveable; the pointer is re-resolved at boot.
-- **Platform** — v5 central-i only.
+- **Platform** — Standalone and Central-i v5 on axes configured for gantry operation.
 
 ## See also
 

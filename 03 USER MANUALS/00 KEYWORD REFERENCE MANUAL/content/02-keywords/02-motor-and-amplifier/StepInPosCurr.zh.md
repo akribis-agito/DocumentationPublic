@@ -90,8 +90,8 @@ overrides:
     range:
     - 0
     - 7070
-last_updated: '2026-05-29'
-doc_revision: '2026.06'
+last_updated: '2026-11-30'
+doc_revision: '2026.11'
 language: zh-CN
 ---
 # StepInPosCurr
@@ -122,7 +122,7 @@ AStepInPosCurr          ; query the current value
 
 ## 版本间变更
 
-在 **v5（central-i）** 中，此参数为 32 位浮点值（`float32`），而非 v4 的整数；它仍以 mA 表示。v5 仅适用于 central-i。
+在 **v5（central-i）** 中，此参数为 32 位浮点值（`float32`），而非 v4 的整数；它仍以 mA 表示。在独立式 v5 控制器上，`StepInPosCurr` 使用单精度浮点数。
 
 ## 另请参阅
 

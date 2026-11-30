@@ -27,8 +27,8 @@ overrides:
     range:
     - -2251799813685248
     - 2251799813685247
-last_updated: '2026-05-29'
-doc_revision: '2026.06'
+last_updated: '2026-11-30'
+doc_revision: '2026.11'
 language: zh-CN
 ---
 # MasterPos
@@ -70,7 +70,7 @@ AMasterPos          ; read the accumulated scaled master position
 
 ## 版本间变更
 
-在 **v5（central-i）** 中，`MasterPos` 以 64 位值报告，具有前置参数中所示的更大范围。v5 的累积应用完整的 `MasterFact / MasterFactDen` 比值（保留小数余数），并支持 32 位、64 位和浮点型主变量；v4 仅将 `MasterFact` 分子（相对于基数 65536 缩放）应用于 32 位主变量。**v5 仅适用于 central-i**，因此在独立版本上，`MasterPos` 仍为 v4 的 32 位值。
+在 **v5（central-i）** 中，`MasterPos` 以 64 位值报告，具有前置参数中所示的更大范围。v5 的累积应用完整的 `MasterFact / MasterFactDen` 比值（保留小数余数），并支持 32 位、64 位和浮点型主变量；v4 仅将 `MasterFact` 分子（相对于基数 65536 缩放）应用于 32 位主变量。在独立式 v5 控制器上，`MasterPos` 使用 32 位有符号整数。
 
 ## 另请参阅
 

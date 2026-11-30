@@ -90,8 +90,8 @@ overrides:
     range:
     - -14140
     - 14140
-last_updated: '2026-06-02'
-doc_revision: '2026.06'
+last_updated: '2026-11-30'
+doc_revision: '2026.11'
 language: zh-CN
 ---
 # CurrCmdVal
@@ -109,7 +109,7 @@ language: zh-CN
 1. `CurrRef` 以 [CurrCmdSlope](CurrCmdSlope.md)`[index]` 设定的速率向 `CurrCmdVal[index]` 进行斜坡过渡（斜坡过渡期间斜坡计数器 [CurrCmdCntr](CurrCmdCntr.md) 保持为 0）。
 2. 一旦 `CurrRef` 到达 `CurrCmdVal[index]`，保持计时器 [CurrCmdCntr](CurrCmdCntr.md) 开始向上计数，并与 [CurrCmdHTime](CurrCmdHTime.md)`[index]` 比较，以决定何时推进到下一条目或退出电流模式。
 
-每个条目是电流参考向其进行斜坡过渡的目标（单位为 mA）；正值和负值对应两个电流方向。所得的参考值在到达电流环之前仍受电流限制（[CurrLimMode](../../06-protections/02-current-and-voltage/CurrLimMode.md)、[PeakCL](../../06-protections/02-current-and-voltage/PeakCL.md)）以及 [CurrDir](../../09-current-and-voltage/02-motor-variables/CurrDir.md) 极性反转的约束；指令值高于活动限值时会被限幅，并设置电流饱和状态（[StatReg](../../07-status-and-faults/StatReg.md) bit 21）。范围是对称的：独立式/v4 存储整数毫安；central-i v5 将该值存储为 32 位浮点数（参见版本间的变化）。
+每个条目是电流参考向其进行斜坡过渡的目标（单位为 mA）；正值和负值对应两个电流方向。所得的参考值在到达电流环之前仍受电流限制（[CurrLimMode](../../06-protections/02-current-and-voltage/CurrLimMode.md)、[PeakCL](../../06-protections/02-current-and-voltage/PeakCL.md)）以及 [CurrDir](../../09-current-and-voltage/02-motor-variables/CurrDir.md) 极性反转的约束；指令值高于活动限值时会被限幅，并设置电流饱和状态（[StatReg](../../07-status-and-faults/StatReg.md) bit 21）。范围是对称的：v4 存储整数毫安；v5 将该值存储为 32 位浮点数（参见版本间的变化）。
 
 下图显示了一个两条目序列（`CurrCmdVal[1]` = 364 mA 保持 500 ms，然后斜坡过渡至 `CurrCmdVal[2]` = -500 mA 保持 1000 ms，并以 `CurrCmdHTime[3]` = 0 结束该序列）。保持计时器 [CurrCmdCntr](CurrCmdCntr.md) 仅在平坦的保持段期间运行 —— 在每个斜坡过渡段中始终保持为 0。
 
@@ -136,7 +136,7 @@ ACurrCmdVal[2]=-500  ; second current reference (mA)
 
 ## 版本间的变化
 
-central-i v5 将每个 `CurrCmdVal` 条目存储为 32 位浮点数（独立式/v4：32 位整数毫安）。表大小（20 个条目）和索引方式不变。
+v5 将每个 `CurrCmdVal` 条目存储为 32 位浮点数（v4：32 位整数毫安）。表大小（20 个条目）和索引方式不变。
 
 ## 另请参阅
 

@@ -27,8 +27,8 @@ overrides:
     range:
     - -2251799813685248
     - 2251799813685247
-last_updated: '2026-05-29'
-doc_revision: '2026.06'
+last_updated: '2026-11-30'
+doc_revision: '2026.11'
 language: zh-CN
 ---
 # PosPosTh
@@ -53,7 +53,7 @@ language: zh-CN
 
 ## 版本间的变化
 
-在 **v5（central-i）** 中位置流水线为 64 位，因此 `PosPosTh` 是一个 64 位值，具有前言中所示的更大范围；比较逻辑不变。**v5 仅适用于 central-i**，因此在 standalone 上 `PosPosTh` 仍为 v4 的 32 位值。
+在 **v5（central-i）** 中位置流水线为 64 位，因此 `PosPosTh` 是一个 64 位值，具有前言中所示的更大范围；比较逻辑不变。在独立式 v5 控制器上，`PosPosTh` 使用 32 位有符号整数。
 
 ## 示例
 
@@ -70,7 +70,7 @@ APosPosFlag=1        ; switch when Pos < PosPosTh
 - **触发后的持久性** — `PosPosTh` 在切换时**不会**被清除；仅 [PosPosFlag](PosPosFlag.md) 会被清除。通过再次写入 `PosPosFlag` 重新置位。
 - **超出范围** — 平台范围之外的值将被拒绝。
 - **保存** — 可保存至闪存。
-- **平台** — v5 扩展为 64 位；v4 为 32 位。
+- **平台** — Central-i v5 为 64 位，独立式 v5 和 v4 为 32 位。
 
 ## 另请参阅
 

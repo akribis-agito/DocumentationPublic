@@ -27,7 +27,7 @@ overrides:
     range:
     - -2251799813685248
     - 2251799813685247
-last_updated: '2026-10-12'
+last_updated: '2026-11-30'
 doc_revision: '2026.11'
 ---
 # PosRef
@@ -91,7 +91,7 @@ APosRef             ; read the current position reference
 
 ## Changes between versions
 
-In **v5 (central-i)** the pipeline is 64-bit (`PosRef` is reported as a 64-bit value with the larger range shown in the frontmatter); the reference stages and clamping behaviour are the same. **v5 is central-i only**, so on standalone `PosRef` remains the v4 32-bit value.
+In **v5 (central-i)** the pipeline is 64-bit (`PosRef` is reported as a 64-bit value with the larger range shown in the frontmatter); the reference stages and clamping behaviour are the same. Standalone v5 uses signed 32-bit integers for `PosRef`.
 
 ## See also
 

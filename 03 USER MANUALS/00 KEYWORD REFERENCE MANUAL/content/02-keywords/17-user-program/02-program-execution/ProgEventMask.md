@@ -27,8 +27,8 @@ overrides:
     range:
     - -2251799813685248
     - 2251799813685247
-last_updated: '2026-06-02'
-doc_revision: '2026.06'
+last_updated: '2026-11-30'
+doc_revision: '2026.11'
 ---
 # ProgEventMask
 
@@ -49,7 +49,7 @@ The mask is meaningful for integer trigger sources. A floating-point trigger sou
 
 ## Changes between versions
 
-On v4 (standalone and central-i v4) the mask is stored as a 32-bit signed integer; the same is true of [ProgEventVal](ProgEventVal.md). On central-i v5 both `ProgEventMask` and `ProgEventVal` are widened to 64-bit signed integers, so 64-bit status words (for example wide bitmaps) can be masked and compared at full width.
+On v4 and standalone v5 the mask is stored as a 32-bit signed integer; the same is true of [ProgEventVal](ProgEventVal.md). On central-i v5 both `ProgEventMask` and `ProgEventVal` are widened to 64-bit signed integers, so 64-bit status words (for example wide bitmaps) can be masked and compared at full width.
 
 ## Examples
 

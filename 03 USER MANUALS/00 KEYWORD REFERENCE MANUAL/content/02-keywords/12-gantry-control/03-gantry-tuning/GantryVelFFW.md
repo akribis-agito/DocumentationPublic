@@ -22,8 +22,8 @@ attributes:
   scaling: 1.0
   implemented: final
 overrides: {}
-last_updated: '2026-06-02'
-doc_revision: '2026.06'
+last_updated: '2026-11-30'
+doc_revision: '2026.11'
 ---
 # GantryVelFFW
 
@@ -61,7 +61,7 @@ AGantryVelFFW[1]    ; read the current value
 - **Per axis** — each axis of the gantry pair uses its own `GantryVelFFW` (first axis = linear/common loop, second axis = yaw/phase loop). On a non-gantry axis the value is accepted but not used.
 - **Out of range** — values outside `0`–`50000` per-element are rejected.
 - **Save** — flash-saveable.
-- **Platform** — v5 central-i only. There is no `GantryVelFFW` on v4.
+- **Platform** — Standalone and Central-i v5 on axes configured for gantry operation. There is no `GantryVelFFW` on v4.
 
 ## See also
 

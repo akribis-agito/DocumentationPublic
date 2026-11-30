@@ -1,7 +1,7 @@
 ---
 keyword: MotionMode10
 summary: Direct slave motion (MotionMode = 10) — axis A follows axis B's position reference directly, scaled by the configured gear ratio. Hand-authored; regenerate remaining frontmatter via docgen.
-last_updated: '2026-11-20'
+last_updated: '2026-11-30'
 doc_revision: '2026.11'
 ---
 # MotionMode = 10 — Direct slave motion
@@ -68,7 +68,7 @@ The following table describes firmware before the fractional tracking fix. Both 
 | Ratio applied | `MasterFact / 65536` as an integer quotient | `MasterFact` interpreted as a floating-point ratio, applied without the integer shift |
 | Per-cycle rounding | Truncation in the integer quotient | Rounded floating-point multiply |
 
-**v5 is central-i only.** Both versions hard-wire axis A as the slave and axis B as the master.
+Both versions hard-wire axis A as the slave and axis B as the master.
 
 ## Examples
 

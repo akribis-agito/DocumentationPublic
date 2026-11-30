@@ -22,7 +22,7 @@ attributes:
   scaling: 1.0
   implemented: final
 overrides: {}
-last_updated: '2026-09-29'
+last_updated: '2026-11-30'
 doc_revision: '2026.11'
 language: zh-CN
 ---
@@ -30,7 +30,7 @@ language: zh-CN
 
 加加速度限制矢量运动减速阶段的加加速度限值（用户单位）。
 
-> 仅适用于 v5（central-i）。
+> 在 v5 中，Central-i 及除 AGD301-ET 系列以外的独立式产品支持加加速度限制运动。
 
 ## 概述
 

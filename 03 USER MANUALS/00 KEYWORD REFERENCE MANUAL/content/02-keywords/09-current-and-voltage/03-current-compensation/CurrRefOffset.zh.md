@@ -90,8 +90,8 @@ overrides:
     range:
     - -1414
     - 1414
-last_updated: '2026-05-29'
-doc_revision: '2026.06'
+last_updated: '2026-11-30'
+doc_revision: '2026.11'
 language: zh-CN
 ---
 # CurrRefOffset
@@ -114,7 +114,7 @@ $$
 
 由于电流参考会成为磁场定向电流环的交轴（产生转矩）指令——[IqRef](../02-motor-variables/IqRef.md) 取用最终的电流参考，而直轴（励磁）参考 [IdRef](../02-motor-variables/IdRef.md) 保持为 0——`CurrRefOffset` 仅偏置 q 轴（产生转矩）参考，绝不偏置 d 轴（励磁）参考。
 
-此关键字仅在 central-i v5 上存在，此时电流参考为浮点数。其范围受电流指令范围限定（其限值由驱动器的最大电流指令推导得出）。
+此关键字适用于独立式和 Central-i v5 控制器，此时电流参考为浮点数。其范围受电流指令范围限定（其限值由驱动器的最大电流指令推导得出）。
 
 ## 示例
 

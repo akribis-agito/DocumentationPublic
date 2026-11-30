@@ -22,7 +22,7 @@ attributes:
   scaling: 1.0
   implemented: final
 overrides: {}
-last_updated: '2026-10-10'
+last_updated: '2026-11-30'
 doc_revision: '2026.11'
 ---
 # ECAMGap
@@ -88,7 +88,7 @@ Refer to the figures in [Motion mode – Electronic cam (ECAM)](00-overview.md) 
 |---|---|---|
 | Range | `-8000000` … `8000000` | `-2147483647` … `2147483647` |
 
-In **v5** the allowed `ECAMGap` range is widened to the full 32-bit signed span, permitting much coarser master spacing. The master-to-index mapping is otherwise unchanged. **v5 is central-i only.**
+In **v5** the allowed `ECAMGap` range is widened to −2,147,483,647 through +2,147,483,647, permitting much coarser master spacing. The master-to-index mapping is otherwise unchanged.
 
 ## See also
 

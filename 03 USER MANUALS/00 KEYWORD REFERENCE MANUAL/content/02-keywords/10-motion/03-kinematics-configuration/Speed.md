@@ -48,7 +48,7 @@ overrides:
   agm800-ec:
     units: scaling
     scaling: 1.024
-last_updated: '2026-10-10'
+last_updated: '2026-11-30'
 doc_revision: '2026.11'
 ---
 # Speed
@@ -114,7 +114,7 @@ With `Speed = 500000`, `Accel = 1000000` and `Decel = 1000000` (all in user unit
 
 ## Changes between versions
 
-In **v4** `Speed` is a 32-bit integer. In **v5 (central-i)** it is a 64-bit integer, matching the 64-bit position pipeline. The profiler's use of `Speed` (magnitude in PTP, signed in jog) is unchanged. **v5 is central-i only** — on standalone `Speed` remains the v4 32-bit value.
+In **v4** `Speed` is a 32-bit integer. In **v5 (central-i)** it is a 64-bit integer, matching the 64-bit position pipeline. The profiler's use of `Speed` (magnitude in PTP, signed in jog) is unchanged. Standalone v5 uses signed 32-bit integers for `Speed`.
 
 ## See also
 

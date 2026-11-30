@@ -22,7 +22,7 @@ attributes:
   scaling: 1.0
   implemented: final
 overrides: {}
-last_updated: '2026-10-10'
+last_updated: '2026-11-30'
 doc_revision: '2026.11'
 ---
 # RefOffsetStep
@@ -64,7 +64,7 @@ ARefOffsetStep      ; query current value
 
 ## Changes between versions
 
-The ±(sample-rate × 10) range clamp (shown in the frontmatter range) applies in both v4 and v5; the injection mechanism is unchanged. **v5 is central-i only.**
+The ±(sample-rate × 10) range clamp (shown in the frontmatter range) applies in both v4 and v5; the injection mechanism is unchanged.
 
 ## See also
 

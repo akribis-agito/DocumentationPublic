@@ -1,5 +1,5 @@
 ---
-summary: Zeroes the axis position error by snapping the position reference onto the feedback (v5 central-i).
+summary: Zeroes the axis position error by snapping the position reference onto the feedback (v5).
 keyword: ZeroPosErr
 availability:
 - controller
@@ -22,7 +22,7 @@ attributes:
   scaling: 1.0
   implemented: final
 overrides: {}
-last_updated: '2026-10-09'
+last_updated: '2026-11-30'
 doc_revision: '2026.11'
 ---
 # ZeroPosErr
@@ -31,7 +31,7 @@ Zeroes the axis position error by snapping the position reference onto the curre
 
 ## Overview
 
-`ZeroPosErr` is a command function (central-i, v5 only) that **clears the accumulated position error** [PosErr](../01-kinematics-status/PosErr.md) by setting the position reference [PosRef](../01-kinematics-status/PosRef.md) equal to the current feedback [Pos](../01-kinematics-status/Pos.md). This is the opposite of [SetPosition](SetPosition.md), which relabels the coordinate (moving `Pos` and `PosRef` together and *preserving* `PosErr`): `ZeroPosErr` leaves the coordinate where the feedback is and brings the reference to it, so the error becomes zero.
+`ZeroPosErr` is a command function (v5) that **clears the accumulated position error** [PosErr](../01-kinematics-status/PosErr.md) by setting the position reference [PosRef](../01-kinematics-status/PosRef.md) equal to the current feedback [Pos](../01-kinematics-status/Pos.md). This is the opposite of [SetPosition](SetPosition.md), which relabels the coordinate (moving `Pos` and `PosRef` together and *preserving* `PosErr`): `ZeroPosErr` leaves the coordinate where the feedback is and brings the reference to it, so the error becomes zero.
 
 The typical use is to relieve a standing position error when the load is stuck or pressing against an object — the reference is pulled to where the motor actually is so the servo stops fighting the obstruction.
 
@@ -69,7 +69,7 @@ AZeroPosErr          ; clear axis A's position error (set PosRef = Pos)
 
 ## Changes between versions
 
-`ZeroPosErr` exists only in **v5 (central-i)**. In v4 the CAN code (669) is an unused placeholder, so the function is not available on the standalone product or on v4 central-i.
+`ZeroPosErr` is available on standalone and Central-i v5. In v4, CAN code 669 is unused.
 
 ## See also
 

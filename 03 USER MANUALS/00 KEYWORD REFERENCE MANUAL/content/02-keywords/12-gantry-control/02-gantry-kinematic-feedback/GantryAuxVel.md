@@ -27,8 +27,8 @@ overrides:
     range:
     - -2251799813685248
     - 2251799813685247
-last_updated: '2026-05-29'
-doc_revision: '2026.06'
+last_updated: '2026-11-30'
+doc_revision: '2026.11'
 ---
 # GantryAuxVel
 
@@ -57,7 +57,7 @@ AGantryAuxVel      ; read the motor-encoder (auxiliary) gantry velocity in dual-
 - **At gantry on transition** — forced to `0` on entry while the feedback history primes; first usable derivative appears one cycle later.
 - **Motor off** — gantry pair calculation halts; if A and B disagree on motor state the controller forces the still-on member off and records [ConFlt](../../07-status-and-faults/ConFlt.md) code `1061` (other gantry member axis got motor off).
 - **Non-master axis** — reading on any axis other than a gantry master returns `0`.
-- **Platform** — v5 central-i only.
+- **Platform** — Standalone and Central-i v5 on axes configured for gantry operation.
 
 ## See also
 

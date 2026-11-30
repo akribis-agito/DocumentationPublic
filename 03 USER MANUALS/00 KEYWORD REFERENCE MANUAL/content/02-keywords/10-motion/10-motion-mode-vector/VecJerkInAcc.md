@@ -22,14 +22,14 @@ attributes:
   scaling: 1.0
   implemented: final
 overrides: {}
-last_updated: '2026-09-29'
+last_updated: '2026-11-30'
 doc_revision: '2026.11'
 ---
 # VecJerkInAcc
 
 Jerk limit (user units) for the acceleration phase of a jerk-limited vector move.
 
-> Available from v5 (central-i) only.
+> In v5, jerk-limited motion is available on Central-i and standalone products except the AGD301-ET variants.
 
 ## Overview
 

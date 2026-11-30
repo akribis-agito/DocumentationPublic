@@ -22,8 +22,8 @@ attributes:
   scaling: 1.0
   implemented: final
 overrides: {}
-last_updated: '2026-09-25'
-doc_revision: '2026.09'
+last_updated: '2026-11-30'
+doc_revision: '2026.11'
 ---
 # EncAbsRData
 
@@ -43,7 +43,7 @@ On a read transaction `EncAbsSendCmd` waits for the encoder to respond, reads th
 |---|---|---|
 | CAN code | 718 | 901 |
 
-The value range, default and read-only access are the same in both versions. **v5 is central-i only.** It is filled only on a standalone controller: on a central-i master, v5 refuses [EncAbsSendCmd](EncAbsSendCmd.md), and on v4 the read does not reach the encoder (so `EncAbsRData` does not hold encoder data there) and changes unrelated settings in the remote drive (see [EncAbsSendCmd](EncAbsSendCmd.md)).
+The value range, default and read-only access are the same in both versions. It is filled only on a standalone controller: on a central-i master, v5 refuses [EncAbsSendCmd](EncAbsSendCmd.md), and on v4 the read does not reach the encoder (so `EncAbsRData` does not hold encoder data there) and changes unrelated settings in the remote drive (see [EncAbsSendCmd](EncAbsSendCmd.md)).
 
 ## Examples
 

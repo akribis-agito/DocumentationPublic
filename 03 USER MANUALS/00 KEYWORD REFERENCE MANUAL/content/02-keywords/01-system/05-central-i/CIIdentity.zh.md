@@ -22,7 +22,7 @@ attributes:
   scaling: 1.0
   implemented: final
 overrides: {}
-last_updated: '2026-10-27'
+last_updated: '2026-11-30'
 doc_revision: '2026.11'
 language: zh-CN
 ---
@@ -87,7 +87,7 @@ ACIIdentity[8]      ; number of analog inputs on the remote
 
 ## 版本间变更
 
-v5（仅 Central-i 的 64 位固件）将数组扩展为 24 个元素，新增一个字段：
+Central-i v5 将数组扩展为 24 个元素，新增一个字段：
 
 | Index | Field | Meaning |
 |-------|-------|---------|

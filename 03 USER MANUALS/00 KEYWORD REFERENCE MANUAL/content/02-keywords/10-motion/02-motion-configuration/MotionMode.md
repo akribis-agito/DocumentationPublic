@@ -26,8 +26,8 @@ overrides:
     range:
     - -1
     - 23
-last_updated: '2026-09-25'
-doc_revision: '2026.09'
+last_updated: '2026-11-30'
+doc_revision: '2026.11'
 ---
 # MotionMode
 
@@ -80,7 +80,7 @@ The following table shows the types of motion described by `MotionMode`.
 | Mode 22 | not defined | **PVAJ** — executes a downloaded position/velocity/acceleration/jerk list on this axis ([PVAJ overview](../15-motion-mode-pvaj/00-overview.md)) |
 | Mode 23 | not defined | **MultiAxisPVAJ** — executes one such list across a group of axes as a single coordinated motion |
 
-v5 adds two sine-profile point-to-point modes and the two PVAJ modes (22/23), which follow a downloaded trajectory table rather than a profile the controller computes — see the [PVAJ overview](../15-motion-mode-pvaj/00-overview.md). The PVAJ modes are **AGM800 only**, and require the list to be validated and armed before `Begin`. Like the other PTP-family modes, the sine modes (20/21) are gated by `Begin` on both [MaxVel](../../06-protections/03-motion/general-maximum-limits/MaxVel.md) (error 271) and [MaxAcc](../../06-protections/03-motion/general-maximum-limits/MaxAcc.md) (error 324). **v5 is central-i only.**
+Central-i v5 adds two sine-profile point-to-point modes and the two PVAJ modes (22/23), which follow a downloaded trajectory table rather than a profile the controller computes — see the [PVAJ overview](../15-motion-mode-pvaj/00-overview.md). The PVAJ modes are **AGM800 only**, and require the list to be validated and armed before `Begin`. Like the other PTP-family modes, the sine modes (20/21) are gated by `Begin` on both [MaxVel](../../06-protections/03-motion/general-maximum-limits/MaxVel.md) (error 271) and [MaxAcc](../../06-protections/03-motion/general-maximum-limits/MaxAcc.md) (error 324).
 
 ## Examples
 

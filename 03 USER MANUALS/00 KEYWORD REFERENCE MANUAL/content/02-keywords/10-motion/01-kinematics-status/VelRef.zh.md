@@ -48,7 +48,7 @@ overrides:
   agm800-ec:
     units: scaling
     scaling: 1.024
-last_updated: '2026-10-10'
+last_updated: '2026-11-30'
 doc_revision: '2026.11'
 language: zh-CN
 ---
@@ -134,7 +134,7 @@ AVelRef             ; read the velocity-loop reference
 
 ## 版本间变更
 
-在 **v5（central-i）** 中，`VelRef` 为 64 位值，限幅至 ±`MaxVel`，且馈入它的位置控制器输出在比例增益之外还包含一个可选的**位置积分**项（[PosKi](../../11-control-tuning/03-position-control/PosKi.md)）和一个位置误差滤波器——因此 v5 的 `VelRef` 是 PI（+滤波器）+FFW 的输出，而 v4 是 P+FFW。双环、运行模式、FIFO 偏置、注入和 `MaxVel` 饱和各阶段保持不变。**v5 仅限 central-i。**
+在 **v5（central-i）** 中，`VelRef` 为 64 位值，限幅至 ±`MaxVel`，且馈入它的位置控制器输出在比例增益之外还包含一个可选的**位置积分**项（[PosKi](../../11-control-tuning/03-position-control/PosKi.md)）和一个位置误差滤波器——因此 v5 的 `VelRef` 是 PI（+滤波器）+FFW 的输出，而 v4 是 P+FFW。双环、运行模式、FIFO 偏置、注入和 `MaxVel` 饱和各阶段保持不变。在独立式 v5 控制器上，`VelRef` 使用 32 位有符号整数。
 
 ## 另请参阅
 

@@ -27,8 +27,8 @@ overrides:
     range:
     - -2251799813685248
     - 2251799813685247
-last_updated: '2026-06-02'
-doc_revision: '2026.06'
+last_updated: '2026-11-30'
+doc_revision: '2026.11'
 ---
 # GantryVel
 
@@ -64,7 +64,7 @@ BGantryVel          ; on the yaw axis:    differential (yaw) gantry velocity
 - **At gantry-on transition** — forced to `0` on both axes for one cycle while the velocity history primes.
 - **Motor off** — if one gantry member (`A` or `B`) goes motor-off while the pair is engaged, the firmware disables the still-on member and records [ConFlt](../../07-status-and-faults/ConFlt.md) fault `1061` ("other gantry member axis got motor off") on it; the pair then leaves gantry mode and `GantryVel` stops updating.
 - **Non-gantry axis** — reading on an axis that is neither master nor yaw returns `0`.
-- **Platform** — v5 central-i only.
+- **Platform** — Standalone and Central-i v5 on axes configured for gantry operation.
 
 ## See also
 

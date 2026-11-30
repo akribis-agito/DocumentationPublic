@@ -107,8 +107,8 @@ overrides:
     - 20
     - 14140
     default: 14140
-last_updated: '2026-05-29'
-doc_revision: '2026.06'
+last_updated: '2026-11-30'
+doc_revision: '2026.11'
 ---
 # PeakCL
 
@@ -141,7 +141,7 @@ Every control cycle the drive forms the effective absolute current-command limit
 
 ## Changes between versions
 
-In **v4** `PeakCL` is a 32-bit integer; in **v5** (central-i only) it is a 32-bit float (`float32`). The saturation and I²t roles are unchanged.
+In **v4** `PeakCL` is a 32-bit integer; in **v5** it is a 32-bit float (`float32`). The saturation and I²t roles are unchanged.
 
 ## Examples
 

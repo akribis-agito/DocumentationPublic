@@ -22,7 +22,7 @@ attributes:
   scaling: 1.0
   implemented: final
 overrides: {}
-last_updated: '2026-11-24'
+last_updated: '2026-11-30'
 doc_revision: '2026.11'
 ---
 # SetPosition
@@ -54,7 +54,7 @@ When the motor is **on**, the smoothing buffer must also be re-seeded with the n
 - **Auto-gain** is on (it uses the position filter) — error code **84**.
 - The requested value is **outside the software position limits** [RevPLim](../../06-protections/03-motion/position-limit-protection/RevPLim.md) … [FwdPLim](../../06-protections/03-motion/position-limit-protection/FwdPLim.md) — error code **163**.
 - The motor is **on** and **input shaping** is on (its buffers are too large to re-seed) — error code **85**.
-- **(central-i v5 only)** The axis is the **Yaw axis of a gantry pair** (the odd-numbered axis of the pair while gantry mode is on) — error code **329**. Apply `SetPosition` to the gantry's primary (even-numbered) axis instead; on a gantry pair with the motor on, that write shifts both the linear and Yaw axes by the same offset so the gantry feedback is preserved.
+- **(v5)** The axis is the **Yaw axis of a gantry pair** (the odd-numbered axis of the pair while gantry mode is on) — error code **329**. Apply `SetPosition` to the gantry's primary (even-numbered) axis instead; on a gantry pair with the motor on, that write shifts both the linear and Yaw axes by the same offset so the gantry feedback is preserved.
 
 It is also blocked while the axis is in motion (`ok_in_motion: false`).
 

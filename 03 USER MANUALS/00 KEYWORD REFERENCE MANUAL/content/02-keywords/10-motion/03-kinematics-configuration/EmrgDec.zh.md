@@ -43,7 +43,7 @@ overrides:
   agm800-ec:
     units: scaling
     scaling: 1.048576
-last_updated: '2026-10-10'
+last_updated: '2026-11-30'
 doc_revision: '2026.11'
 language: zh-CN
 ---
@@ -98,7 +98,7 @@ AEmrgDec             ; read current value
 
 ## 版本间变更
 
-在 **v4** 中 `EmrgDec` 是 32 位整数；在 **v5（central-i）** 中它是单精度浮点数。替换逻辑和 `AccelFact` 缩放保持不变。**v5 仅适用于 central-i。**
+在 **v4** 中 `EmrgDec` 是 32 位整数；在 **v5（central-i）** 中它是单精度浮点数。替换逻辑和 `AccelFact` 缩放保持不变。在独立式 v5 控制器上，`EmrgDec` 使用单精度浮点数。
 
 ## 另请参阅
 

@@ -22,8 +22,8 @@ attributes:
   scaling: 1.0
   implemented: final
 overrides: {}
-last_updated: '2026-05-29'
-doc_revision: '2026.06'
+last_updated: '2026-11-30'
+doc_revision: '2026.11'
 language: zh-CN
 ---
 # PosGain
@@ -77,7 +77,7 @@ APosGain[1]         ; 读取位置环比例增益
 
 ## 版本差异
 
-在 **v4** 中，位置环为纯比例：其输出为 `PosErr × PosGain`。在 **v5（central-i）** 中，`PosGain` 为浮点值，范围更宽（`0` 到 `1000000`），位置误差可先通过二阶位置误差滤波器，并在 `PosGain` 输出形成 `VelRef` 之前加入可选的位置积分项（[PosKi](PosKi.md)）。**v5 为 central-i 专属。**
+在 **v4** 中，位置环为纯比例：其输出为 `PosErr × PosGain`。在 **v5（central-i）** 中，`PosGain` 为浮点值，范围更宽（`0` 到 `1000000`），位置误差可先通过二阶位置误差滤波器，并在 `PosGain` 输出形成 `VelRef` 之前加入可选的位置积分项（[PosKi](PosKi.md)）。在独立式 v5 控制器上，`PosGain` 使用单精度浮点数。
 
 ## 另请参阅
 

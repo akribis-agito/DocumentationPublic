@@ -27,8 +27,8 @@ overrides:
     range:
     - -2251799813685248
     - 2251799813685247
-last_updated: '2026-05-29'
-doc_revision: '2026.06'
+last_updated: '2026-11-30'
+doc_revision: '2026.11'
 ---
 # GantryAuxFdbk
 
@@ -56,7 +56,7 @@ AGantryAuxFdbk     ; read the motor-encoder (auxiliary) gantry feedback in dual-
 - **Gantry off** ([GantryOn](../01-general-variables/GantryOn.md) = 0) — not updated. Last value is held until the next gantry-on cycle.
 - **Motor off** — the gantry calculation halts for the pair; if A and B disagree on motor state the controller forces the still-on member off and records [ConFlt](../../07-status-and-faults/ConFlt.md) code `1061` (other gantry member axis got motor off).
 - **Non-master axis** — reading on any axis other than a gantry master returns `0`.
-- **Platform** — v5 central-i only; not available on v4 or standalone.
+- **Platform** — Standalone and Central-i v5 on axes configured for gantry operation.
 
 ## See also
 

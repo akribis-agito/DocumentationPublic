@@ -48,7 +48,7 @@ overrides:
   agm800-ec:
     units: scaling
     scaling: 1.024
-last_updated: '2026-10-10'
+last_updated: '2026-11-30'
 doc_revision: '2026.11'
 ---
 # dPosRef
@@ -96,7 +96,7 @@ AdPosRef            ; read the current velocity reference
 
 ## Changes between versions
 
-In **v5 (central-i)** the derivative is taken on the 64-bit reference and the value is 64-bit; the per-cycle-difference computation, the `dPosRefFilt` low-pass and the motor-off reset are the same, and it is still used as the velocity feed-forward in `VelRef`. **v5 is central-i only.**
+In **v5 (central-i)** the derivative is taken on the 64-bit reference and the value is 64-bit; the per-cycle-difference computation, the `dPosRefFilt` low-pass and the motor-off reset are the same, and it is still used as the velocity feed-forward in `VelRef`. Standalone v5 uses signed 32-bit integers for `dPosRef`.
 
 ## See also
 

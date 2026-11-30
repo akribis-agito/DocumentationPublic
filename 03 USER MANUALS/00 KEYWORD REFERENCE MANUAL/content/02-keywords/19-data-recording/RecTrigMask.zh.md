@@ -53,8 +53,8 @@ overrides:
     array_size: 4
   agd101-ec-17a:
     array_size: 4
-last_updated: '2026-06-02'
-doc_revision: '2026.06'
+last_updated: '2026-11-30'
+doc_revision: '2026.11'
 language: zh-CN
 ---
 # RecTrigMask
@@ -80,7 +80,7 @@ language: zh-CN
 
 掩码为 0 将使所有掩码后的值归零，导致触发永远无法激活。为防止此情况，若任一有效触发（其 [RecTrigTyp](RecTrigTyp.md) 不为"none"）的 `RecTrigMask` 被设为 0，[RecStart](RecStart.md) 将拒绝请求并返回错误 35。
 
-> **注意：** 在 v4 中，掩码为 32 位整数。在 v5（Central-i）中，掩码为 64 位整数，可对 64 位触发源的所有位进行掩码操作。
+> **注意：** 在 v4 和独立式 v5 控制器上，掩码为 32 位整数。在 v5（Central-i）中，掩码为 64 位整数，可对 64 位触发源的所有位进行掩码操作。
 
 $$
 \text{Masked value} = (\text{Original value})\ \&\ \left( \text{RecTrigMask}[x] \right)

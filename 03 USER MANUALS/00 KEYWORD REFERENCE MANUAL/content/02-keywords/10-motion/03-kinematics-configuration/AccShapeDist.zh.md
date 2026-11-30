@@ -27,8 +27,8 @@ overrides:
     range:
     - 0
     - 2251799813685247
-last_updated: '2026-05-29'
-doc_revision: '2026.06'
+last_updated: '2026-11-30'
+doc_revision: '2026.11'
 language: zh-CN
 ---
 # AccShapeDist
@@ -67,7 +67,7 @@ AAccShapeDist[1]        ; query first segment distance
 
 ## 版本间的变更
 
-在 **v5（central-i）** 中，距离阈值为 64 位（与 64 位位置流水线匹配），从而提供 frontmatter 中所示的更大范围；整形机制在其他方面不变。**v5 仅限 central-i**，因此在 standalone 上阈值仍为 v4 的 32 位值。
+在 **v5（central-i）** 中，距离阈值为 64 位（与 64 位位置流水线匹配），从而提供 frontmatter 中所示的更大范围；整形机制在其他方面不变。在独立式 v5 控制器上，`AccShapeDist` 使用 32 位有符号整数。
 
 ## 另请参阅
 

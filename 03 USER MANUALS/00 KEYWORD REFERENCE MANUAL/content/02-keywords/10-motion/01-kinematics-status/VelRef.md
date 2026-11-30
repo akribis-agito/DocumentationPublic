@@ -48,7 +48,7 @@ overrides:
   agm800-ec:
     units: scaling
     scaling: 1.024
-last_updated: '2026-10-10'
+last_updated: '2026-11-30'
 doc_revision: '2026.11'
 ---
 # VelRef
@@ -133,7 +133,7 @@ AVelRef             ; read the velocity-loop reference
 
 ## Changes between versions
 
-In **v5 (central-i)** `VelRef` is a 64-bit value limited to ±`MaxVel`, and the position-controller output that feeds it includes an optional **position-integral** term ([PosKi](../../11-control-tuning/03-position-control/PosKi.md)) and a position-error filter in addition to the proportional gain — so v5 `VelRef` is a PI(+filter)+FFW output, whereas v4 is P+FFW. The dual-loop, operation-mode, FIFO-offset, injection and `MaxVel`-saturation stages are unchanged. **v5 is central-i only.**
+In **v5 (central-i)** `VelRef` is a 64-bit value limited to ±`MaxVel`, and the position-controller output that feeds it includes an optional **position-integral** term ([PosKi](../../11-control-tuning/03-position-control/PosKi.md)) and a position-error filter in addition to the proportional gain — so v5 `VelRef` is a PI(+filter)+FFW output, whereas v4 is P+FFW. The dual-loop, operation-mode, FIFO-offset, injection and `MaxVel`-saturation stages are unchanged. Standalone v5 uses signed 32-bit integers for `VelRef`.
 
 ## See also
 

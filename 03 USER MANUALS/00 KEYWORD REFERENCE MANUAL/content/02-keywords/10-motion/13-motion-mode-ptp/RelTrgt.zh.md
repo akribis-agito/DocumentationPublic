@@ -27,8 +27,8 @@ overrides:
     range:
     - -2251799813685248
     - 2251799813685247
-last_updated: '2026-06-02'
-doc_revision: '2026.06'
+last_updated: '2026-11-30'
+doc_revision: '2026.11'
 language: zh-CN
 ---
 # RelTrgt
@@ -88,7 +88,7 @@ ARelTrgt             ; read the current relative target
 
 ## 版本间变更
 
-在 **v5（central-i）** 中，`RelTrgt` 为 64 位整数，范围如 frontmatter 所示，与 64 位位置流水线匹配；转换为 `AbsTrgt` 的方式不变。**v5 仅适用于 central-i**，因此在独立型设备上 `RelTrgt` 仍为 v4 的 32 位值。
+在 **v5（central-i）** 中，`RelTrgt` 为 64 位整数，范围如 frontmatter 所示，与 64 位位置流水线匹配；转换为 `AbsTrgt` 的方式不变。在独立式 v5 控制器上，`RelTrgt` 使用 32 位有符号整数。
 
 ## 另请参阅
 

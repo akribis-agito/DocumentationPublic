@@ -27,8 +27,8 @@ overrides:
     range:
     - -2251799813685248
     - 2251799813685247
-last_updated: '2026-05-29'
-doc_revision: '2026.06'
+last_updated: '2026-11-30'
+doc_revision: '2026.11'
 ---
 # Pos
 
@@ -95,7 +95,7 @@ In gantry mode the position loop uses [GantryFdbk](../../12-gantry-control/02-ga
 | Data type | 32-bit integer (`long`) | **64-bit integer (`long long`)** |
 | Range | ±2,147,483,647 | ±2,251,799,813,685,247 (2⁵¹−1) |
 
-In **v5** the position pipeline moved to **64-bit** calculations, so `Pos` is a 64-bit value with a far larger range (capped at 2⁵¹−1 because PCSuite records data in `double`), allowing far more accumulated travel without wrapping. **v5 is central-i only** — the standalone product is not supported on v5, so on standalone `Pos` remains the v4 32-bit value.
+On **Central-i v5** the position pipeline moved to **64-bit** calculations, so `Pos` is a 64-bit value with a far larger range (capped at 2⁵¹−1 because PCSuite records data in `double`), allowing far more accumulated travel without wrapping. Standalone v5 uses signed 32-bit integers for `Pos`.
 
 ## Examples
 

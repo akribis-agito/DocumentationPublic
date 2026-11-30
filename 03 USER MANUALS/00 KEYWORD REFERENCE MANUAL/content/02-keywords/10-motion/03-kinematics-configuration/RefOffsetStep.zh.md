@@ -22,7 +22,7 @@ attributes:
   scaling: 1.0
   implemented: final
 overrides: {}
-last_updated: '2026-10-10'
+last_updated: '2026-11-30'
 doc_revision: '2026.11'
 language: zh-CN
 ---
@@ -65,7 +65,7 @@ ARefOffsetStep      ; query current value
 
 ## 版本间变更
 
-±（采样率 × 10）范围钳位（frontmatter range 中所示）在 v4 和 v5 中均适用；注入机制不变。**v5 仅限 central-i。**
+±（采样率 × 10）范围钳位（frontmatter range 中所示）在 v4 和 v5 中均适用；注入机制不变。
 
 ## 另请参阅
 

@@ -22,8 +22,8 @@ attributes:
   scaling: 1.0
   implemented: final
 overrides: {}
-last_updated: '2026-05-29'
-doc_revision: '2026.06'
+last_updated: '2026-11-30'
+doc_revision: '2026.11'
 ---
 # MotionStat
 
@@ -83,7 +83,7 @@ Some bits are common to every motion; others appear only in specific [MotionMode
 | Bit 20 | not defined | **jog software-limit reached** (`0x00100000`) |
 | End-of-motion clear mask | `0xFFFC0000` (clears bits 0–17) | `0xFFE00000` (clears bits 0–20) |
 
-In **v5** a new bit 20 reports that a jog move is ending because it is approaching a software position limit, and the end-of-motion clear mask was widened accordingly. **v5 is central-i only.**
+In **v5** a new bit 20 reports that a jog move is ending because it is approaching a software position limit, and the end-of-motion clear mask was widened accordingly.
 
 Bit 20 is set only for jog moves, on the cycle the profiler speed is clamped to the deceleration profile that brings the axis to a stop exactly at [FwdPLim](../../06-protections/03-motion/position-limit-protection/FwdPLim.md)/[RevPLim](../../06-protections/03-motion/position-limit-protection/RevPLim.md), and it is set together with the deceleration bit (5). Once the jog has decelerated to a near-zero profiler speed (a small fixed threshold) the move enters the end-of-smoothing wait and ends with [MotionReason](MotionReason.md) = 41. In other motion modes the same software-limit clamp sets only the deceleration bit (5) and never bit 20.
 

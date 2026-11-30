@@ -27,8 +27,8 @@ overrides:
     range:
     - -2251799813685248
     - 2251799813685247
-last_updated: '2026-06-02'
-doc_revision: '2026.06'
+last_updated: '2026-11-30'
+doc_revision: '2026.11'
 ---
 # AuxPos
 
@@ -69,7 +69,7 @@ AAuxPos=0           ; preset to zero (axis must be disabled)
 
 ## Changes between versions
 
-In **v5 (central-i)** `AuxPos` is a 64-bit value; the reading, dual-loop and error-mapping uses are the same. The data-type/range difference is shown in the frontmatter. **v5 is central-i only**, so on standalone `AuxPos` remains the v4 32-bit value.
+In **v5 (central-i)** `AuxPos` is a 64-bit value; the reading, dual-loop and error-mapping uses are the same. The data-type/range difference is shown in the frontmatter. Standalone v5 uses signed 32-bit integers for `AuxPos`.
 
 ## See also
 

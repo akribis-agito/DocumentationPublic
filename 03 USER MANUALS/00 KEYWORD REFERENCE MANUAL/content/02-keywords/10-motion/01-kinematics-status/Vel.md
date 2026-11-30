@@ -48,7 +48,7 @@ overrides:
   agm800-ec:
     units: scaling
     scaling: 1.024
-last_updated: '2026-10-28'
+last_updated: '2026-11-30'
 doc_revision: '2026.11'
 ---
 # Vel
@@ -134,7 +134,7 @@ AVel[4]             ; read the 1/T velocity measurement
 
 ## Changes between versions
 
-In **v5 (central-i)** the velocity array is 64-bit and `Vel[1]` is selected the same way (main / dual-loop aux / analog tacho / gantry). The data type and range differences are shown in the frontmatter. **v5 is central-i only**, so on standalone `Vel` remains the v4 32-bit array.
+In **v5 (central-i)** the velocity array is 64-bit and `Vel[1]` is selected the same way (main / dual-loop aux / analog tacho / gantry). The data type and range differences are shown in the frontmatter. Standalone v5 uses signed 32-bit integers for `Vel`.
 
 ## See also
 

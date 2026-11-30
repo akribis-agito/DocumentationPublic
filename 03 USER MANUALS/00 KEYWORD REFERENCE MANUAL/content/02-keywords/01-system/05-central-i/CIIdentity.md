@@ -22,7 +22,7 @@ attributes:
   scaling: 1.0
   implemented: final
 overrides: {}
-last_updated: '2026-10-27'
+last_updated: '2026-11-30'
 doc_revision: '2026.11'
 ---
 # CIIdentity
@@ -86,7 +86,7 @@ ACIIdentity[8]      ; number of analog inputs on the remote
 
 ## Changes between versions
 
-v5 (the Central-i-only, 64-bit firmware) extends the array to 24 elements, adding one further field:
+Central-i v5 extends the array to 24 elements, adding one further field:
 
 | Index | Field | Meaning |
 |-------|-------|---------|

@@ -22,8 +22,8 @@ attributes:
   scaling: 1.0
   implemented: final
 overrides: {}
-last_updated: '2026-05-29'
-doc_revision: '2026.06'
+last_updated: '2026-11-30'
+doc_revision: '2026.11'
 language: zh-CN
 ---
 # VelKi
@@ -104,7 +104,7 @@ AVelKi[1]           ; read the velocity-loop integral gain
 
 ## 版本变更
 
-在 **v5（central-i）**中，`VelKi` 为浮点值；比例×误差累加、内部抗积分饱和及模式切换预载与之前相同。**v5 仅适用于 central-i。**
+在 **v5（central-i）**中，`VelKi` 为浮点值；比例×误差累加、内部抗积分饱和及模式切换预载与之前相同。在独立式 v5 控制器上，`VelKi` 使用单精度浮点数。
 
 ## 另请参阅
 

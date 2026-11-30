@@ -1,7 +1,7 @@
 ---
 summary: Records the latest position at which the encoder index was detected.
-last_updated: '2026-05-29'
-doc_revision: '2026.06'
+last_updated: '2026-11-30'
+doc_revision: '2026.11'
 ---
 # IndexPos/AuxIndexPos
 
@@ -32,7 +32,7 @@ The captured value is the feedback position of the *previous* sample rather than
 |---|---|---|
 | Stored width | 32-bit | 64-bit |
 
-In **v5** the index position is held as a 64-bit value, matching the wider position counters used elsewhere in that firmware; **v4** stores a 32-bit value. The keyword value and usage are otherwise unchanged. **v5 is central-i only.**
+On **Central-i v5** the index position is held as a 64-bit value, matching the wider position counters used elsewhere in that firmware; **v4** stores a 32-bit value. The keyword value and usage are otherwise unchanged. Standalone v5 uses signed 32-bit integers for `IndexPos` and `AuxIndexPos`.
 
 ## Examples
 

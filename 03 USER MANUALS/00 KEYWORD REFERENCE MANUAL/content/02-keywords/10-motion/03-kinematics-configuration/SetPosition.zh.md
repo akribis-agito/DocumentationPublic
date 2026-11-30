@@ -22,7 +22,7 @@ attributes:
   scaling: 1.0
   implemented: final
 overrides: {}
-last_updated: '2026-11-24'
+last_updated: '2026-11-30'
 doc_revision: '2026.11'
 language: zh-CN
 ---
@@ -55,7 +55,7 @@ language: zh-CN
 - **自动增益**已开启（它使用位置滤波器）——错误码 **84**。
 - 请求值**超出软件位置限位** [RevPLim](../../06-protections/03-motion/position-limit-protection/RevPLim.md) … [FwdPLim](../../06-protections/03-motion/position-limit-protection/FwdPLim.md)——错误码 **163**。
 - 电机**使能**且**输入整形**已开启（其缓冲区过大无法重新填种）——错误码 **85**。
-- **（仅 central-i v5）** 该轴是**龙门对的 Yaw 轴**（龙门模式开启时该对中的奇数编号轴）——错误码 **329**。请改为对龙门的主轴（偶数编号轴）施加 `SetPosition`；在电机使能的龙门对上,该写入会以相同偏移量移动线性轴和 Yaw 轴,从而保留龙门反馈。
+- **（v5）** 该轴是**龙门对的 Yaw 轴**（龙门模式开启时该对中的奇数编号轴）——错误码 **329**。请改为对龙门的主轴（偶数编号轴）施加 `SetPosition`；在电机使能的龙门对上,该写入会以相同偏移量移动线性轴和 Yaw 轴,从而保留龙门反馈。
 
 它在轴运动时也被阻止（`ok_in_motion: false`）。
 

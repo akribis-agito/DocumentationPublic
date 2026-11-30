@@ -48,7 +48,7 @@ overrides:
   agm800-ec:
     units: scaling
     scaling: 1.024
-last_updated: '2026-10-10'
+last_updated: '2026-11-30'
 doc_revision: '2026.11'
 language: zh-CN
 ---
@@ -106,7 +106,7 @@ AVelErr             ; read the current velocity error
 
 ## 版本变更
 
-在 **v5（central-i）** 中，`VelErr` 为 64 位值（`VelErr = VelRef − Vel[1]`），范围如前置数据所示，并与缩放后的 64 位 `MaxVelErr` 比较；置零条件和 PI 使用方式保持不变。**v5 仅适用于 central-i。**
+在 **v5（central-i）** 中，`VelErr` 为 64 位值（`VelErr = VelRef − Vel[1]`），范围如前置数据所示，并与缩放后的 64 位 `MaxVelErr` 比较；置零条件和 PI 使用方式保持不变。在独立式 v5 控制器上，`VelErr` 使用 32 位有符号整数。
 
 ## 另请参阅
 

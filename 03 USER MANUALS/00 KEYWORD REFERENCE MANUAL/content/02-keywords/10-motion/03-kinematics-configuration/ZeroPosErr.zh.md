@@ -1,5 +1,5 @@
 ---
-summary: 通过将位置参考对齐到反馈来将轴位置误差清零（v5 central-i）。
+summary: 通过将位置参考对齐到反馈来将轴位置误差清零（v5）。
 keyword: ZeroPosErr
 availability:
 - controller
@@ -22,7 +22,7 @@ attributes:
   scaling: 1.0
   implemented: final
 overrides: {}
-last_updated: '2026-10-09'
+last_updated: '2026-11-30'
 doc_revision: '2026.11'
 language: zh-CN
 ---
@@ -32,7 +32,7 @@ language: zh-CN
 
 ## 概述
 
-`ZeroPosErr` 是一个命令函数（仅限 central-i，v5），它通过将位置参考 [PosRef](../01-kinematics-status/PosRef.md) 设置为等于当前反馈 [Pos](../01-kinematics-status/Pos.md) 来**清除累积的位置误差** [PosErr](../01-kinematics-status/PosErr.md)。这与 [SetPosition](SetPosition.md) 相反，后者重新标定坐标（同时移动 `Pos` 和 `PosRef`，并*保留* `PosErr`）：`ZeroPosErr` 将坐标保持在反馈所在之处，并将参考拉至该处，因此误差变为零。
+`ZeroPosErr` 是一个命令函数（v5），它通过将位置参考 [PosRef](../01-kinematics-status/PosRef.md) 设置为等于当前反馈 [Pos](../01-kinematics-status/Pos.md) 来**清除累积的位置误差** [PosErr](../01-kinematics-status/PosErr.md)。这与 [SetPosition](SetPosition.md) 相反，后者重新标定坐标（同时移动 `Pos` 和 `PosRef`，并*保留* `PosErr`）：`ZeroPosErr` 将坐标保持在反馈所在之处，并将参考拉至该处，因此误差变为零。
 
 典型用途是在负载被卡住或顶住物体时消除持续存在的位置误差——将参考拉至电机实际所在位置，从而使伺服停止对抗阻碍。
 
@@ -70,7 +70,7 @@ AZeroPosErr          ; clear axis A's position error (set PosRef = Pos)
 
 ## 版本间变更
 
-`ZeroPosErr` 仅存在于 **v5（central-i）**。在 v4 中，CAN 码（669）是一个未使用的占位符，因此该功能在独立产品或 v4 central-i 上不可用。
+`ZeroPosErr` 适用于独立式和 Central-i v5 控制器。在 v4 中，CAN 码 669 未使用。
 
 ## 另请参阅
 

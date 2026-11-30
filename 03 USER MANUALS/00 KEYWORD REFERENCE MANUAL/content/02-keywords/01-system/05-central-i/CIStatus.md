@@ -22,7 +22,7 @@ attributes:
   scaling: 1.0
   implemented: final
 overrides: {}
-last_updated: '2026-09-29'
+last_updated: '2026-11-30'
 doc_revision: '2026.11'
 ---
 # CIStatus
@@ -99,7 +99,7 @@ ACIStatus[4]                   ; count of synchronous-message errors
 - **After [CIDisconnect](CIDisconnect.md).** Every reported element is cleared to `0`: state machine reads `0` (disabled), the three error counts reset, and the last-error fields are zeroed.
 - **Power-up.** Initial state is `0` (disabled) on every port; [CIAutoConnect](CIAutoConnect.md) drives a port to `1` (in process) then `3` (connected) during boot. Until the port is connected, [CIIdentity](CIIdentity.md) is not meaningful either.
 - **Simulation device.** With [CIDeviceType](CIDeviceType.md) set to a simulation class the port jumps straight to `3` (connected) on [CIConnect](CIConnect.md) — the error counters stay at zero because no real frames are exchanged.
-- **Standalone product.** Central-i ports do not exist on standalone hardware; the keyword has no meaningful reading there. v5 firmware is central-i only, so `CIStatus` is always relevant in v5.
+- **Standalone product.** Central-i ports do not exist on standalone hardware; the keyword has no meaningful reading there.
 
 ## See also
 

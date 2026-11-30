@@ -62,8 +62,8 @@ overrides:
     range:
     - 0
     - 5
-last_updated: '2026-06-02'
-doc_revision: '2026.06'
+last_updated: '2026-11-30'
+doc_revision: '2026.11'
 ---
 # CurrRefMaster
 
@@ -71,7 +71,7 @@ Index of the master axis whose current reference a slave drive copies.
 
 ## Overview
 
-`CurrRefMaster` is the index of the master axis (0-based) used in slave-drive mode: the slave axis copies its current reference (`CurrRef`) from the `CurrRef` of the master axis. It is applicable only when [CurrCmdSrc](CurrCmdSrc.md) = 3, which exists only in the central-i v5 firmware.
+`CurrRefMaster` is the index of the master axis (0-based) used in slave-drive mode: the slave axis copies its current reference (`CurrRef`) from the `CurrRef` of the master axis. It is applicable only when [CurrCmdSrc](CurrCmdSrc.md) = 3.
 
 ## How it works
 
@@ -102,7 +102,7 @@ ACurrRefMaster=0     ; copy current reference from axis A
 - **Master axis not in current mode** — the slave still copies `CurrRef[master]`; if the master is in position or velocity mode, the slave follows whatever the position / velocity loop holds in `CurrRef`.
 - **Out of range** — values beyond the number of axes are rejected.
 - **Save** — flash-saveable.
-- **Platform** — v5 central-i only.
+- **Platform** — Standalone and Central-i v5. Following a different axis requires a multi-axis controller.
 
 ## See also
 

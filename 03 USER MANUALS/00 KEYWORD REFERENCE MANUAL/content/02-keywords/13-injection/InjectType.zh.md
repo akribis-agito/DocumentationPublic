@@ -22,8 +22,8 @@ attributes:
   scaling: 1.0
   implemented: final
 overrides: {}
-last_updated: '2026-05-29'
-doc_revision: '2026.06'
+last_updated: '2026-11-30'
+doc_revision: '2026.11'
 language: zh-CN
 ---
 # InjectType
@@ -98,7 +98,7 @@ AInjectType         ; query the current waveform/mode
 
 ## 版本变更
 
-在 **v4** 中，可用波形值为 0–7（无注入、正弦、方波、脉冲和 PRBS）。**扫频（Chirp）**波形（值 8 和 9）及 [InjectChirpF](InjectChirpF.md) 关键字在 **v5（仅限 central-i）** 中新增，范围扩展至 0–9。正弦、方波、脉冲和 PRBS 机制在各版本之间保持不变。
+在 **v4** 中，可用波形值为 0–7（无注入、正弦、方波、脉冲和 PRBS）。**扫频（Chirp）**波形（值 8 和 9）及 [InjectChirpF](InjectChirpF.md) 关键字在 **v5** 中新增，范围扩展至 0–9。正弦、方波、脉冲和 PRBS 机制在各版本之间保持不变。
 
 ## 另请参阅
 

@@ -90,8 +90,8 @@ overrides:
     range:
     - -14140
     - 14140
-last_updated: '2026-05-27'
-doc_revision: '2026.06'
+last_updated: '2026-11-30'
+doc_revision: '2026.11'
 ---
 # CurrRefCtrl
 
@@ -108,7 +108,7 @@ See [Control tuning – Velocity control](../../11-control-tuning/04-velocity-co
 
 ## How it works
 
-`CurrRefCtrl` reports the current reference on the loop side, before the decoupling matrix, current injection and current-related compensation are applied. The compensated and injected result, after current limiting and the [CurrDir](CurrDir.md) sign correction, becomes the final motor current command [CurrRef](CurrRef.md). On the motor side that command becomes the q-axis reference [IqRef](IqRef.md) for three-phase motors or the phase-A reference [IaRef](IaRef.md) for brush motors. `CurrRefCtrl` is reported only on central-i (v5).
+`CurrRefCtrl` reports the current reference on the loop side, before the decoupling matrix, current injection and current-related compensation are applied. The compensated and injected result, after current limiting and the [CurrDir](CurrDir.md) sign correction, becomes the final motor current command [CurrRef](CurrRef.md). On the motor side that command becomes the q-axis reference [IqRef](IqRef.md) for three-phase motors or the phase-A reference [IaRef](IaRef.md) for brush motors. `CurrRefCtrl` is reported on standalone and Central-i v5.
 
 ## Examples
 

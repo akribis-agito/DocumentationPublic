@@ -27,8 +27,8 @@ overrides:
     range:
     - -2251799813685248
     - 2251799813685247
-last_updated: '2026-06-02'
-doc_revision: '2026.06'
+last_updated: '2026-11-30'
+doc_revision: '2026.11'
 ---
 # ProgEventVal
 
@@ -50,7 +50,7 @@ AProgEventVal[1]=100 ; threshold of 100 (in the monitored parameter's user units
 
 ## Changes between versions
 
-On v4 (standalone and central-i v4) `ProgEventVal` is a 32-bit signed integer; the same is true of [ProgEventMask](ProgEventMask.md). On central-i v5 both are widened to 64-bit signed integers, so wider trigger sources can be compared at full width.
+On v4 and standalone v5 `ProgEventVal` is a 32-bit signed integer; the same is true of [ProgEventMask](ProgEventMask.md). On central-i v5 both are widened to 64-bit signed integers, so wider trigger sources can be compared at full width.
 
 ## See also
 

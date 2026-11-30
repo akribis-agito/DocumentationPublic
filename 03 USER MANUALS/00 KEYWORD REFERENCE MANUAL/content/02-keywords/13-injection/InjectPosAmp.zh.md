@@ -22,8 +22,8 @@ attributes:
   scaling: 1.0
   implemented: final
 overrides: {}
-last_updated: '2026-05-29'
-doc_revision: '2026.06'
+last_updated: '2026-11-30'
+doc_revision: '2026.11'
 language: zh-CN
 ---
 # InjectPosAmp
@@ -36,7 +36,7 @@ language: zh-CN
 
 ## 工作原理
 
-该值设定波形在位置参考处所能达到的峰值幅度：正弦波在 +`InjectPosAmp` 与 −`InjectPosAmp` 之间摆动，方波和 PRBS 在这两个电平之间切换。在位置指令处，v4 支持的波形为**正弦、方波和 PRBS**；v5（仅限 central-i）还在位置指令处额外支持 **chirp**（[InjectType](InjectType.md) = 8 或 9）。脉冲波形仅适用于电流指令，不在此处使用。在**直接**模式下，波形叠加在注入开始时捕获的位置参考值之上，从该点起替代运动规划器输出；在**叠加**模式下，波形叠加在运动规划器的实时输出之上。当前电平可通过 [InjectedValue](InjectedValue.md) 读回。
+该值设定波形在位置参考处所能达到的峰值幅度：正弦波在 +`InjectPosAmp` 与 −`InjectPosAmp` 之间摆动，方波和 PRBS 在这两个电平之间切换。在位置指令处，v4 支持的波形为**正弦、方波和 PRBS**；v5还在位置指令处额外支持 **chirp**（[InjectType](InjectType.md) = 8 或 9）。脉冲波形仅适用于电流指令，不在此处使用。在**直接**模式下，波形叠加在注入开始时捕获的位置参考值之上，从该点起替代运动规划器输出；在**叠加**模式下，波形叠加在运动规划器的实时输出之上。当前电平可通过 [InjectedValue](InjectedValue.md) 读回。
 
 ## 示例
 

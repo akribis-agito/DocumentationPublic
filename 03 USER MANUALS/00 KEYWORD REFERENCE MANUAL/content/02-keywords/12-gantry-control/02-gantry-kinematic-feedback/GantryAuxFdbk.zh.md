@@ -27,8 +27,8 @@ overrides:
     range:
     - -2251799813685248
     - 2251799813685247
-last_updated: '2026-05-29'
-doc_revision: '2026.06'
+last_updated: '2026-11-30'
+doc_revision: '2026.11'
 language: zh-CN
 ---
 # GantryAuxFdbk
@@ -57,7 +57,7 @@ AGantryAuxFdbk     ; 读取双环模式下的电机编码器（辅助）龙门�
 - **龙门关闭**（[GantryOn](../01-general-variables/GantryOn.md) = 0）——不更新。保持最后一次龙门开启周期的值，直至下次龙门开启。
 - **电机失能**——该对轴的龙门计算停止；若 A 轴和 B 轴的电机状态不一致，控制器将强制仍处于使能状态的轴断电，并记录 [ConFlt](../../07-status-and-faults/ConFlt.md) 代码 `1061`（另一龙门成员轴电机关闭）。
 - **非主轴**——在龙门主轴以外的任何轴上读取返回 `0`。
-- **平台**——仅限 v5 central-i；v4 或独立模式不可用。
+- **平台**——适用于独立式和 Central-i v5 控制器上配置为龙门运行的轴。
 
 ## 另请参阅
 

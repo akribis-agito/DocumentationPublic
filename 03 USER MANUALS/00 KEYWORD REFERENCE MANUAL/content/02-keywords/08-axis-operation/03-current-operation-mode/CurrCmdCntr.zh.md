@@ -36,7 +36,7 @@ overrides:
     scaling: 16.0
   agm800-ec:
     scaling: 16.0
-last_updated: '2026-10-10'
+last_updated: '2026-11-30'
 doc_revision: '2026.11'
 language: zh-CN
 ---
@@ -53,7 +53,7 @@ language: zh-CN
 1. 若 `CurrCmdSrc` = 0 或 3（模拟量输入，或本轴所跟随其电流参考的主轴）：在电流运行模式下经过的时间。
 2. 若 `CurrCmdSrc` = 1 或 2（用户自定义表）：在现有 [CurrCmdVal](CurrCmdVal.md) 数组条目下经过的时间。当切换到下一个 `CurrCmdVal` 条目时，此值复位为 0。
 
-`CurrCmdSrc` = 3（跟随另一轴的电流参考）仅在 **central-i (v5)** 上可用；在 v4 上，[CurrCmdSrc](CurrCmdSrc.md) 的有效范围为 0–2。
+`CurrCmdSrc` = 3（跟随另一轴的电流参考）在多轴 v5 控制器上可用；在 v4 上，[CurrCmdSrc](CurrCmdSrc.md) 的有效范围为 0–2。
 
 `CurrCmdCntr` 在收到 [GoToCurrMode](GoToCurrMode.md) 命令、发生自动条件切换、或数字量输入切换到电流运行模式时复位为 0。这意味着当直接对 [OperationMode](../01-general-keywords/OperationMode.md) 赋值时，用户可以将其预置为任意初始值，并从该值开始计时。
 
@@ -61,7 +61,7 @@ language: zh-CN
 
 计数器每个控制周期前进一次。因此，一个计数对应的精确毫秒数取决于控制环采样时间。其行为取决于来源：
 
-- **来源 0 和 3（模拟 / 主轴）：** 若 [CurrCmdHTime](CurrCmdHTime.md)`[1]` 非负，则计数器每个控制周期递增，当它超过 `CurrCmdHTime[1]` 时，轴切换回位置运行模式。若 `CurrCmdHTime[1]` 为负，则无限期使用该来源，计数器不前进。（来源 3 仅适用于 central-i v5。）
+- **来源 0 和 3（模拟 / 主轴）：** 若 [CurrCmdHTime](CurrCmdHTime.md)`[1]` 非负，则计数器每个控制周期递增，当它超过 `CurrCmdHTime[1]` 时，轴切换回位置运行模式。若 `CurrCmdHTime[1]` 为负，则无限期使用该来源，计数器不前进。
 - **来源 1 和 2（用户表）：** 当 `CurrRef` 正向当前激活的 [CurrCmdVal](CurrCmdVal.md) 条目斜坡变化时，计数器保持为 0；只有当 `CurrRef` 到达该条目后才开始计数，并在索引前进到下一条目时复位为 0。当表用尽且索引被钳位到最后一个条目时，计数器**不**复位 —— 因此它会持续增长，从而反映轴保持最终值已有多久。
 
 > **注意：** 在电流运行模式下，用户可随时覆盖 `CurrCmdCntr`。

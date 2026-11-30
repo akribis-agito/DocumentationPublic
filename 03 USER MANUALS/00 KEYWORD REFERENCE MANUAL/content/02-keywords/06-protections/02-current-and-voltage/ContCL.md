@@ -107,8 +107,8 @@ overrides:
     - 10
     - 7070
     default: 7070
-last_updated: '2026-05-30'
-doc_revision: '2026.06'
+last_updated: '2026-11-30'
+doc_revision: '2026.11'
 ---
 # ContCL
 
@@ -165,7 +165,7 @@ By default the I²t event is a *current limitation* (the command is clamped to t
 
 ## Changes between versions
 
-In **v4** `ContCL` is a 32-bit integer; in **v5** (central-i only) it is a 32-bit float (`float32`). The I²t mechanism is unchanged.
+In **v4** `ContCL` is a 32-bit integer; in **v5** it is a 32-bit float (`float32`). The I²t mechanism is unchanged.
 
 ## Examples
 

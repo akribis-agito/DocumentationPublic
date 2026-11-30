@@ -22,8 +22,8 @@ attributes:
   scaling: 1.0
   implemented: final
 overrides: {}
-last_updated: '2026-06-02'
-doc_revision: '2026.06'
+last_updated: '2026-11-30'
+doc_revision: '2026.11'
 language: zh-CN
 ---
 # PosErr
@@ -93,7 +93,7 @@ APosErr             ; read the current position error
 
 ## 版本间的差异
 
-在 **v4** 中，`PosErr` 馈入纯比例位置控制器（`VelRef = PosGain·PosErr + velocity FFW`）。在 **v5（central-i）** 中，同一 `PosErr` 首先经过一个可选的二阶位置滤波器，并且除比例增益外还可驱动一个**位置积分**项（[PosKi](../../11-control-tuning/03-position-control/PosKi.md)），且周边信号（[Pos](Pos.md)、[VelRef](VelRef.md)）为 64 位。`PosErr` 本身在 v5 中仍报告为 32 位值（frontmatter 中无范围覆盖）。**v5 仅适用于 central-i。**
+在 **v4** 中，`PosErr` 馈入纯比例位置控制器（`VelRef = PosGain·PosErr + velocity FFW`）。在 **v5（central-i）** 中，同一 `PosErr` 首先经过一个可选的二阶位置滤波器，并且除比例增益外还可驱动一个**位置积分**项（[PosKi](../../11-control-tuning/03-position-control/PosKi.md)），且周边信号（[Pos](Pos.md)、[VelRef](VelRef.md)）为 64 位。`PosErr` 本身在 v5 中仍报告为 32 位值（frontmatter 中无范围覆盖）。在独立式 v5 控制器上，`PosErr` 使用 32 位有符号整数。
 
 ## 另请参阅
 

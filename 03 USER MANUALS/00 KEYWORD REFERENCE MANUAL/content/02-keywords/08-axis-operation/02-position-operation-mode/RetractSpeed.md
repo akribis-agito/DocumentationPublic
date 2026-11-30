@@ -48,7 +48,7 @@ overrides:
   agm800-ec:
     units: scaling
     scaling: 1.024
-last_updated: '2026-10-10'
+last_updated: '2026-11-30'
 doc_revision: '2026.11'
 ---
 # RetractSpeed
@@ -69,7 +69,7 @@ The keyword is signed and may be negative; the value is the commanded speed for 
 
 ## Changes between versions
 
-In **v5 (central-i)** the motion pipeline is 64-bit, so `RetractSpeed` is held as a 64-bit value; the speed-copy behaviour is unchanged. **v5 is central-i only**, so on standalone `RetractSpeed` remains the v4 32-bit value.
+In **v5 (central-i)** the motion pipeline is 64-bit, so `RetractSpeed` is held as a 64-bit value; the speed-copy behaviour is unchanged. Standalone v5 uses signed 32-bit integers for `RetractSpeed`.
 
 ## Examples
 
@@ -86,7 +86,7 @@ AGoToPosMode         ; switch and start the move
 - **Sign-agnostic for direction** — the profiler infers direction from the target; sign of `RetractSpeed` is the commanded cruise rate.
 - **Out of range** — values outside the platform range are rejected.
 - **Save** — flash-saveable.
-- **Platform** — v5 widens to 64-bit; v4 is 32-bit.
+- **Platform** — Central-i v5 uses 64 bits. Standalone v5 and v4 use 32 bits.
 
 ## See also
 

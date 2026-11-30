@@ -27,8 +27,8 @@ overrides:
     range:
     - -2251799813685248
     - 2251799813685247
-last_updated: '2026-05-29'
-doc_revision: '2026.06'
+last_updated: '2026-11-30'
+doc_revision: '2026.11'
 language: zh-CN
 ---
 # RetractTarget
@@ -52,7 +52,7 @@ else:             target = RetractTarget               ; absolute target
 
 ## 版本间差异
 
-在 **v5（central-i）** 中，运动管线为 64 位，因此 `RetractTarget` 是 64 位值，取值范围扩大（见 frontmatter）；目标选择逻辑保持不变。**v5 仅适用于 central-i**，因此在 standalone 上 `RetractTarget` 仍为 v4 的 32 位值。
+在 **v5（central-i）** 中，运动管线为 64 位，因此 `RetractTarget` 是 64 位值，取值范围扩大（见 frontmatter）；目标选择逻辑保持不变。在独立式 v5 控制器上，`RetractTarget` 使用 32 位有符号整数。
 
 ## 示例
 
@@ -70,7 +70,7 @@ AGoToPosMode         ; switch and start the move
 - **位置限位裁剪** —— 超出 [FwdPLim](../../06-protections/03-motion/position-limit-protection/FwdPLim.md)/[RevPLim](../../06-protections/03-motion/position-limit-protection/RevPLim.md) 时，运动会被裁剪到限位处。
 - **超出范围** —— 超出平台范围的值会被拒绝。
 - **保存** —— 可保存至闪存。
-- **平台** —— v5 扩展为 64 位；v4 为 32 位。
+- **平台** —— Central-i v5 为 64 位，独立式 v5 和 v4 为 32 位。
 
 ## 另请参阅
 

@@ -22,8 +22,8 @@ attributes:
   scaling: 1.0
   implemented: final
 overrides: {}
-last_updated: '2026-06-02'
-doc_revision: '2026.06'
+last_updated: '2026-11-30'
+doc_revision: '2026.11'
 ---
 # CIDeviceType
 
@@ -79,7 +79,7 @@ Use `0x00000004` for a simulated I/O unit. (Unlike the real amplifier/I/O classe
 
 ## Changes between versions
 
-v5 is the Central-i-only, 64-bit firmware. It adds one further real device class (value 0x5) beyond the amplifier/I/O/simulation classes above, plus additional amplifier-adapter sub-type variants. The class encoding and the amplifier/I/O/simulation values are otherwise unchanged.
+Central-i v5 adds one further real device class (value 0x5) beyond the amplifier/I/O/simulation classes above, plus additional amplifier-adapter sub-type variants. The class encoding and the amplifier/I/O/simulation values are otherwise unchanged.
 
 ## See also
 

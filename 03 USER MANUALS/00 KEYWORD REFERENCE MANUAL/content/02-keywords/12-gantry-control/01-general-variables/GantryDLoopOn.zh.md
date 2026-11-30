@@ -22,8 +22,8 @@ attributes:
   scaling: 1.0
   implemented: final
 overrides: {}
-last_updated: '2026-05-29'
-doc_revision: '2026.06'
+last_updated: '2026-11-30'
+doc_revision: '2026.11'
 language: zh-CN
 ---
 # GantryDLoopOn
@@ -63,7 +63,7 @@ AGantryDLoopOn       ; 读取已配置的模式
 - **`GantryDLoopOn = 1` 而无有效的 [GantryFdbkSrc](../02-gantry-kinematic-feedback/GantryFdbkSrc.md)**——负载反馈指针回落至零，线性环路无实时参考；请在启用龙门之前配置 `GantryFdbkSrc`。
 - **偏摆环路不变**——在两种模式下，差模（偏摆）环路仍在电机编码器上运行；仅线性测量源发生改变。
 - **保存**——可保存至闪存；启动时重新加载。
-- **平台**——仅限 v5 central-i。v4 不支持双环龙门。
+- **平台**——适用于独立式和 Central-i v5 控制器上配置为龙门运行的轴。v4 不支持双环龙门。
 
 ## 另请参阅
 

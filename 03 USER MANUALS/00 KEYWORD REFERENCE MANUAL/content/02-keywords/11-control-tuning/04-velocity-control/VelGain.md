@@ -22,8 +22,8 @@ attributes:
   scaling: 1.0
   implemented: final
 overrides: {}
-last_updated: '2026-05-29'
-doc_revision: '2026.06'
+last_updated: '2026-11-30'
+doc_revision: '2026.11'
 ---
 # VelGain
 
@@ -115,7 +115,7 @@ This recipe sets up the inner velocity loop alongside the outer position loop, t
 
 ## Changes between versions
 
-In **v5 (central-i)** `VelGain` is a floating-point value with a wider range (`0` to `1000000000`); the proportional×error → PI → current-command path is otherwise the same. **v5 is central-i only.**
+In **v5 (central-i)** `VelGain` is a floating-point value with a wider range (`0` to `1000000000`); the proportional×error → PI → current-command path is otherwise the same. Standalone v5 uses single-precision floating point for `VelGain`.
 
 ## See also
 

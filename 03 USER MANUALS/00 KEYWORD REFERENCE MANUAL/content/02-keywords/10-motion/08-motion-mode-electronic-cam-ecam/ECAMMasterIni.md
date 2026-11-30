@@ -27,8 +27,8 @@ overrides:
     range:
     - -2251799813685248
     - 2251799813685247
-last_updated: '2026-05-29'
-doc_revision: '2026.06'
+last_updated: '2026-11-30'
+doc_revision: '2026.11'
 ---
 # ECAMMasterIni
 
@@ -73,7 +73,7 @@ Refer to the figures in [Motion mode – Electronic cam (ECAM)](00-overview.md) 
 |---|---|---|
 | Data type / range | 32-bit, `-2147483648` … `2147483647` | 64-bit, `-2251799813685248` … `2251799813685247` |
 
-In **v4** (standalone and central-i) `ECAMMasterIni` is validated against a single magnitude bound — its absolute value may not exceed $\lvert\text{ECAMGap}\rvert \cdot (\text{ECAMEnd} - \text{ECAMStart})$ for every `ECAMCycles` value — and its sign must follow `ECAMGap` (zero-or-positive when `ECAMGap` is positive, zero-or-negative when `ECAMGap` is negative). In **v5** `ECAMMasterIni` is a 64-bit value with the wider range shown in the frontmatter, matching the 64-bit master positions used in that version; v5 also introduced the per-`ECAMCycles` maximum-value bounds shown in the table above and requires `ECAMMasterIni` to be zero-or-positive regardless of the `ECAMGap` sign. **v5 is central-i only.**
+In **v4** (standalone and central-i) `ECAMMasterIni` is validated against a single magnitude bound — its absolute value may not exceed $\lvert\text{ECAMGap}\rvert \cdot (\text{ECAMEnd} - \text{ECAMStart})$ for every `ECAMCycles` value — and its sign must follow `ECAMGap` (zero-or-positive when `ECAMGap` is positive, zero-or-negative when `ECAMGap` is negative). On **Central-i v5** `ECAMMasterIni` is a 64-bit value with the wider range shown in the frontmatter, matching the 64-bit master positions used in that version; v5 also introduced the per-`ECAMCycles` maximum-value bounds shown in the table above and requires `ECAMMasterIni` to be zero-or-positive regardless of the `ECAMGap` sign. Standalone v5 uses signed 32-bit integers for `ECAMMasterIni`.
 
 ## See also
 

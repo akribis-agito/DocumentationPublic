@@ -27,8 +27,8 @@ overrides:
     range:
     - -2251799813685248
     - 2251799813685247
-last_updated: '2026-05-29'
-doc_revision: '2026.06'
+last_updated: '2026-11-30'
+doc_revision: '2026.11'
 ---
 # ModeSwitchPos
 
@@ -54,7 +54,7 @@ Index 1 (the force-mode entry position) is also used internally as the anchor fo
 
 ## Changes between versions
 
-In **v5 (central-i)** the position pipeline is 64-bit, so `ModeSwitchPos` stores 64-bit feedback values with the larger range shown in the frontmatter; the recording behaviour is unchanged. **v5 is central-i only**, so on standalone `ModeSwitchPos` remains the v4 32-bit value.
+In **v5 (central-i)** the position pipeline is 64-bit, so `ModeSwitchPos` stores 64-bit feedback values with the larger range shown in the frontmatter; the recording behaviour is unchanged. Standalone v5 uses signed 32-bit integers for `ModeSwitchPos`.
 
 ## Examples
 

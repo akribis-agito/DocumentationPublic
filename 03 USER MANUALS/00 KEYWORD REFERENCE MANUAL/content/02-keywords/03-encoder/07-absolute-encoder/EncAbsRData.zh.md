@@ -22,8 +22,8 @@ attributes:
   scaling: 1.0
   implemented: final
 overrides: {}
-last_updated: '2026-09-25'
-doc_revision: '2026.09'
+last_updated: '2026-11-30'
+doc_revision: '2026.11'
 language: zh-CN
 ---
 # EncAbsRData
@@ -44,7 +44,7 @@ language: zh-CN
 |---|---|---|
 | CAN 代码 | 718 | 901 |
 
-取值范围、默认值和只读访问在两个版本中相同。**v5 仅适用于 central-i。** 它仅在独立式控制器上被填充：在 central-i 主控上，v5 会拒绝 [EncAbsSendCmd](EncAbsSendCmd.md)；v4 的读取无法到达编码器（因此 `EncAbsRData` 中不是编码器数据），并且会更改远程驱动器中无关的设置（参见 [EncAbsSendCmd](EncAbsSendCmd.md)）。
+取值范围、默认值和只读访问在两个版本中相同。它仅在独立式控制器上被填充：在 central-i 主控上，v5 会拒绝 [EncAbsSendCmd](EncAbsSendCmd.md)；v4 的读取无法到达编码器（因此 `EncAbsRData` 中不是编码器数据），并且会更改远程驱动器中无关的设置（参见 [EncAbsSendCmd](EncAbsSendCmd.md)）。
 
 ## 示例
 

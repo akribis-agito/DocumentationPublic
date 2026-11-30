@@ -22,8 +22,8 @@ attributes:
   scaling: 1.0
   implemented: partial
 overrides: {}
-last_updated: '2026-05-29'
-doc_revision: '2026.06'
+last_updated: '2026-11-30'
+doc_revision: '2026.11'
 language: zh-CN
 ---
 # MotionReason
@@ -95,7 +95,7 @@ language: zh-CN
 | 最高原因代码 | 40 | **41** |
 | 值 41 | 未定义 | 点动运动因在正向或反向软件位置限位处减速停止而结束（与 [MotionStat](MotionStat.md) 位 20 配对的原因代码）。 |
 
-**v5** 新增了点动专用软件限位原因代码 41（正向或反向）。代码 0–40 保持不变。**v5 仅限 central-i。**
+**v5** 新增了点动专用软件限位原因代码 41（正向或反向）。代码 0–40 保持不变。
 
 ## 示例
 

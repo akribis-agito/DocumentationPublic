@@ -22,7 +22,7 @@ attributes:
   scaling: 1.0
   implemented: final
 overrides: {}
-last_updated: '2026-10-10'
+last_updated: '2026-11-30'
 doc_revision: '2026.11'
 language: zh-CN
 ---
@@ -35,8 +35,6 @@ language: zh-CN
 `ForceMotorOn` **即使在轴尚未换相（定相）的情况下**也会使能电机。通常控制器会拒绝使能未定相的轴，并且一旦发现缺少定相，便会立即将已使能的轴跳闸关闭，因为驱动未定相的电机可能会向单个绕组注入直流电流。`ForceMotorOn` 是对该规则的刻意、受保护的例外：它用于**电流环整定**，在该场景下，你需要在执行定相之前、电机处于电流控制保持状态时使功率级带电。
 
 由于它会覆盖一项安全互锁，因此该使能受到保护。在受支持的轴上，写入 `ForceMotorOn` 仅在写入携带特定保留值 **`555851`** 时生效；任何其他值都会被以错误 `148` 拒绝，且电机不会被强制使能。读取 `ForceMotorOn` 会返回当前状态：处于强制使能（未定相）状态时为 `1`，否则为 `0`。
-
-可用于 central-i（v5）。
 
 六轴 AGM800-EC 配置仅支持 A–F 轴的运动和电机使能；模拟电机也受此限制。其余端口仍可使用受支持的非运动功能。请通过 [Identity](../../01-system/01-status/Identity.zh.md) 的字段 23 查询伺服轴数，字段 16 查询分配的端口数。
 
@@ -74,7 +72,7 @@ AMotorOn=0           ; disable; ForceMotorOn returns to 0 automatically
 - **未定相跳闸** —— 如果在 `ForceMotorOn = 0` 时发现某个已使能轴未定相，则该轴会被禁用，并记录 [ConFlt](../../07-status-and-faults/ConFlt.md) = `1080`（未检测到定相）。参见 [MotorReason](../../07-status-and-faults/MotorReason.md)。
 - **龙门** —— 在强制使能进行之前，会为未定相的龙门对放弃龙门控制。
 - **预期用途** —— 仅用于电流环整定。不要用它在未定相电机上尝试位置/速度运动。
-- **平台** —— 仅限 v5 central-i。
+- **平台** —— 适用于独立式和 Central-i v5 控制器。
 
 ## 另请参阅
 

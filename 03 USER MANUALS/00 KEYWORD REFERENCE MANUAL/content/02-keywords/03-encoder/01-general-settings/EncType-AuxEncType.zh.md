@@ -1,7 +1,7 @@
 ---
 summary: 选择编码器反馈类型（增量式、SIN/COS、绝对式或模拟量）。
-last_updated: '2026-06-02'
-doc_revision: '2026.06'
+last_updated: '2026-11-30'
+doc_revision: '2026.11'
 language: zh-CN
 ---
 # EncType/AuxEncType
@@ -53,7 +53,7 @@ Tamagawa 编码器是一种单圈串行绝对式编码器，可用作主编码�
 | Tamagawa（值 8） | 在独立式控制器上支持。在 central-i 主控上，请勿将其用作主编码器：`EncType=8` 会反复更改一个无关的远程驱动器设置（见上文注意事项） | 支持（central-i） |
 | central-i 上使用 Tamagawa 编码器时的 `EncAbsBits` / `AuxEncAbsBits` | 必须手动设置，且须在选择类型 8 之前设置（之后写入会被拒绝） | 必须手动设置；可随时写入 |
 
-两个版本都将编码器类型枚举至值 8（Tamagawa）。与往常一样，受支持的类型最终由产品硬件决定。**v5 仅适用于 central-i。**
+两个版本都将编码器类型枚举至值 8（Tamagawa）。与往常一样，受支持的类型最终由产品硬件决定。
 
 ## 示例
 

@@ -27,8 +27,8 @@ overrides:
     range:
     - -2251799813685248
     - 2251799813685247
-last_updated: '2026-05-29'
-doc_revision: '2026.06'
+last_updated: '2026-11-30'
+doc_revision: '2026.11'
 language: zh-CN
 ---
 # ECAMMasterIni
@@ -74,7 +74,7 @@ AECAMMasterIni[1]   ; 读取当前值
 |---|---|---|
 | 数据类型 / 范围 | 32 位，`-2147483648` … `2147483647` | 64 位，`-2251799813685248` … `2251799813685247` |
 
-在 **v4**（standalone 和 central-i）中，`ECAMMasterIni` 依据单一幅值上限进行校验——对所有 `ECAMCycles` 值，其绝对值不得超过 $\lvert\text{ECAMGap}\rvert \cdot (\text{ECAMEnd} - \text{ECAMStart})$——且其符号必须与 `ECAMGap` 一致（`ECAMGap` 为正时为零或正数，为负时为零或负数）。在 **v5** 中，`ECAMMasterIni` 为 64 位值，范围如前端元数据所示，与该版本使用的 64 位主位置匹配；v5 还引入了上表所示的按 `ECAMCycles` 区分的最大值上限，并要求 `ECAMMasterIni` 无论 `ECAMGap` 符号如何，均为零或正数。**v5 仅限 central-i。**
+在 **v4**（standalone 和 central-i）中，`ECAMMasterIni` 依据单一幅值上限进行校验——对所有 `ECAMCycles` 值，其绝对值不得超过 $\lvert\text{ECAMGap}\rvert \cdot (\text{ECAMEnd} - \text{ECAMStart})$——且其符号必须与 `ECAMGap` 一致（`ECAMGap` 为正时为零或正数，为负时为零或负数）。在 **Central-i v5** 中，`ECAMMasterIni` 为 64 位值，范围如前端元数据所示，与该版本使用的 64 位主位置匹配；v5 还引入了上表所示的按 `ECAMCycles` 区分的最大值上限，并要求 `ECAMMasterIni` 无论 `ECAMGap` 符号如何，均为零或正数。在独立式 v5 控制器上，`ECAMMasterIni` 使用 32 位有符号整数。
 
 ## 另请参阅
 

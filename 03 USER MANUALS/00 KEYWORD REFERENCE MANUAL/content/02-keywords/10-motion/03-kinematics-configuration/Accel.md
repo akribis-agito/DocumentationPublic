@@ -43,7 +43,7 @@ overrides:
   agm800-ec:
     units: scaling
     scaling: 1.048576
-last_updated: '2026-10-10'
+last_updated: '2026-11-30'
 doc_revision: '2026.11'
 ---
 # Accel
@@ -119,7 +119,7 @@ AAccel               ; read current acceleration
 
 ## Changes between versions
 
-In **v4** `Accel` is a 32-bit integer (counts/s²). In **v5 (central-i)** it is a single-precision float; the profiler construction `Accel × AccelFact`, the trapezoid limiting and the jerk interactions are otherwise unchanged. **v5 is central-i only** — on standalone `Accel` remains the v4 32-bit value.
+In **v4** `Accel` is a 32-bit integer (counts/s²). In **v5 (central-i)** it is a single-precision float; the profiler construction `Accel × AccelFact`, the trapezoid limiting and the jerk interactions are otherwise unchanged. Standalone v5 uses single-precision floating point for `Accel`.
 
 ## See also
 

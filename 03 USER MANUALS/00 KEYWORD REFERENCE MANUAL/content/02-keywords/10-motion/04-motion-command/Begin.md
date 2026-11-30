@@ -22,7 +22,7 @@ attributes:
   scaling: 1.0
   implemented: final
 overrides: {}
-last_updated: '2026-10-10'
+last_updated: '2026-11-30'
 doc_revision: '2026.11'
 ---
 # Begin
@@ -150,7 +150,7 @@ In **v5 (central-i)** `Begin` adds two pre-condition checks and supports additio
 | Sine PTP modes | not present | sine PTP and sine PTP-repetitive modes recognized |
 | Position limits / speed | 32-bit | 64-bit |
 
-The bits set by a successful `Begin` ([MotionStat](../05-motion-status/MotionStat.md) bit 0/9, [MotionReason](../05-motion-status/MotionReason.md) `= 0`) are unchanged. **v5 is central-i only.**
+The bits set by a successful `Begin` ([MotionStat](../05-motion-status/MotionStat.md) bit 0/9, [MotionReason](../05-motion-status/MotionReason.md) `= 0`) are unchanged.
 
 ## See also
 

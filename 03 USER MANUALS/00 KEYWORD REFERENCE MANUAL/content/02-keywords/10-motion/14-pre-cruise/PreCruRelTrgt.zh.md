@@ -22,15 +22,15 @@ attributes:
   scaling: 1.0
   implemented: final
 overrides: {}
-last_updated: '2026-06-02'
-doc_revision: '2026.06'
+last_updated: '2026-11-30'
+doc_revision: '2026.11'
 language: zh-CN
 ---
 # PreCruRelTrgt
 
 以正弦点到点运动起始点为基准的预巡航目标距离（用户单位）。
 
-该关键字从 **v5（仅限 central-i）** 起可用。
+在 v5 中，独立式和 Central-i 控制器均列出此关键字。只有 Central-i 运行使用该参数的正弦点到点运动模式。
 
 ## 概述
 

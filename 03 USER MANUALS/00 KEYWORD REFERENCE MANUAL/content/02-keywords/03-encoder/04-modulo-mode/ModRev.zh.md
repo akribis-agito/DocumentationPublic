@@ -22,8 +22,8 @@ attributes:
   scaling: 1.0
   implemented: final
 overrides: {}
-last_updated: '2026-05-29'
-doc_revision: '2026.06'
+last_updated: '2026-11-30'
+doc_revision: '2026.11'
 language: zh-CN
 ---
 # ModRev
@@ -102,7 +102,7 @@ AModRev=0            ; disable modulo mode
 |---|---|---|
 | 被环绕的位置流水线 | 32 位（[Pos](../../10-motion/01-kinematics-status/Pos.md) 为 32 位） | **64 位**（[Pos](../../10-motion/01-kinematics-status/Pos.md) 为 64 位） |
 
-在 **v5** 中，反馈流水线迁移到 64 位，因此环绕运算作用于 64 位的 `Pos` 及参考。除数范围保持不变。**v5 仅限 central-i。**
+在 **Central-i v5** 中，反馈流水线迁移到 64 位，因此环绕运算作用于 64 位的 `Pos` 及参考。除数范围保持不变。
 
 ## 另请参阅
 

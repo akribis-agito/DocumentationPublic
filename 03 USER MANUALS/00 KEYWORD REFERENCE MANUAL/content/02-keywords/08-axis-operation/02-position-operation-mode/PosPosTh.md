@@ -27,8 +27,8 @@ overrides:
     range:
     - -2251799813685248
     - 2251799813685247
-last_updated: '2026-05-29'
-doc_revision: '2026.06'
+last_updated: '2026-11-30'
+doc_revision: '2026.11'
 ---
 # PosPosTh
 
@@ -52,7 +52,7 @@ When the condition is met the controller switches to position mode, clears [PosP
 
 ## Changes between versions
 
-In **v5 (central-i)** the position pipeline is 64-bit, so `PosPosTh` is a 64-bit value with the larger range shown in the frontmatter; the comparison logic is unchanged. **v5 is central-i only**, so on standalone `PosPosTh` remains the v4 32-bit value.
+In **v5 (central-i)** the position pipeline is 64-bit, so `PosPosTh` is a 64-bit value with the larger range shown in the frontmatter; the comparison logic is unchanged. Standalone v5 uses signed 32-bit integers for `PosPosTh`.
 
 ## Examples
 
@@ -69,7 +69,7 @@ APosPosFlag=1        ; switch when Pos < PosPosTh
 - **Persistence after trigger** — `PosPosTh` is **not** cleared on switch; only [PosPosFlag](PosPosFlag.md) is. Re-arm by writing `PosPosFlag` again.
 - **Out of range** — values outside the platform range are rejected.
 - **Save** — flash-saveable.
-- **Platform** — v5 widens to 64-bit; v4 is 32-bit.
+- **Platform** — Central-i v5 uses 64 bits. Standalone v5 and v4 use 32 bits.
 
 ## See also
 

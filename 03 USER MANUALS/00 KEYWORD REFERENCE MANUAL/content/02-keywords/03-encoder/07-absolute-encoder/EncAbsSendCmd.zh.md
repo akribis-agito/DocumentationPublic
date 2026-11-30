@@ -22,8 +22,8 @@ attributes:
   scaling: 1.0
   implemented: final
 overrides: {}
-last_updated: '2026-09-25'
-doc_revision: '2026.09'
+last_updated: '2026-11-30'
+doc_revision: '2026.11'
 language: zh-CN
 ---
 # EncAbsSendCmd
@@ -69,7 +69,7 @@ language: zh-CN
 | 运动中 | 允许 | 拒绝，返回错误 21（“The parameter assignment or function call are not valid during motion”） |
 | 编码器类型 | 不检查：请先设置 [EncType](../01-general-settings/EncType-AuxEncType.md) = 8。若为其他编码器类型，该命令会写入该编码器的接口设置。 | 不适用（在 central-i 主控上被拒绝） |
 
-在 **v5** 上，编码器 EEPROM 接口不可用：`EncAbsSendCmd` 在 central-i 主控上被拒绝，因此 [EncAbsWRType](EncAbsWRType.md)、[EncAbsAddr](EncAbsAddr.md)、[EncAbsWData](EncAbsWData.md) 和 [EncAbsRData](EncAbsRData.md) 在该平台上不起作用。通过 central-i 读取 Tamagawa 编码器（[EncType](../01-general-settings/EncType-AuxEncType.md) = 8）的位置反馈不受影响。**v5 仅适用于 central-i。**
+在 **Central-i v5** 上，编码器 EEPROM 接口不可用：`EncAbsSendCmd` 在 central-i 主控上被拒绝，因此 [EncAbsWRType](EncAbsWRType.md)、[EncAbsAddr](EncAbsAddr.md)、[EncAbsWData](EncAbsWData.md) 和 [EncAbsRData](EncAbsRData.md) 在该平台上不起作用。通过 central-i 读取 Tamagawa 编码器（[EncType](../01-general-settings/EncType-AuxEncType.md) = 8）的位置反馈不受影响。
 
 ## 示例
 

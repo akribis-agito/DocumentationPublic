@@ -27,8 +27,8 @@ overrides:
     range:
     - -2251799813685248
     - 2251799813685247
-last_updated: '2026-06-02'
-doc_revision: '2026.06'
+last_updated: '2026-11-30'
+doc_revision: '2026.11'
 language: zh-CN
 ---
 # GantryVel
@@ -65,7 +65,7 @@ BGantryVel          ; on the yaw axis:    differential (yaw) gantry velocity
 - **龙门开启瞬间** — 在速度历史预热的一个周期内，两轴均强制置为 `0`。
 - **电机关闭** — 若龙门配对中的某一成员（`A` 或 `B`）在配对启用时电机关闭，固件将禁用仍处于开启状态的成员，并在其上记录 [ConFlt](../../07-status-and-faults/ConFlt.md) 故障 `1061`（"另一龙门成员轴电机关闭"）；配对随即退出龙门模式，`GantryVel` 停止更新。
 - **非龙门轴** — 在既不是主轴也不是偏摆轴的轴上读取返回 `0`。
-- **平台** — 仅限 v5 Central-i。
+- **平台** — 适用于独立式和 Central-i v5 控制器上配置为龙门运行的轴。
 
 ## 另请参阅
 

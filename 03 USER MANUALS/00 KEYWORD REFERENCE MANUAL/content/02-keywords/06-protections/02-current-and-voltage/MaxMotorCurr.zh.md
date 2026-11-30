@@ -107,8 +107,8 @@ overrides:
     - 0
     - 15000
     default: 15000
-last_updated: '2026-06-02'
-doc_revision: '2026.06'
+last_updated: '2026-11-30'
+doc_revision: '2026.11'
 language: zh-CN
 ---
 # MaxMotorCurr
@@ -143,7 +143,7 @@ language: zh-CN
 
 ## 版本间变更
 
-在 **v4** 中 `MaxMotorCurr` 为 32 位整数；在 **v5**（仅 central-i）中为 32 位浮点数（`float32`）。过流跳闸机制保持不变。
+在 **v4** 中 `MaxMotorCurr` 为 32 位整数；在 **v5** 中为 32 位浮点数（`float32`）。过流跳闸机制保持不变。
 
 ## 示例
 

@@ -90,8 +90,8 @@ overrides:
     range:
     - -14140
     - 14140
-last_updated: '2026-06-02'
-doc_revision: '2026.06'
+last_updated: '2026-11-30'
+doc_revision: '2026.11'
 ---
 # CurrCmdVal
 
@@ -108,7 +108,7 @@ The array holds **20 usable entries, indexed 1 to 20** — the table is 1-indexe
 1. `CurrRef` ramps toward `CurrCmdVal[index]` at the rate set by [CurrCmdSlope](CurrCmdSlope.md)`[index]` (the ramp counter [CurrCmdCntr](CurrCmdCntr.md) is held at 0 while ramping).
 2. Once `CurrRef` reaches `CurrCmdVal[index]`, the holding timer [CurrCmdCntr](CurrCmdCntr.md) starts counting up and is compared against [CurrCmdHTime](CurrCmdHTime.md)`[index]` to decide when to advance to the next entry or exit current mode.
 
-Each entry is the target the current reference ramps toward (in mA); positive and negative values correspond to the two current directions. The resulting reference is still subject to the current limits ([CurrLimMode](../../06-protections/02-current-and-voltage/CurrLimMode.md), [PeakCL](../../06-protections/02-current-and-voltage/PeakCL.md)) and the [CurrDir](../../09-current-and-voltage/02-motor-variables/CurrDir.md) polarity inversion before it reaches the current loop; a commanded value above the active limit is clipped and the current-saturation status ([StatReg](../../07-status-and-faults/StatReg.md) bit 21) is set. The range is symmetric: standalone/v4 stores integer milliamperes; central-i v5 stores the value as a 32-bit float (see Changes between versions).
+Each entry is the target the current reference ramps toward (in mA); positive and negative values correspond to the two current directions. The resulting reference is still subject to the current limits ([CurrLimMode](../../06-protections/02-current-and-voltage/CurrLimMode.md), [PeakCL](../../06-protections/02-current-and-voltage/PeakCL.md)) and the [CurrDir](../../09-current-and-voltage/02-motor-variables/CurrDir.md) polarity inversion before it reaches the current loop; a commanded value above the active limit is clipped and the current-saturation status ([StatReg](../../07-status-and-faults/StatReg.md) bit 21) is set. The range is symmetric: v4 stores integer milliamperes; v5 stores the value as a 32-bit float (see Changes between versions).
 
 The diagram below shows a two-entry sequence (`CurrCmdVal[1]` = 364 mA held 500 ms, then ramp to `CurrCmdVal[2]` = -500 mA held 1000 ms, with `CurrCmdHTime[3]` = 0 ending the sequence). The holding timer [CurrCmdCntr](CurrCmdCntr.md) only runs during the flat hold segments — it is held at 0 throughout each ramp.
 
@@ -135,7 +135,7 @@ ACurrCmdVal[2]=-500  ; second current reference (mA)
 
 ## Changes between versions
 
-central-i v5 stores each `CurrCmdVal` entry as a 32-bit float (standalone/v4: 32-bit integer milliamperes). The table size (20 entries) and indexing are unchanged.
+v5 stores each `CurrCmdVal` entry as a 32-bit float (v4: 32-bit integer milliamperes). The table size (20 entries) and indexing are unchanged.
 
 ## See also
 

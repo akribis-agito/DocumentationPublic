@@ -22,8 +22,8 @@ attributes:
   scaling: 1.0
   implemented: final
 overrides: {}
-last_updated: '2026-05-29'
-doc_revision: '2026.06'
+last_updated: '2026-11-30'
+doc_revision: '2026.11'
 ---
 # VelKi
 
@@ -103,7 +103,7 @@ The same sequence applies to the [ForceKi](../07-force-control/ForceKi.md) integ
 
 ## Changes between versions
 
-In **v5 (central-i)** `VelKi` is a floating-point value; the proportional×error accumulation, internal anti-windup and mode-switch preloading are otherwise the same. **v5 is central-i only.**
+In **v5 (central-i)** `VelKi` is a floating-point value; the proportional×error accumulation, internal anti-windup and mode-switch preloading are otherwise the same. Standalone v5 uses single-precision floating point for `VelKi`.
 
 ## See also
 

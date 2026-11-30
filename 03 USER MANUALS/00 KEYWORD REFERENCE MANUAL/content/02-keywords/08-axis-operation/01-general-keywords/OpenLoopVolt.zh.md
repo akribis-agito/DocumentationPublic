@@ -57,8 +57,8 @@ overrides:
     - 0
     - 625.0
     scaling: 3.125
-last_updated: '2026-06-02'
-doc_revision: '2026.06'
+last_updated: '2026-11-30'
+doc_revision: '2026.11'
 language: zh-CN
 ---
 # OpenLoopVolt
@@ -101,7 +101,7 @@ AOpenLoopVolt=500    ; set the injection amplitude (PWM scaling, capped at 20%)
 
 ## 版本间变更
 
-在 **v5（central-i）** 中，`OpenLoopVolt` 存储为 32 位浮点数而非 v4 的整数，并使用远程 PWM 缩放因子；20 % PWM 上限和相 A 正弦波行为保持不变。**v5 仅适用于 central-i**——在 standalone 产品上 `OpenLoopVolt` 仍为 v4 整数值。
+在 **v5（central-i）** 中，`OpenLoopVolt` 存储为 32 位浮点数而非 v4 的整数，并使用远程 PWM 缩放因子；20 % PWM 上限和相 A 正弦波行为保持不变。在独立式 v5 控制器上，`OpenLoopVolt` 使用单精度浮点数。
 
 ## 另请参阅
 

@@ -22,8 +22,8 @@ attributes:
   scaling: 1.0
   implemented: final
 overrides: {}
-last_updated: '2026-06-02'
-doc_revision: '2026.06'
+last_updated: '2026-11-30'
+doc_revision: '2026.11'
 language: zh-CN
 ---
 # InjectForceA
@@ -36,7 +36,7 @@ language: zh-CN
 
 ## 工作原理
 
-该值设定波形在力指令处所能达到的峰值幅度：正弦波在 +`InjectForceA` 与 −`InjectForceA` 之间摆动，方波和 PRBS 在这两个电平之间切换。在力指令处，v4 支持的波形为**正弦、方波和 PRBS**；v5（仅限 central-i）还在力指令处额外支持 **chirp**（[InjectType](InjectType.md) = 8 或 9）。脉冲仅适用于电流指令，不在此处使用。在**直接**模式下，波形叠加在注入开始时捕获的力参考值之上，使指令以该固定基准加上波形的形式运行。在**叠加**模式下，仅当力指令来自模拟源时，波形才叠加在实时力指令之上；否则叠加模式表现与直接模式相同，将波形叠加在注入开始时捕获的基准之上。当前电平可通过 [InjectedValue](InjectedValue.md) 读回。
+该值设定波形在力指令处所能达到的峰值幅度：正弦波在 +`InjectForceA` 与 −`InjectForceA` 之间摆动，方波和 PRBS 在这两个电平之间切换。在力指令处，v4 支持的波形为**正弦、方波和 PRBS**；v5还在力指令处额外支持 **chirp**（[InjectType](InjectType.md) = 8 或 9）。脉冲仅适用于电流指令，不在此处使用。在**直接**模式下，波形叠加在注入开始时捕获的力参考值之上，使指令以该固定基准加上波形的形式运行。在**叠加**模式下，仅当力指令来自模拟源时，波形才叠加在实时力指令之上；否则叠加模式表现与直接模式相同，将波形叠加在注入开始时捕获的基准之上。当前电平可通过 [InjectedValue](InjectedValue.md) 读回。
 
 ## 示例
 

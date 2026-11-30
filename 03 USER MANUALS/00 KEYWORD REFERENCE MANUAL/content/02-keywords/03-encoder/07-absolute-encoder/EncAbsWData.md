@@ -22,8 +22,8 @@ attributes:
   scaling: 1.0
   implemented: final
 overrides: {}
-last_updated: '2026-09-25'
-doc_revision: '2026.09'
+last_updated: '2026-11-30'
+doc_revision: '2026.11'
 ---
 # EncAbsWData
 
@@ -43,7 +43,7 @@ On a write transaction `EncAbsSendCmd` writes `EncAbsWData` to the encoder-inter
 |---|---|---|
 | CAN code | 717 | 900 |
 
-The value range, default and motor-on / in-motion restrictions are the same in both versions. **v5 is central-i only.** The transaction that uses this value runs only on a standalone controller: on a central-i master, v5 refuses [EncAbsSendCmd](EncAbsSendCmd.md), and on v4 the transaction does not reach the encoder and changes unrelated settings in the remote drive (see [EncAbsSendCmd](EncAbsSendCmd.md)).
+The value range, default and motor-on / in-motion restrictions are the same in both versions. The transaction that uses this value runs only on a standalone controller: on a central-i master, v5 refuses [EncAbsSendCmd](EncAbsSendCmd.md), and on v4 the transaction does not reach the encoder and changes unrelated settings in the remote drive (see [EncAbsSendCmd](EncAbsSendCmd.md)).
 
 ## Examples
 

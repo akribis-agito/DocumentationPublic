@@ -48,7 +48,7 @@ overrides:
   agm800-ec:
     units: scaling
     scaling: 1.024
-last_updated: '2026-10-10'
+last_updated: '2026-11-30'
 doc_revision: '2026.11'
 ---
 # VelErr
@@ -105,7 +105,7 @@ AVelErr             ; read the current velocity error
 
 ## Changes between versions
 
-In **v5 (central-i)** `VelErr` is a 64-bit value (`VelErr = VelRef − Vel[1]`) with the larger range shown in the frontmatter, and is compared against a scaled 64-bit `MaxVelErr`; the zeroing conditions and the PI usage are otherwise the same. **v5 is central-i only.**
+In **v5 (central-i)** `VelErr` is a 64-bit value (`VelErr = VelRef − Vel[1]`) with the larger range shown in the frontmatter, and is compared against a scaled 64-bit `MaxVelErr`; the zeroing conditions and the PI usage are otherwise the same. Standalone v5 uses signed 32-bit integers for `VelErr`.
 
 ## See also
 

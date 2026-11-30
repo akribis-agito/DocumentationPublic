@@ -1,7 +1,7 @@
 ---
 keyword: MotionMode10
 summary: 直接从动运动（MotionMode = 10）——轴 A 直接跟随轴 B 的位置参考，按设定的齿轮比值缩放。Hand-authored; regenerate remaining frontmatter via docgen.
-last_updated: '2026-11-20'
+last_updated: '2026-11-30'
 doc_revision: '2026.11'
 language: zh-CN
 ---
@@ -69,7 +69,7 @@ $$
 | 应用的比值 | `MasterFact / 65536` 作为整数商 | `MasterFact` 解释为浮点比值，不进行整数移位应用 |
 | 逐周期舍入 | 整数商的截断 | 四舍五入的浮点乘法 |
 
-**v5 仅适用于 central-i。** 两个版本均硬性将轴 A 作为从动轴，轴 B 作为主轴。
+两个版本均硬性将轴 A 作为从动轴，轴 B 作为主轴。
 
 ## 示例
 

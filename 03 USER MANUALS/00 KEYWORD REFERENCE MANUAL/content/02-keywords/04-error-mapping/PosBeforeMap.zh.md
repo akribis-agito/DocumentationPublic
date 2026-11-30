@@ -27,8 +27,8 @@ overrides:
     - -2251799813685248
     - 2251799813685247
 summary: 只读的误差映射修正前反馈位置。
-last_updated: '2026-05-29'
-doc_revision: '2026.06'
+last_updated: '2026-11-30'
+doc_revision: '2026.11'
 language: zh-CN
 ---
 # PosBeforeMap
@@ -74,7 +74,7 @@ APosBeforeMap        ; read the uncorrected feedback position
 | 数据类型 | 32 位（`long`） | **64 位（`long long`）** |
 | 范围 | ±2,147,483,647 | ±2,251,799,813,685,247 |
 
-在 **v5** 中反馈流水线为 64 位，因此 `PosBeforeMap` 镜像更宽的 [Pos](../10-motion/01-kinematics-status/Pos.md) 范围。v5 **仅 central-i** 可用；在 standalone 上它仍为 32 位的 v4 值。
+在 **Central-i v5** 中反馈流水线为 64 位，因此 `PosBeforeMap` 镜像更宽的 [Pos](../10-motion/01-kinematics-status/Pos.md) 范围。在独立式 v5 控制器上，`PosBeforeMap` 使用 32 位有符号整数。
 
 ## 另请参阅
 

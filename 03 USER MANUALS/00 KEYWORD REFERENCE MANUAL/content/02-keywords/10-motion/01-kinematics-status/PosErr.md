@@ -22,8 +22,8 @@ attributes:
   scaling: 1.0
   implemented: final
 overrides: {}
-last_updated: '2026-06-02'
-doc_revision: '2026.06'
+last_updated: '2026-11-30'
+doc_revision: '2026.11'
 ---
 # PosErr
 
@@ -92,7 +92,7 @@ APosErr             ; read the current position error
 
 ## Changes between versions
 
-In **v4** `PosErr` feeds a pure-proportional position controller (`VelRef = PosGain·PosErr + velocity FFW`). In **v5 (central-i)** the same `PosErr` is first passed through an optional second-order position filter and can drive a **position integral** term ([PosKi](../../11-control-tuning/03-position-control/PosKi.md)) in addition to the proportional gain, and the surrounding signals ([Pos](Pos.md), [VelRef](VelRef.md)) are 64-bit. `PosErr` itself is still reported as a 32-bit value in v5 (no range override in the frontmatter). **v5 is central-i only.**
+In **v4** `PosErr` feeds a pure-proportional position controller (`VelRef = PosGain·PosErr + velocity FFW`). In **v5 (central-i)** the same `PosErr` is first passed through an optional second-order position filter and can drive a **position integral** term ([PosKi](../../11-control-tuning/03-position-control/PosKi.md)) in addition to the proportional gain, and the surrounding signals ([Pos](Pos.md), [VelRef](VelRef.md)) are 64-bit. `PosErr` itself is still reported as a 32-bit value in v5 (no range override in the frontmatter). Standalone v5 uses signed 32-bit integers for `PosErr`.
 
 ## See also
 

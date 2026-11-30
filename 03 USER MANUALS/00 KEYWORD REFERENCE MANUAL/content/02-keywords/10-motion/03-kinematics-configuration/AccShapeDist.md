@@ -27,8 +27,8 @@ overrides:
     range:
     - 0
     - 2251799813685247
-last_updated: '2026-05-29'
-doc_revision: '2026.06'
+last_updated: '2026-11-30'
+doc_revision: '2026.11'
 ---
 # AccShapeDist
 
@@ -66,7 +66,7 @@ AAccShapeDist[1]        ; query first segment distance
 
 ## Changes between versions
 
-In **v5 (central-i)** the distance thresholds are 64-bit (matching the 64-bit position pipeline), giving the larger range shown in the frontmatter; the shaping mechanism is otherwise unchanged. **v5 is central-i only**, so on standalone the thresholds remain the v4 32-bit values.
+In **v5 (central-i)** the distance thresholds are 64-bit (matching the 64-bit position pipeline), giving the larger range shown in the frontmatter; the shaping mechanism is otherwise unchanged. Standalone v5 uses signed 32-bit integers for `AccShapeDist`.
 
 ## See also
 

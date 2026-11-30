@@ -27,8 +27,8 @@ overrides:
     range:
     - -2251799813685248
     - 2251799813685247
-last_updated: '2026-05-29'
-doc_revision: '2026.06'
+last_updated: '2026-11-30'
+doc_revision: '2026.11'
 ---
 # MasterPos
 
@@ -69,7 +69,7 @@ AMasterPos          ; read the accumulated scaled master position
 
 ## Changes between versions
 
-In **v5 (central-i)** `MasterPos` is reported as a 64-bit value with the larger range shown in the frontmatter. The v5 accumulation applies the full `MasterFact / MasterFactDen` ratio (carrying the fractional remainder) and supports 32-bit, 64-bit and floating-point master variables; v4 applies only the `MasterFact` numerator (scaled relative to a base of 65536) to a 32-bit master. **v5 is central-i only**, so on standalone `MasterPos` remains the v4 32-bit value.
+In **v5 (central-i)** `MasterPos` is reported as a 64-bit value with the larger range shown in the frontmatter. The v5 accumulation applies the full `MasterFact / MasterFactDen` ratio (carrying the fractional remainder) and supports 32-bit, 64-bit and floating-point master variables; v4 applies only the `MasterFact` numerator (scaled relative to a base of 65536) to a 32-bit master. Standalone v5 uses signed 32-bit integers for `MasterPos`.
 
 ## See also
 

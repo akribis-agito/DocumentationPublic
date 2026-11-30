@@ -22,8 +22,8 @@ attributes:
   scaling: 1.0
   implemented: final
 overrides: {}
-last_updated: '2026-05-29'
-doc_revision: '2026.06'
+last_updated: '2026-11-30'
+doc_revision: '2026.11'
 ---
 # InjectType
 
@@ -97,7 +97,7 @@ AInjectType         ; query the current waveform/mode
 
 ## Changes between versions
 
-In **v4** the available waveforms are values 0–7 (no injection, sine, square, pulse and PRBS). The **chirp** waveforms (values 8 and 9) and the [InjectChirpF](InjectChirpF.md) keyword are added in **v5 (central-i only)**, extending the range to 0–9. The sine, square, pulse and PRBS mechanisms are unchanged between versions.
+In **v4** the available waveforms are values 0–7 (no injection, sine, square, pulse and PRBS). The **chirp** waveforms (values 8 and 9) and the [InjectChirpF](InjectChirpF.md) keyword are added in **v5**, extending the range to 0–9. The sine, square, pulse and PRBS mechanisms are unchanged between versions.
 
 ## See also
 

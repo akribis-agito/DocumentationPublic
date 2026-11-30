@@ -22,8 +22,8 @@ attributes:
   scaling: 1.0
   implemented: final
 overrides: {}
-last_updated: '2026-05-29'
-doc_revision: '2026.06'
+last_updated: '2026-11-30'
+doc_revision: '2026.11'
 ---
 # PosGain
 
@@ -76,7 +76,7 @@ At steady state along a constant slew, `VelRef ≈ dPosRef` and the proportional
 
 ## Changes between versions
 
-In **v4** the position loop is purely proportional: its output is `PosErr × PosGain`. In **v5 (central-i)** `PosGain` is a floating-point value with a wider range (`0` to `1000000`), the position error can first pass through a second-order position-error filter, and an optional position integral term ([PosKi](PosKi.md)) is added to the `PosGain` output before it forms `VelRef`. **v5 is central-i only.**
+In **v4** the position loop is purely proportional: its output is `PosErr × PosGain`. In **v5 (central-i)** `PosGain` is a floating-point value with a wider range (`0` to `1000000`), the position error can first pass through a second-order position-error filter, and an optional position integral term ([PosKi](PosKi.md)) is added to the `PosGain` output before it forms `VelRef`. Standalone v5 uses single-precision floating point for `PosGain`.
 
 ## See also
 

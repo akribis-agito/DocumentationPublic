@@ -90,8 +90,8 @@ overrides:
     range:
     - -1414
     - 1414
-last_updated: '2026-05-29'
-doc_revision: '2026.06'
+last_updated: '2026-11-30'
+doc_revision: '2026.11'
 ---
 # CurrRefOffset
 
@@ -113,7 +113,7 @@ The offset is applied after the brushless anti-cogging term ([UPMVelTable](UPMVe
 
 Because the current reference becomes the quadrature-axis (torque-producing) command of the field-oriented current loop — [IqRef](../02-motor-variables/IqRef.md) takes the final current reference while the direct-axis (field) reference [IdRef](../02-motor-variables/IdRef.md) is held at 0 — `CurrRefOffset` biases the q-axis (torque-producing) reference only and never the d-axis (field) reference.
 
-This keyword exists only on central-i v5, where the current reference is floating-point. Its range is bounded by the current-command range (its limits are derived from the drive's maximum current command).
+This keyword is available on standalone and Central-i v5, where the current reference is floating-point. Its range is bounded by the current-command range (its limits are derived from the drive's maximum current command).
 
 ## Examples
 

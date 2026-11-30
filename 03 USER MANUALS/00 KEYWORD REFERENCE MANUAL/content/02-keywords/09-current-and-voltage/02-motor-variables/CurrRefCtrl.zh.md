@@ -90,8 +90,8 @@ overrides:
     range:
     - -14140
     - 14140
-last_updated: '2026-05-27'
-doc_revision: '2026.06'
+last_updated: '2026-11-30'
+doc_revision: '2026.11'
 language: zh-CN
 ---
 # CurrRefCtrl
@@ -109,7 +109,7 @@ language: zh-CN
 
 ## 工作原理
 
-`CurrRefCtrl` 报告环路侧的电流参考，即在应用解耦矩阵、电流注入和电流相关补偿之前的值。经补偿和注入的结果，在电流限制和 [CurrDir](CurrDir.md) 符号修正之后，成为最终的电机电流指令 [CurrRef](CurrRef.md)。在电机侧，该指令对于三相电机成为交轴参考 [IqRef](IqRef.md)，对于有刷电机成为 A 相参考 [IaRef](IaRef.md)。`CurrRefCtrl` 仅在 central-i (v5) 上报告。
+`CurrRefCtrl` 报告环路侧的电流参考，即在应用解耦矩阵、电流注入和电流相关补偿之前的值。经补偿和注入的结果，在电流限制和 [CurrDir](CurrDir.md) 符号修正之后，成为最终的电机电流指令 [CurrRef](CurrRef.md)。在电机侧，该指令对于三相电机成为交轴参考 [IqRef](IqRef.md)，对于有刷电机成为 A 相参考 [IaRef](IaRef.md)。`CurrRefCtrl` 在独立式和 Central-i v5 控制器上均可读取。
 
 ## 示例
 

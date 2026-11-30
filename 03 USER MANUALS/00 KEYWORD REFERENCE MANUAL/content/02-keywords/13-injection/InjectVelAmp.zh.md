@@ -43,7 +43,7 @@ overrides:
   agm800-ec:
     units: scaling
     scaling: 1.024
-last_updated: '2026-10-10'
+last_updated: '2026-11-30'
 doc_revision: '2026.11'
 language: zh-CN
 ---
@@ -59,7 +59,7 @@ language: zh-CN
 
 ## 工作原理
 
-该值设定波形在速度环参考 [VelRef](../10-motion/01-kinematics-status/VelRef.md) 处达到的峰值幅值：正弦波在 +`InjectVelAmp` 和 −`InjectVelAmp` 之间摆动，方波和 PRBS 在这两个电平之间切换。v4 中可用的速度指令波形为正弦、方波和 PRBS；**扫频（Chirp）**在 v5（仅限 central-i）中新增。在**直接**模式（[InjectType](InjectType.md) = 1、3 或 6，v5 中还有 8）下，该波形成为 `VelRef`，替代位置环输出；在**叠加**模式下，它叠加到 `VelRef` 上。两个版本中，合成参考值仍按常规钳位至速度限值（[MaxVel](../06-protections/03-motion/general-maximum-limits/MaxVel.md)）。当前电平可通过 [InjectedValue](InjectedValue.md) 读回。
+该值设定波形在速度环参考 [VelRef](../10-motion/01-kinematics-status/VelRef.md) 处达到的峰值幅值：正弦波在 +`InjectVelAmp` 和 −`InjectVelAmp` 之间摆动，方波和 PRBS 在这两个电平之间切换。v4 中可用的速度指令波形为正弦、方波和 PRBS；**扫频（Chirp）**在 v5中新增。在**直接**模式（[InjectType](InjectType.md) = 1、3 或 6，v5 中还有 8）下，该波形成为 `VelRef`，替代位置环输出；在**叠加**模式下，它叠加到 `VelRef` 上。两个版本中，合成参考值仍按常规钳位至速度限值（[MaxVel](../06-protections/03-motion/general-maximum-limits/MaxVel.md)）。当前电平可通过 [InjectedValue](InjectedValue.md) 读回。
 
 **仅在 v4 中**，速度指令处的 PRBS 波形还会在速度参考上附加 [InjectCurrDC](InjectCurrDC.md) 偏置（直接和叠加 PRBS 模式均如此）；v5 仅施加 PRBS 值，不含直流项。
 

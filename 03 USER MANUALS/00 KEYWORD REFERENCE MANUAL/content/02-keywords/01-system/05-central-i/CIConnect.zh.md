@@ -22,8 +22,8 @@ attributes:
   scaling: 1.0
   implemented: final
 overrides: {}
-last_updated: '2026-06-02'
-doc_revision: '2026.06'
+last_updated: '2026-11-30'
+doc_revision: '2026.11'
 language: zh-CN
 ---
 # CIConnect
@@ -93,7 +93,7 @@ ACIGlobalStat        ; the port's connected bit is now set in the system-wide su
 - **已连接。** 预先被拒绝（命令错误 `158`，状态不变）—— 在重新连接前先用 [CIDisconnect](CIDisconnect.md) 断开。
 - **FPGA 故障。** 如果控制器已标记内部 FPGA 故障，`CIConnect` 会在所有其他检查之前被预先拒绝，返回错误 `244`（"A faulty FPGA has been detected"），状态机和 [CIStatus](CIStatus.md) 均不改变。
 - **上电。** 当某端口设置了 [CIAutoConnect](CIAutoConnect.md) 时，固件会在启动期间运行此相同序列，由于中断尚未激活，在一个紧凑循环中驱动状态机。上位机可在之后轮询 [CIStatus](CIStatus.md)。
-- **独立产品。** Central-i 是主机侧特性；在独立控制器上没有可连接的 Central-i 端口，因此该关键字在此处无效。v5 固件仅支持 central-i。
+- **独立产品。** Central-i 是主机侧特性；在独立控制器上没有可连接的 Central-i 端口，因此该关键字在此处无效。
 - **仿真设备类型。** 当 [CIDeviceType](CIDeviceType.md) 设为某仿真类别时，物理的复位/获取设备/配置阶段被跳过：端口立即标记为已连接，[CIIdentity](CIIdentity.md) 以默认通道计数填充，并在 [CIGlobalStat](CIGlobalStat.md) 中置位该端口的已连接位。[CIGlobalStat](CIGlobalStat.md) 的仿真（高）位不会因连接而被置位；该位由 [MotorType](../../02-motor-and-amplifier/MotorType.md) = simulation 控制。
 - **设备类型与轴不匹配。** 在无法驱动电机的端口上请求驱动器类别（命令错误 `170`），或请求其子类型与轴的 `AmpType` 不兼容的驱动器类别 `CIDeviceType`（命令错误 `216`），都会在序列开始前被拒绝：该关键字直接返回命令错误，状态机和 [CIStatus](CIStatus.md) 保持不变。若设备/`AmpType` 不匹配是在连接序列*进行中*被检测到，则会使端口故障，并在 [CIStatus](CIStatus.md)`[6]` 中记录具体的代码（9、11、13 或 14）。
 

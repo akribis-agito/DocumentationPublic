@@ -22,14 +22,14 @@ attributes:
   scaling: 1.0
   implemented: final
 overrides: {}
-last_updated: '2026-06-02'
-doc_revision: '2026.06'
+last_updated: '2026-11-30'
+doc_revision: '2026.11'
 ---
 # PreCruiseSpd
 
 Speed held during the pre-cruise stage of a sine point-to-point move (user units).
 
-This keyword is available from **v5 (central-i only)**.
+In v5, both families list this keyword. Only Central-i runs the sine PTP profile that uses it.
 
 ## Overview
 

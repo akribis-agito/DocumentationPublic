@@ -27,7 +27,7 @@ overrides:
     range:
     - -2251799813685248
     - 2251799813685247
-last_updated: '2026-10-12'
+last_updated: '2026-11-30'
 doc_revision: '2026.11'
 language: zh-CN
 ---
@@ -92,7 +92,7 @@ APosRef             ; read the current position reference
 
 ## 版本间的差异
 
-在 **v5（central-i）** 中，流水线为 64 位（`PosRef` 报告为 64 位值，范围更大，见 frontmatter）；参考级和钳位行为相同。**v5 仅适用于 central-i**，因此在独立产品上 `PosRef` 仍为 v4 的 32 位值。
+在 **v5（central-i）** 中，流水线为 64 位（`PosRef` 报告为 64 位值，范围更大，见 frontmatter）；参考级和钳位行为相同。在独立式 v5 控制器上，`PosRef` 使用 32 位有符号整数。
 
 ## 另请参阅
 

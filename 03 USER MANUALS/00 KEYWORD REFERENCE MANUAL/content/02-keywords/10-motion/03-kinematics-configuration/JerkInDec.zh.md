@@ -43,7 +43,7 @@ overrides:
   agm800-ec:
     units: scaling
     scaling: 1.073741824
-last_updated: '2026-10-10'
+last_updated: '2026-11-30'
 doc_revision: '2026.11'
 language: zh-CN
 ---
@@ -124,7 +124,7 @@ AJerkInDec           ; read current value
 | 数据类型 | 32 位整数 | 浮点数 |
 | 单位 | 无，内部值 × 1000 | 用户单位（加加速度以用户单位/s³ 表示，直接使用） |
 
-在 **v5** 中 `JerkInDec` 是以用户加加速度单位表示的浮点值，并传入同一结构化规划器，不带 ×1000 因子。**v5 仅适用于 central-i。**
+在 **v5** 中 `JerkInDec` 是以用户加加速度单位表示的浮点值，并传入同一结构化规划器，不带 ×1000 因子。在 v5 中，Central-i 及除 AGD301-ET 系列以外的独立式产品支持加加速度限制运动。
 
 ## 另请参阅
 

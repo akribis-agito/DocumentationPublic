@@ -53,8 +53,8 @@ overrides:
     array_size: 4
   agd101-ec-17a:
     array_size: 4
-last_updated: '2026-06-02'
-doc_revision: '2026.06'
+last_updated: '2026-11-30'
+doc_revision: '2026.11'
 ---
 # RecTrigMask
 
@@ -79,7 +79,7 @@ Masking is only applicable if the trigger source ([RecTrigSrc](RecTrigSrc.md)) i
 
 A mask of 0 would force every masked value to 0 and prevent the trigger from ever firing. To guard against this, [RecStart](RecStart.md) rejects the request with error 35 if any active trigger (one whose [RecTrigTyp](RecTrigTyp.md) is not "none") has its `RecTrigMask` set to 0.
 
-> **Note:** In v4 the mask is a 32-bit integer. In v5 (Central-i) it is a 64-bit integer, allowing all bits of a 64-bit trigger source to be masked.
+> **Note:** In v4 and on standalone v5, the mask is a 32-bit integer. In v5 (Central-i) it is a 64-bit integer, allowing all bits of a 64-bit trigger source to be masked.
 
 $$
 \text{Masked value} = (\text{Original value})\ \&\ \left( \text{RecTrigMask}[x] \right)

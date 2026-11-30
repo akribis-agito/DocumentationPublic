@@ -43,7 +43,7 @@ overrides:
   agm800-ec:
     units: scaling
     scaling: 1.048576
-last_updated: '2026-10-10'
+last_updated: '2026-11-30'
 doc_revision: '2026.11'
 ---
 # Decel
@@ -115,7 +115,7 @@ ADecel               ; read current deceleration
 
 ## Changes between versions
 
-In **v4** `Decel` is a 32-bit integer; in **v5 (central-i)** it is a single-precision float. The lookahead, `AccelFact` scaling, `EmrgDec` substitution and jerk interactions are unchanged. **v5 is central-i only.**
+In **v4** `Decel` is a 32-bit integer; in **v5 (central-i)** it is a single-precision float. The lookahead, `AccelFact` scaling, `EmrgDec` substitution and jerk interactions are unchanged. Standalone v5 uses single-precision floating point for `Decel`.
 
 ## See also
 

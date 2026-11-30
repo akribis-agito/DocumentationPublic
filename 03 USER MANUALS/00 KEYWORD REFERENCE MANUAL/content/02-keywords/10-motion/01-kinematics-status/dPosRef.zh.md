@@ -48,7 +48,7 @@ overrides:
   agm800-ec:
     units: scaling
     scaling: 1.024
-last_updated: '2026-10-10'
+last_updated: '2026-11-30'
 doc_revision: '2026.11'
 language: zh-CN
 ---
@@ -97,7 +97,7 @@ AdPosRef            ; read the current velocity reference
 
 ## 版本间变更
 
-在 **v5（central-i）** 中，微分基于 64 位参考计算，其值为 64 位；逐周期差值计算、`dPosRefFilt` 低通和电机失能复位均相同，且它仍用作 `VelRef` 中的速度前馈。**v5 仅限 central-i。**
+在 **v5（central-i）** 中，微分基于 64 位参考计算，其值为 64 位；逐周期差值计算、`dPosRefFilt` 低通和电机失能复位均相同，且它仍用作 `VelRef` 中的速度前馈。在独立式 v5 控制器上，`dPosRef` 使用 32 位有符号整数。
 
 ## 另请参阅
 

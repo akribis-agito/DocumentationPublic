@@ -107,8 +107,8 @@ overrides:
     - 0
     - 14140
     default: 14140
-last_updated: '2026-05-27'
-doc_revision: '2026.06'
+last_updated: '2026-11-30'
+doc_revision: '2026.11'
 ---
 # CurrLimRev
 
@@ -126,7 +126,7 @@ The directional limits can be temporarily cancelled by a digital input configure
 
 ## Changes between versions
 
-In **v4** `CurrLimRev` is a 32-bit integer; in **v5** (central-i only) it is a 32-bit float (`float32`). The clamping mechanism is unchanged.
+In **v4** `CurrLimRev` is a 32-bit integer; in **v5** it is a 32-bit float (`float32`). The clamping mechanism is unchanged.
 
 ## Examples
 

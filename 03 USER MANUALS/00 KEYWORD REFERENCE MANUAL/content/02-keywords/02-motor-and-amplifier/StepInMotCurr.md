@@ -90,8 +90,8 @@ overrides:
     range:
     - 50
     - 14140
-last_updated: '2026-05-29'
-doc_revision: '2026.06'
+last_updated: '2026-11-30'
+doc_revision: '2026.11'
 ---
 # StepInMotCurr
 
@@ -120,7 +120,7 @@ AStepInMotCurr          ; query the current value
 
 ## Changes between versions
 
-In **v5 (central-i)** this parameter is a 32-bit floating-point value (`float32`) instead of the v4 integer; it is still expressed in mA. v5 is central-i only.
+In **v5 (central-i)** this parameter is a 32-bit floating-point value (`float32`) instead of the v4 integer; it is still expressed in mA. Standalone v5 uses single-precision floating point for `StepInMotCurr`.
 
 ## See also
 

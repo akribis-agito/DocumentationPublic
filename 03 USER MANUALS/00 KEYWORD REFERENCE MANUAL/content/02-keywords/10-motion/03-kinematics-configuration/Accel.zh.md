@@ -43,7 +43,7 @@ overrides:
   agm800-ec:
     units: scaling
     scaling: 1.048576
-last_updated: '2026-10-10'
+last_updated: '2026-11-30'
 doc_revision: '2026.11'
 language: zh-CN
 ---
@@ -120,7 +120,7 @@ AAccel               ; read current acceleration
 
 ## 版本间的变更
 
-在 **v4** 中，`Accel` 是 32 位整数（counts/s²）。在 **v5（central-i）** 中，它是单精度浮点数；运动规划器的 `Accel × AccelFact` 构造、梯形限制和加加速度交互在其他方面保持不变。**v5 仅限 central-i**——在 standalone 上 `Accel` 仍为 v4 的 32 位值。
+在 **v4** 中，`Accel` 是 32 位整数（counts/s²）。在 **v5（central-i）** 中，它是单精度浮点数；运动规划器的 `Accel × AccelFact` 构造、梯形限制和加加速度交互在其他方面保持不变。在独立式 v5 控制器上，`Accel` 使用单精度浮点数。
 
 ## 另请参阅
 

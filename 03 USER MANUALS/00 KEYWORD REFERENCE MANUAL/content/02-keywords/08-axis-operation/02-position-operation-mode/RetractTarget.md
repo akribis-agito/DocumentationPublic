@@ -27,8 +27,8 @@ overrides:
     range:
     - -2251799813685248
     - 2251799813685247
-last_updated: '2026-05-29'
-doc_revision: '2026.06'
+last_updated: '2026-11-30'
+doc_revision: '2026.11'
 ---
 # RetractTarget
 
@@ -51,7 +51,7 @@ So `RetractTarget` is used **only when [RelTrgt](../../10-motion/13-motion-mode-
 
 ## Changes between versions
 
-In **v5 (central-i)** the motion pipeline is 64-bit, so `RetractTarget` is a 64-bit value with the larger range shown in the frontmatter; the target-selection logic is unchanged. **v5 is central-i only**, so on standalone `RetractTarget` remains the v4 32-bit value.
+In **v5 (central-i)** the motion pipeline is 64-bit, so `RetractTarget` is a 64-bit value with the larger range shown in the frontmatter; the target-selection logic is unchanged. Standalone v5 uses signed 32-bit integers for `RetractTarget`.
 
 ## Examples
 
@@ -69,7 +69,7 @@ AGoToPosMode         ; switch and start the move
 - **Position-limit clipping** — outside [FwdPLim](../../06-protections/03-motion/position-limit-protection/FwdPLim.md)/[RevPLim](../../06-protections/03-motion/position-limit-protection/RevPLim.md) the move is clipped to the limit.
 - **Out of range** — values outside the platform range are rejected.
 - **Save** — flash-saveable.
-- **Platform** — v5 widens to 64-bit; v4 is 32-bit.
+- **Platform** — Central-i v5 uses 64 bits. Standalone v5 and v4 use 32 bits.
 
 ## See also
 

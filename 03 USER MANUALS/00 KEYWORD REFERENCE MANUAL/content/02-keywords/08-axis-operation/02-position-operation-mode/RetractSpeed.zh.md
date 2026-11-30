@@ -48,7 +48,7 @@ overrides:
   agm800-ec:
     units: scaling
     scaling: 1.024
-last_updated: '2026-10-10'
+last_updated: '2026-11-30'
 doc_revision: '2026.11'
 language: zh-CN
 ---
@@ -70,7 +70,7 @@ language: zh-CN
 
 ## 版本间的变化
 
-在 **v5（central-i）** 中运动流水线为 64 位，因此 `RetractSpeed` 以 64 位值保存；速度复制行为不变。**v5 仅适用于 central-i**，因此在 standalone 上 `RetractSpeed` 仍为 v4 的 32 位值。
+在 **v5（central-i）** 中运动流水线为 64 位，因此 `RetractSpeed` 以 64 位值保存；速度复制行为不变。在独立式 v5 控制器上，`RetractSpeed` 使用 32 位有符号整数。
 
 ## 示例
 
@@ -87,7 +87,7 @@ AGoToPosMode         ; switch and start the move
 - **方向与符号无关** — 规划器从目标推断方向；`RetractSpeed` 的符号即为指令巡航速率。
 - **超出范围** — 平台范围之外的值将被拒绝。
 - **保存** — 可保存至闪存。
-- **平台** — v5 扩展为 64 位；v4 为 32 位。
+- **平台** — Central-i v5 为 64 位，独立式 v5 和 v4 为 32 位。
 
 ## 另请参阅
 
