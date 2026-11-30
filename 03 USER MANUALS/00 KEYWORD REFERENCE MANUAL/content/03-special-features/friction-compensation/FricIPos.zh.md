@@ -1,6 +1,6 @@
 ---
 keyword: FricIPos
-summary: 正方向的库仑（滑动）摩擦电平，单位为 mA。
+summary: 正方向的库仑（滑动）摩擦补偿电流，单位为 mA。
 availability:
 - ci-master
 can_code: 928
@@ -21,17 +21,17 @@ attributes:
   scaling: 1.0
   implemented: final
 overrides: {}
-last_updated: '2026-11-01'
+last_updated: '2026-11-30'
 doc_revision: '2026.11'
 language: zh-CN
 ---
 # FricIPos
 
-正方向的库仑（滑动）摩擦电平，单位为 mA。
+正方向的库仑（滑动）摩擦补偿电流，单位为 mA。
 
 ## 概述
 
-`FricIPos` 是轴越过死区带后，在正方向保持运动所需的摩擦电流，单位为 mA。适用于 AGM800 和 AGM800-EC（central-i v5）。
+`FricIPos` 是轴越过死区后，在正方向保持运动所需的摩擦电流，单位为 mA。适用于 AGM800 和 AGM800-EC（central-i v5）。
 
 ## 工作原理
 
@@ -44,7 +44,7 @@ language: zh-CN
 ## 示例
 
 ```text
-AFricIPos=120     ; 正方向库仑电平，mA
+AFricIPos=120     ; 正方向库仑摩擦补偿电流，mA
 ```
 
 ## 另请参阅

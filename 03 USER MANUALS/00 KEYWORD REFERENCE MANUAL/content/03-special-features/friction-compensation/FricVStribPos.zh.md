@@ -24,7 +24,7 @@ overrides:
   agm800-ec:
     units: scaling
     scaling: 1.024
-last_updated: '2026-11-01'
+last_updated: '2026-11-30'
 doc_revision: '2026.11'
 language: zh-CN
 ---
@@ -36,7 +36,7 @@ language: zh-CN
 
 ## 概述
 
-`FricVStribPos` 是在正方向上，起动电平衰减到库仑电平所跨越的速度。单位为 counts/s，以正数输入。适用于 AGM800 和 AGM800-EC（central-i v5）。它是 5.3.0 新增的关键字（CAN 代码 921，在 rc4 中为 `StribVs`）。
+`FricVStribPos` 是在正方向上，起动电平衰减到库仑摩擦补偿电流所跨越的速度。单位为 counts/s，以正数输入。适用于 AGM800 和 AGM800-EC（central-i v5）。它是 5.3.0 新增的关键字（CAN 代码 921，在 rc4 中为 `StribVs`）。
 
 ## 工作原理
 
@@ -46,9 +46,9 @@ $$
 F_c + (F_s - F_c)\,e^{-(v/V_s)^2}
 $$
 
-其中 $V_s$ 为 `FricVStribPos`，$F_s$ 为 [FricIStatPos](FricIStatPos.md)，$F_c$ 为 [FricIPos](FricIPos.md)。在 $v = V_s$ 时，起动超出量约剩 37%；到 $2V_s$ 时低于 2%。取值小则起动峰短而陡；取值大则额外电流持续更久。取值为 0 则去掉起动峰（轴一开始运动，输出即为库仑电平）。
+其中 $V_s$ 为 `FricVStribPos`，$F_s$ 为 [FricIStatPos](FricIStatPos.md)，$F_c$ 为 [FricIPos](FricIPos.md)。在 $v = V_s$ 时，起动超出量约剩 37%；到 $2V_s$ 时低于 2%。取值小则起动峰短而陡；取值大则额外电流持续更久。取值为 0 则去掉起动峰（轴一开始运动，输出即为库仑摩擦补偿电流）。
 
-死区带（[FricVBandPos](FricVBandPos.md)）与 Stribeck 速度是两个独立的设置：死区带负责过零，Stribeck 速度负责起动。方法 2 至 4 不使用 `FricVStribPos`。
+死区（[FricVBandPos](FricVBandPos.md)）与 Stribeck 速度是两个独立的设置：死区负责过零，Stribeck 速度负责起动。方法 2 至 4 不使用 `FricVStribPos`。
 
 ## 示例
 

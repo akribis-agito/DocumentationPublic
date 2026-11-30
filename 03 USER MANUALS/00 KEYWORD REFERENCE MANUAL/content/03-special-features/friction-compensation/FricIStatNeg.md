@@ -21,7 +21,7 @@ attributes:
   scaling: 1.0
   implemented: final
 overrides: {}
-last_updated: '2026-11-01'
+last_updated: '2026-11-30'
 doc_revision: '2026.11'
 ---
 # FricIStatNeg
@@ -36,7 +36,7 @@ Breakaway (static) friction level for the negative direction, in mA.
 
 Methods 1 (Stribeck) and 5 (LuGre) start from this level at low speed and fade to the Coulomb level ([FricINeg](FricINeg.md)) as the speed passes [FricVStribNeg](FricVStribNeg.md). They use its size only. Quadrant-switching compensation ([FricQSCOn](FricQSCOn.md)) uses the difference |`FricIStatNeg`| − |FricINeg| as the size of its kick. Methods 2 to 4 do not use it.
 
-Set it at or above the Coulomb level; a value below the Coulomb level is treated as equal to it.
+The model compares magnitudes. If the magnitude of `FricIStatNeg` is smaller than that of `FricINeg`, the model uses the magnitude of `FricINeg` for breakaway.
 
 The keyword is set separately for each direction, so an axis that is lighter one way than the other can be matched. Values saved under 5.3.0-rc4 are not converted. After upgrading from rc4, re-enter the friction settings.
 

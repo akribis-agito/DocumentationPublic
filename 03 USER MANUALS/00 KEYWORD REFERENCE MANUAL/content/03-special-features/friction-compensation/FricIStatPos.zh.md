@@ -1,6 +1,6 @@
 ---
 keyword: FricIStatPos
-summary: 正方向的起动（静）摩擦电平，单位为 mA。
+summary: 正方向的克服静摩擦所需的起动电流，单位为 mA。
 availability:
 - ci-master
 can_code: 933
@@ -21,23 +21,23 @@ attributes:
   scaling: 1.0
   implemented: final
 overrides: {}
-last_updated: '2026-11-01'
+last_updated: '2026-11-30'
 doc_revision: '2026.11'
 language: zh-CN
 ---
 # FricIStatPos
 
-正方向的起动（静）摩擦电平，单位为 mA。
+正方向的克服静摩擦所需的起动电流，单位为 mA。
 
 ## 概述
 
-`FricIStatPos` 是使轴挣脱静止并开始向正方向运动所需的电流。它是以 mA 表示的绝对电平，而不是叠加在库仑电平之上的增量。适用于 AGM800 和 AGM800-EC（central-i v5）。
+`FricIStatPos` 是克服静摩擦、使轴开始向正方向运动所需的电流。该值表示起动所需的总补偿电流，单位为 mA。适用于 AGM800 和 AGM800-EC（central-i v5）。
 
 ## 工作原理
 
-方法 1（Stribeck）和 5（LuGre）在低速时从该电平开始，速度越过 [FricVStribPos](FricVStribPos.md) 后衰减到库仑电平（[FricIPos](FricIPos.md)）。它们只使用其幅值。象限切换补偿（[FricQSCOn](FricQSCOn.md)）以差值 |`FricIStatPos`| − |FricIPos| 作为冲击的大小。方法 2 至 4 不使用该参数。
+方法 1（Stribeck）和 5（LuGre）在低速时从该电平开始，速度越过 [FricVStribPos](FricVStribPos.md) 后衰减到库仑摩擦补偿电流（[FricIPos](FricIPos.md)）。它们只使用其幅值。象限切换补偿（[FricQSCOn](FricQSCOn.md)）以差值 |`FricIStatPos`| − |FricIPos| 作为补偿电流的大小。方法 2 至 4 不使用该参数。
 
-请将其设为不低于库仑电平；低于库仑电平的值按等于库仑电平处理。
+模型比较的是电流的绝对值。如果 `FricIStatPos` 的绝对值小于 `FricIPos` 的绝对值，模型使用后者作为起动电流幅值。
 
 该关键字按方向分别设置，因此可以匹配两个方向负载不同的轴。在 5.3.0-rc4 下保存的值不会被转换。从 rc4 升级后，请重新输入摩擦设置。
 

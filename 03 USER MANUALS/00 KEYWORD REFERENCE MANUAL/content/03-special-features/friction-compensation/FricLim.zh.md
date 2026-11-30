@@ -21,7 +21,7 @@ attributes:
   scaling: 1.0
   implemented: final
 overrides: {}
-last_updated: '2026-10-18'
+last_updated: '2026-11-30'
 doc_revision: '2026.11'
 language: zh-CN
 ---
@@ -35,7 +35,7 @@ language: zh-CN
 
 ## 工作原理
 
-钳位作用于环节的总输出——所选模型加上象限切换冲击——在其加入前馈通路之前。它跟随 `PeakCL`：更改 `PeakCL` 时，钳位随之改变。`FricLim=0` 关闭摩擦输出。
+钳位作用于环节的总输出——所选模型加上象限切换补偿电流——在其加入前馈通路之前。它跟随 `PeakCL`：更改 `PeakCL` 时，钳位随之改变。`FricLim=0` 关闭摩擦输出。
 
 钳位位于前馈滤波器之前。当 [FFFiltOn](../../02-keywords/11-control-tuning/05-feedforwards/FFFiltOn.md) = 1 且滤波器存在高于单位增益的峰值时，滤波后的摩擦电流可能短暂超过 `FricLim`。
 

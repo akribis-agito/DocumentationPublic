@@ -21,7 +21,7 @@ attributes:
   scaling: 1.0
   implemented: final
 overrides: {}
-last_updated: '2026-11-29'
+last_updated: '2026-11-30'
 doc_revision: '2026.11'
 language: zh-CN
 ---
@@ -36,11 +36,11 @@ language: zh-CN
 | `FricMethod` | 模型 | 作用 |
 |---|---|---|
 | 0 | 关闭（默认） | 关闭摩擦模型及其黏性项。若 [FricQSCOn](FricQSCOn.zh.md) 为 1，起动或换向时仍可产生短时补偿电流。 |
-| 1 | Stribeck | 平滑的库仑电平加上随速度衰减的起动峰。无记忆。 |
-| 2 | 线性 | 在死区带内从 0 斜坡上升到库仑电平，之后保持该电平。无记忆。 |
-| 3 | 滞环 | 速度离开死区带时在两个库仑电平之间切换。在死区带内保持上一次的电平。 |
-| 4 | 间隙（Play） | 与 3 相同，但切换是穿过死区带的斜坡，而不是跳变。 |
-| 5 | LuGre | 带内部状态的刷毛模型。使用库仑电平、静摩擦（起动）电平、Stribeck 速度和刷毛参数。 |
+| 1 | Stribeck | 平滑的库仑摩擦补偿电流加上随速度衰减的起动峰。无记忆。 |
+| 2 | 线性 | 在死区内从 0 斜坡上升到库仑摩擦补偿电流，之后保持该电平。无记忆。 |
+| 3 | 滞环 | 速度离开死区时在两个库仑摩擦补偿电流之间切换。在死区内保持上一次的电平。 |
+| 4 | 间隙（Play） | 与 3 相同，但切换是穿过死区的斜坡，而不是跳变。 |
+| 5 | LuGre | 带内部状态的刷毛模型。使用库仑摩擦补偿电流、静摩擦（起动）电平、Stribeck 速度和刷毛参数。 |
 
 ## 工作原理
 
@@ -52,10 +52,10 @@ $$
 
 其中按运动方向取：
 
-- $F_c$ = 库仑电平：[FricIPos](FricIPos.md) 或 [FricINeg](FricINeg.md)（取幅值）
+- $F_c$ = 库仑摩擦补偿电流：[FricIPos](FricIPos.md) 或 [FricINeg](FricINeg.md)（取幅值）
 - $F_s$ = 起动电平：[FricIStatPos](FricIStatPos.md) 或 [FricIStatNeg](FricIStatNeg.md)（取幅值）
 - $V_{band}$ = [FricVBandPos](FricVBandPos.md) 或 [FricVBandNeg](FricVBandNeg.md)：输出在零速附近建立的快慢
-- $V_s$ = [FricVStribPos](FricVStribPos.md) 或 [FricVStribNeg](FricVStribNeg.md)：起动峰衰减到库仑电平所跨越的速度
+- $V_s$ = [FricVStribPos](FricVStribPos.md) 或 [FricVStribNeg](FricVStribNeg.md)：起动峰衰减到库仑摩擦补偿电流所跨越的速度
 - $v$ 来自 [FricVelSrc](FricVelSrc.md)；$v_{fb}$ 始终为速度反馈。
 
 方法 1 取代了 5.3.0-rc4 中独立的 Stribeck 前馈（`StribOn` 及 `Strib*` 关键字）。象限切换补偿（[FricQSCOn](FricQSCOn.md)）仅叠加在方法 0、2、3 和 4 上；方法 1 和 5 已包含起动电平。

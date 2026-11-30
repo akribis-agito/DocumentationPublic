@@ -1398,13 +1398,13 @@
     {
       "path": "02-keywords/03-encoder/03-event-based-feedback-logging/LockEn-AuxLockEn.md",
       "keyword": "LockEn-AuxLockEn",
-      "last_updated": "2026-11-01",
+      "last_updated": "2026-11-30",
       "doc_revision": "2026.11",
       "sha256": "52df6978e8138e5a9b09878bda8a1eb3817b2baab3ba2d5845a89a866c55f1c8",
       "variants": {
         "zh-CN": {
           "path": "02-keywords/03-encoder/03-event-based-feedback-logging/LockEn-AuxLockEn.zh.md",
-          "sha256": "519fbc072bcef069edd729b34f1fb36f08840da68bdbd565ad64abf09cdcf5c6"
+          "sha256": "05e5761e938ebef549a2f5e420d16b632096cce4499bce8a0c62082e267b5bd8"
         }
       }
     },
@@ -2321,13 +2321,13 @@
     {
       "path": "02-keywords/05-inputs-outputs/05-digital-outputs/DOutSelect.md",
       "keyword": "DOutSelect",
-      "last_updated": "2026-10-27",
+      "last_updated": "2026-11-30",
       "doc_revision": "2026.11",
-      "sha256": "64d3328d4a3b045c0b6bc20664dad3ef23f4c7518e2a37069a9ae62d0faa29b7",
+      "sha256": "5e6e80ca918fd636152d9deeae9c661c5806d8ed5aefd84b567ffaff0d68aeaf",
       "variants": {
         "zh-CN": {
           "path": "02-keywords/05-inputs-outputs/05-digital-outputs/DOutSelect.zh.md",
-          "sha256": "7442b9b3b299ddf4138bf9976c3ffe35c881db7fc2206dcfcbfa64d93b92965c"
+          "sha256": "8b44314fa3305a893b10d9769a86e6365ae85e0ce30b4b3274fcd76ac4044e8a"
         }
       }
     },
@@ -10602,13 +10602,13 @@
     {
       "path": "02-keywords/18-event-generation/EventTableWid.md",
       "keyword": "EventTableWid",
-      "last_updated": "2026-11-01",
+      "last_updated": "2026-11-30",
       "doc_revision": "2026.11",
-      "sha256": "a9898e6d209bcb40c4445551ba44b0afa08b78116ddf98e0cf2deb070977b870",
+      "sha256": "cf29770917387c327b38e50b275f39c5d4d24ed8fef96fb8060437e23eaa3f7d",
       "variants": {
         "zh-CN": {
           "path": "02-keywords/18-event-generation/EventTableWid.zh.md",
-          "sha256": "f6f9e18bfdac2ddcdd9b95c455ccbb6be1a31641b19da93c642805fc4c5a8da5"
+          "sha256": "4bc6f67991de7d0d34991ebdd9b026c5e544bf20ced7a121d099c9d63abe3b8a"
         }
       }
     },
@@ -12058,13 +12058,13 @@
     {
       "path": "03-special-features/friction-compensation/00-overview.md",
       "keyword": "00-overview",
-      "last_updated": "2026-11-01",
+      "last_updated": "2026-11-30",
       "doc_revision": "2026.11",
       "sha256": "2622d845cdff93021c13dbee7b193aba09213c079a4ae0712f88e8b5251c522c",
       "variants": {
         "zh-CN": {
           "path": "03-special-features/friction-compensation/00-overview.zh.md",
-          "sha256": "55123ab1e6b71a7ae60d0d60da5a383ee6bccc800ef972dcd9c3f232b04a6e88"
+          "sha256": "f3f84079406308d2b7db30811007f940bb2cdb118bc359a208d8468a7f4928a1"
         }
       }
     },
@@ -12097,182 +12097,182 @@
     {
       "path": "03-special-features/friction-compensation/FricINeg.md",
       "keyword": "FricINeg",
-      "last_updated": "2026-11-01",
+      "last_updated": "2026-11-30",
       "doc_revision": "2026.11",
       "sha256": "a88af38937bd571463b30d2591ebb8a0a665afb3058aab2bf8d6891de231f343",
       "variants": {
         "zh-CN": {
           "path": "03-special-features/friction-compensation/FricINeg.zh.md",
-          "sha256": "1f49f19c686a098e66b4bdcf83714c8e456200f7b9b59ee55085e5c1fa771e0f"
+          "sha256": "76d0f3e6af3b4aeb27bee5d77a4c389cce7eb71680bb246a27a5001d0e2ff411"
         }
       }
     },
     {
       "path": "03-special-features/friction-compensation/FricIPos.md",
       "keyword": "FricIPos",
-      "last_updated": "2026-11-01",
+      "last_updated": "2026-11-30",
       "doc_revision": "2026.11",
       "sha256": "75db394206eaec718aa13bc2e5faa7d9085424f3891e67066c1569b58455ced3",
       "variants": {
         "zh-CN": {
           "path": "03-special-features/friction-compensation/FricIPos.zh.md",
-          "sha256": "3f84e678cd001e8268f9f8b1b8fe385fc364188e80735816b3162261270de569"
+          "sha256": "95b39696551fdccd713fc47617cbbae91ccb4ad3f6e41921a785edb444136dc2"
         }
       }
     },
     {
       "path": "03-special-features/friction-compensation/FricIStatNeg.md",
       "keyword": "FricIStatNeg",
-      "last_updated": "2026-11-01",
+      "last_updated": "2026-11-30",
       "doc_revision": "2026.11",
-      "sha256": "7538f0b2c4c3dba23e6395008c3a068dca84ecb4aba462ab6528647db78ff122",
+      "sha256": "66e146292e100764ea387517afc4170fc89d8c4363c86137a8004096efc15bb8",
       "variants": {
         "zh-CN": {
           "path": "03-special-features/friction-compensation/FricIStatNeg.zh.md",
-          "sha256": "1ca4a5926015fc8093e94f69dfc37dd44aec5974fe57203c5bdd06a7f859581a"
+          "sha256": "9b352d01728aebfec9f86d6fbe72a25e8d45e7992f2130194847acf796d28e48"
         }
       }
     },
     {
       "path": "03-special-features/friction-compensation/FricIStatPos.md",
       "keyword": "FricIStatPos",
-      "last_updated": "2026-11-01",
+      "last_updated": "2026-11-30",
       "doc_revision": "2026.11",
-      "sha256": "68b620624ad0fc6520491164a5650f3b41f77af077ec1d91da700b360b9a0cef",
+      "sha256": "c5409fcece425564638be02566369a2be0efe4de94cb40f32f0d68b9541dcaa9",
       "variants": {
         "zh-CN": {
           "path": "03-special-features/friction-compensation/FricIStatPos.zh.md",
-          "sha256": "4c6f38819e4033169b0e891a3acff021c4d389763496dff95d22e8e55cf1ca4c"
+          "sha256": "2f6f71c670036f5cf9e4b4c09e077b15842ca4c0d564b8bfe326120faa70d0da"
         }
       }
     },
     {
       "path": "03-special-features/friction-compensation/FricLim.md",
       "keyword": "FricLim",
-      "last_updated": "2026-10-18",
+      "last_updated": "2026-11-30",
       "doc_revision": "2026.11",
       "sha256": "261e488c46f2103f988a8af6f592356a0f5ce0db62ba149ca3ff5287a3415377",
       "variants": {
         "zh-CN": {
           "path": "03-special-features/friction-compensation/FricLim.zh.md",
-          "sha256": "8bf6f66178304cad1992395beb8c0d3416ec58d33516defaec6b8c74a854bd34"
+          "sha256": "5a3cba871b1e99bb3aa3b5d8d937f69c6efecc3212c387b7821be4be0519e38a"
         }
       }
     },
     {
       "path": "03-special-features/friction-compensation/FricMethod.md",
       "keyword": "FricMethod",
-      "last_updated": "2026-11-29",
+      "last_updated": "2026-11-30",
       "doc_revision": "2026.11",
       "sha256": "1384e8b872f3ad411cc346098e3902ec431edf67d867d1255a2472d1abef5bc1",
       "variants": {
         "zh-CN": {
           "path": "03-special-features/friction-compensation/FricMethod.zh.md",
-          "sha256": "37fe2b8d4bd373c46d7d7ea9ad983bdb3d0bdb4738a97bfad8d4d5bc1617f28a"
+          "sha256": "69864332d9754d35bee04b3baf712da69a48bcb22212ad1b320f558c722e5edd"
         }
       }
     },
     {
       "path": "03-special-features/friction-compensation/FricQSCHold.md",
       "keyword": "FricQSCHold",
-      "last_updated": "2026-10-18",
+      "last_updated": "2026-11-30",
       "doc_revision": "2026.11",
       "sha256": "e36c69e664c4f3168b08498f1c95e83f72e633144ef64cd1c811346c2e17c5bb",
       "variants": {
         "zh-CN": {
           "path": "03-special-features/friction-compensation/FricQSCHold.zh.md",
-          "sha256": "e782de245f913f04a756031958be6b7046edb19dfd00867e251764b1b9c9603c"
+          "sha256": "7853421a50c4eef675f29e2634137ccf9a125af975b5d517fc93765935272d9e"
         }
       }
     },
     {
       "path": "03-special-features/friction-compensation/FricQSCOn.md",
       "keyword": "FricQSCOn",
-      "last_updated": "2026-11-01",
+      "last_updated": "2026-11-30",
       "doc_revision": "2026.11",
       "sha256": "60277d382f1ad1ae1004eea6d410a3f280b8487f807d98da940d273224255d4c",
       "variants": {
         "zh-CN": {
           "path": "03-special-features/friction-compensation/FricQSCOn.zh.md",
-          "sha256": "598735fed603cba1e794fce422b771eb7c4a715237b5c2c98d2f0d3f06bc4373"
+          "sha256": "2e65e594ae1c88ba77258220475fe41eacd850bc943a26521f3fe7a15268a6d9"
         }
       }
     },
     {
       "path": "03-special-features/friction-compensation/FricQSCTime.md",
       "keyword": "FricQSCTime",
-      "last_updated": "2026-10-18",
+      "last_updated": "2026-11-30",
       "doc_revision": "2026.11",
       "sha256": "41fc345e6974e46afacba4c3dfb253dd72696a946203dbcf3e0da12b797c710c",
       "variants": {
         "zh-CN": {
           "path": "03-special-features/friction-compensation/FricQSCTime.zh.md",
-          "sha256": "30e2cbaec4d8035565e8069f2fa432ddc52ec3f3331bce27038ae6e0f4d6ff0b"
+          "sha256": "a775ec8dad03958f7a488399c1ffe5f09899990026214084d384818adb02dc2a"
         }
       }
     },
     {
       "path": "03-special-features/friction-compensation/FricVBandNeg.md",
       "keyword": "FricVBandNeg",
-      "last_updated": "2026-11-01",
+      "last_updated": "2026-11-30",
       "doc_revision": "2026.11",
       "sha256": "b417747da3bbf862c515c5fb68c1a395ed9bed8800fbfc5344375300aa97e27d",
       "variants": {
         "zh-CN": {
           "path": "03-special-features/friction-compensation/FricVBandNeg.zh.md",
-          "sha256": "e0e233e5f22c6232eafd37d9ddfce3db90897edae6783adf028d3038fbd350b2"
+          "sha256": "8a542dc15e7f4e3ba1d29d8f6e09dbe652a940ba45f499125f3af8f373bd7f77"
         }
       }
     },
     {
       "path": "03-special-features/friction-compensation/FricVBandPos.md",
       "keyword": "FricVBandPos",
-      "last_updated": "2026-11-01",
+      "last_updated": "2026-11-30",
       "doc_revision": "2026.11",
       "sha256": "2289057bd3b1ca710933dfbdcedd5ed95e72eb702cd33560a7658f5bb39e321d",
       "variants": {
         "zh-CN": {
           "path": "03-special-features/friction-compensation/FricVBandPos.zh.md",
-          "sha256": "8703c135871c4bb72430767462c3d3dbc9ea9a382534aef7ef0f100a84ffe6ce"
+          "sha256": "40454e0c40f83dcdc06fc75f4928b557b4f38bec11ab24f29e74127e8c79f0a8"
         }
       }
     },
     {
       "path": "03-special-features/friction-compensation/FricVStribNeg.md",
       "keyword": "FricVStribNeg",
-      "last_updated": "2026-11-01",
+      "last_updated": "2026-11-30",
       "doc_revision": "2026.11",
       "sha256": "9e11a88533a671a6ba1cabf91057d78f47ee86dcba8ae130f768144f0311fca4",
       "variants": {
         "zh-CN": {
           "path": "03-special-features/friction-compensation/FricVStribNeg.zh.md",
-          "sha256": "90f926236d32a997903371ce108dbe3186009db4be388a9f8428bb43bb765d3d"
+          "sha256": "c4cd32f9406b4da2653cef6c775f0f3207f7b085bec58fb2fcc806bf4da60a25"
         }
       }
     },
     {
       "path": "03-special-features/friction-compensation/FricVStribPos.md",
       "keyword": "FricVStribPos",
-      "last_updated": "2026-11-01",
+      "last_updated": "2026-11-30",
       "doc_revision": "2026.11",
       "sha256": "f67c9441055a458825be59833cc071933768d0da520b117b845713fa96a3c0ae",
       "variants": {
         "zh-CN": {
           "path": "03-special-features/friction-compensation/FricVStribPos.zh.md",
-          "sha256": "306d2b4ab9b52e11fe956df3b7e9356c54810d5e24310f563a902ab820340609"
+          "sha256": "918bf77e4c48a8a3a685a703a920bacb71039fdc1aa182188242af92651041f2"
         }
       }
     },
     {
       "path": "03-special-features/friction-compensation/FricVelSrc.md",
       "keyword": "FricVelSrc",
-      "last_updated": "2026-11-01",
+      "last_updated": "2026-11-30",
       "doc_revision": "2026.11",
       "sha256": "23243d3cbd0ffc538bfe84314669edb45f2822769e60a75491e7ad7085ec4dd1",
       "variants": {
         "zh-CN": {
           "path": "03-special-features/friction-compensation/FricVelSrc.zh.md",
-          "sha256": "684f1194a79b1875b52b30f7380139bce865138922bb679880dd26f851833ed7"
+          "sha256": "4711298a41bf441c82943ffa58e0b2c3a2b9f32749273af4c005fe72d0bb08b8"
         }
       }
     },

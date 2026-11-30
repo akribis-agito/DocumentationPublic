@@ -11,7 +11,7 @@ $$
 $$
 
 1. **模型。** [FricMethod](FricMethod.md) 选择摩擦模型（0 = 关闭，1 至 5）。
-2. **象限切换冲击（可选）。** [FricQSCOn](FricQSCOn.md) = 1 时，在起动和换向时叠加短暂的起动冲击（仅方法 0、2、3 和 4）。
+2. **象限切换补偿电流（可选）。** [FricQSCOn](FricQSCOn.md) = 1 时，在起动和换向时叠加短暂的起动补偿电流（仅方法 0、2、3 和 4）。
 3. **一个钳位。** [FricLim](FricLim.md) 把总输出限制在 [PeakCL](../../02-keywords/06-protections/02-current-and-voltage/PeakCL.md) 的 ±`FricLim` %。
 4. **前馈通路。** 钳位后的摩擦电流在 CNC 跳过*之前*、前馈滤波器*之前*加入前馈总和：
    - 在 CNC 段切换时，固件将全部前馈清零两个控制周期。摩擦随其余前馈一起清零——所有前馈遵循同一规则。
@@ -50,18 +50,18 @@ $$
 | 925 | [FricLim](FricLim.md) | 整个环节的钳位（PeakCL 的 %） |
 | 926 | [FricMethod](FricMethod.md) | 模型：0 关闭，1 Stribeck，2 线性，3 滞环，4 间隙，5 LuGre |
 | 927 | [FricVelSrc](FricVelSrc.md) | 速度来源：0 dPosRef，1 VelRef，2 反馈 |
-| 928 | [FricIPos](FricIPos.md) | 正方向库仑电平（mA） |
-| 929 | [FricINeg](FricINeg.md) | 负方向库仑电平（mA） |
-| 930 | [FricVBandPos](FricVBandPos.md) | 正侧过零死区带（counts/s） |
-| 931 | [FricVBandNeg](FricVBandNeg.md) | 负侧过零死区带（counts/s） |
+| 928 | [FricIPos](FricIPos.md) | 正方向库仑摩擦补偿电流（mA） |
+| 929 | [FricINeg](FricINeg.md) | 负方向库仑摩擦补偿电流（mA） |
+| 930 | [FricVBandPos](FricVBandPos.md) | 正侧过零死区（counts/s） |
+| 931 | [FricVBandNeg](FricVBandNeg.md) | 负侧过零死区（counts/s） |
 | 932 | [FricViscous](FricViscous.md) | 粘性斜率（mA 每 count/s） |
 | 933 | [FricIStatPos](FricIStatPos.md) | 正方向起动电平（mA） |
 | 934 | [FricIStatNeg](FricIStatNeg.md) | 负方向起动电平（mA） |
 | 935 | [FricBrstlStf](FricBrstlStf.md) | LuGre 刷毛刚度 σ0 |
 | 936 | [FricBrstlDmp](FricBrstlDmp.md) | LuGre 刷毛阻尼 σ1 |
-| 938 | [FricQSCOn](FricQSCOn.md) | 象限切换冲击开/关 |
-| 939 | [FricQSCTime](FricQSCTime.md) | 冲击衰减时间常数（µs） |
-| 940 | [FricQSCHold](FricQSCHold.md) | 冲击前的保持时间（µs） |
+| 938 | [FricQSCOn](FricQSCOn.md) | 象限切换补偿电流开/关 |
+| 939 | [FricQSCTime](FricQSCTime.md) | 补偿电流衰减时间常数（µs） |
+| 940 | [FricQSCHold](FricQSCHold.md) | 补偿电流前的保持时间（µs） |
 
 ## FricLim
 
@@ -76,7 +76,7 @@ $$
 请在 `FFFiltOn` = 0 下整定，以免滤波器掩盖摩擦的作用。
 
 1. **消除偏置。** 用 [TorqCompMode](../../02-keywords/09-current-and-voltage/03-current-compensation/TorqCompMode.md) 选择一个固定补偿项（例如 `TorqCompMode` = 1），并设置 [TorqCompFix](../../02-keywords/09-current-and-voltage/03-current-compensation/TorqCompFix.md) 的对应项（此处为 `TorqCompFix[1]`），使轴静止保持时以及低速向两个方向运动时电流相同。此步骤在 `FricMethod` = 0 下进行。
-2. **各方向电平。** 在每个方向以恒定低速运动，将 `FricIPos` 和 `FricINeg` 设为速度环仍需提供的电流。对于方法 1 和 5，接着设置起动电平 `FricIStatPos`/`FricIStatNeg` 和 Stribeck 速度 `FricVStribPos`/`FricVStribNeg`。将死区带 `FricVBandPos`/`FricVBandNeg` 设得略高于速度噪声。
+2. **各方向电平。** 在每个方向以恒定低速运动，将 `FricIPos` 和 `FricINeg` 设为速度环仍需提供的电流。对于方法 1 和 5，接着设置起动电平 `FricIStatPos`/`FricIStatNeg` 和 Stribeck 速度 `FricVStribPos`/`FricVStribNeg`。将死区 `FricVBandPos`/`FricVBandNeg` 设得略高于速度噪声。
 3. **斜率。** 最后，在几个更高的速度下运行，设置 `FricViscous`，使剩余电流不再随速度增大。
 
 如果使用前馈滤波器，再把 `FFFiltOn` 重新打开，并检查换向情况。
@@ -89,7 +89,7 @@ $$
 |---|---|---|
 | StribOn (920) | `FricMethod` = 1 | 代码 920 现已不再使用。 |
 | StribVs (921) | [FricVStribPos](FricVStribPos.md) / [FricVStribNeg](FricVStribNeg.md) | 现在按方向分别设置；921 为 `FricVStribPos`。 |
-| StribEps (922) | [FricVBandPos](FricVBandPos.md) / [FricVBandNeg](FricVBandNeg.md) | tanh 宽度即死区带；922 现为 `FricVStribNeg`。 |
+| StribEps (922) | [FricVBandPos](FricVBandPos.md) / [FricVBandNeg](FricVBandNeg.md) | tanh 宽度即死区；922 现为 `FricVStribNeg`。 |
 | StribFc (923) | [FricIPos](FricIPos.md) / [FricINeg](FricINeg.md) | 代码 923 现已不再使用。 |
 | StribFsEx (924) | [FricIStatPos](FricIStatPos.md) / [FricIStatNeg](FricIStatNeg.md) | 现为绝对电平：rc4 StribFc + StribFsEx。代码 924 现已不再使用。 |
 | StribLim (925) | [FricLim](FricLim.md) | 代码不变；现在钳位整个环节。 |
@@ -98,7 +98,7 @@ $$
 | FricCurr (937) | [CurrFFWValues](../../02-keywords/11-control-tuning/05-feedforwards/CurrFFWValues.md)`[6]` | 代码 937 现已不再使用。 |
 | FricQSCDelay (940) | [FricQSCHold](FricQSCHold.md) | 代码不变；单位由控制周期改为 µs。 |
 
-LuGre（方法 5）现在从 `FricVStribPos`/`FricVStribNeg` 读取 Stribeck 速度；在 rc4 中它读取的是死区带。
+LuGre（方法 5）现在从 `FricVStribPos`/`FricVStribNeg` 读取 Stribeck 速度；在 rc4 中它读取的是死区。
 
 在 5.3.0 中重现 rc4 的 Stribeck 行为：`FricMethod` = 1，`FricIPos` = StribFc，`FricINeg` = −StribFc，`FricIStatPos` = StribFc + StribFsEx，`FricIStatNeg` = −(StribFc + StribFsEx)，`FricVBandPos` = `FricVBandNeg` = StribEps，`FricVStribPos` = `FricVStribNeg` = StribVs，`FricLim` = StribLim，`FricViscous` = 0，`FricVelSrc` = 0。
 

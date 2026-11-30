@@ -1,7 +1,7 @@
 ---
 summary: 启用或禁用基于事件的反馈记录。
-last_updated: '2026-05-29'
-doc_revision: '2026.06'
+last_updated: '2026-11-30'
+doc_revision: '2026.11'
 language: zh-CN
 ---
 # LockEn/AuxLockEn
@@ -10,7 +10,7 @@ language: zh-CN
 
 ## 概述
 
-`LockEn` 武装（`LockEn=1`）或解除武装（`LockEn=0`）基于事件的反馈记录（“位置锁存” / “捕获”）功能。武装后，由 [LockSrc](LockSrc-AuxLockSrc.md) 选定的硬件/固件触发会在触发事件发生的瞬间锁存编码器反馈位置。每个事件将锁存的位置记录到 [LockVal](LockVal-AuxLockVal.md)（并存入 [LockValTable](LockValTable-LockValTabB.md)），将已逝时间记录到 [LockTimeTable](LockTimeTable-LockTimeTabB.md)，并使事件计数器 [LockCntr](LockCntr-AuxLockCntr.md) 递增。
+`LockEn` 使能（`LockEn=1`）或禁用（`LockEn=0`）基于事件的反馈记录（“位置锁存” / “捕获”）功能。使能后，由 [LockSrc](LockSrc-AuxLockSrc.md) 选定的硬件/固件触发会在触发事件发生的瞬间锁存编码器反馈位置。每个事件将锁存的位置记录到 [LockVal](LockVal-AuxLockVal.md)（并存入 [LockValTable](LockValTable-LockValTabB.md)），将经过的时间记录到 [LockTimeTable](LockTimeTable-LockTimeTabB.md)，并使事件计数器 [LockCntr](LockCntr-AuxLockCntr.md) 递增。
 
 `AuxLockEn` 是其辅助编码器对应项。在当前固件中，捕获机制接入主编码器；如需辅助编码器捕获，请联系供应商。
 
@@ -21,7 +21,7 @@ language: zh-CN
 | 0 | 基于事件的反馈记录已禁用 |
 | 1 | 基于事件的反馈记录已启用 |
 
-### 武装序列（从禁用状态启用）
+### 使能序列（从禁用状态启用）
 
 当 `LockEn` 由 `0 → 1` 转变时，固件将：
 
@@ -29,9 +29,9 @@ language: zh-CN
 2. 将内部已逝周期计时器（[LockTimeTable](LockTimeTable-LockTimeTabB.md) 的来源）复位为 `0`。随后在记录启用期间，每个控制周期递增一。
 3. 为 [LockSrc](LockSrc-AuxLockSrc.md) 选定的源和边沿配置触发硬件，并清除任何待处理的触发标志。
 
-在 `LockEn` 已为 `1` 时再写入 `LockEn=1` **不会**重新武装或复位计数器/计时器——复位仅在禁用 → 启用的转变时发生。
+在 `LockEn` 已为 `1` 时再写入 `LockEn=1` **不会**重新使能或复位计数器/计时器——复位仅在禁用 → 启用的转变时发生。
 
-在 AGM800 和 AGM800-EC Central-i 主控上，此转变还会结束上一次捕获会话的位置捕获读取。重新武装之前请求的回复不会成为新会话的第一次捕获，包括转变时仍未完成的读取：该回复到达时即被丢弃。
+在 AGM800 和 AGM800-EC Central-i 主控上，此转变还会结束上一次捕获会话的位置捕获读取。重新使能之前请求的回复不会成为新会话的第一次捕获，包括转变时仍未完成的读取：该回复到达时即被丢弃。
 
 ### 捕获流水线
 
@@ -44,7 +44,7 @@ language: zh-CN
 
 ### 与事件生成的互斥（仅 Standalone）
 
-在非 Central-i 产品上，捕获触发与事件生成输出共用同一硬件引脚，因此这两个功能不能同时激活。武装 `LockEn=1` 会自动清除事件生成（`EventOn=0`），而武装事件生成会自动清除 `LockEn`。此限制不适用于 Central-i 产品。
+在非 Central-i 产品上，捕获触发与事件生成输出共用同一硬件引脚，因此这两个功能不能同时激活。设置 `LockEn=1` 会自动清除事件生成（`EventOn=0`），而使能事件生成会自动清除 `LockEn`。此限制不适用于 Central-i 产品。
 
 ### 捕获与事件生成共用一个通道（Central-i）
 
@@ -59,7 +59,7 @@ ALockEn=0            ; disable logging
 
 ### 操作演练：为打标配置 Lock 捕获
 
-在数字量输入 1（上升沿）上设置一个打标，武装捕获，然后观察每个标记的反馈位置。本示例使用 Standalone 产品——对于 Central-i，请参见 [LockSrc](LockSrc-AuxLockSrc.md) 中的源表。
+在数字量输入 1（上升沿）上设置一个打标，使能捕获，然后观察每个标记的反馈位置。本示例使用 Standalone 产品——对于 Central-i，请参见 [LockSrc](LockSrc-AuxLockSrc.md) 中的源表。
 
 ```text
 AMotorOn=0           ; on standalone products, LockEn takes the capture pin from event generation
@@ -79,10 +79,10 @@ ALockEn=0            ; disarm when done (LockVal and LockCntr keep their last va
 ## 边界情况
 
 - **电机失能。** 只要正在读取编码器，捕获即可工作；即使轴被手动移动，`LockEn=1` 也会锁存事件。
-- **运动中。** 允许在运动时写入 `LockEn`；捕获将在下一周期武装，且不会扰动正在进行的运动。
-- **已武装。** 在 `LockEn` 已为 `1` 时再写入 `LockEn=1` 是空操作——计数器和已逝周期计时器*仅*在禁用 → 启用的转变时复位。
-- **事件生成冲突（仅 Standalone）。** 在非 Central-i 产品上，捕获引脚与事件生成共用。武装 `LockEn=1` 会强制 [EventOn](../../18-event-generation/EventOn.md)=0（反之亦然）。Central-i 远程驱动器具有独立硬件，因此这两个功能可以共存。
-- **表已满。** 一旦 [LockValTable](LockValTable-LockValTabB.md) 和 `LockValTabB` 都已存满，历史记录停止，但 `LockCntr` 和 [LockVal](LockVal-AuxLockVal.md) 在此后每个事件时仍继续更新。解除武装后再重新武装即可重新开始。
+- **运动中。** 允许在运动时写入 `LockEn`；捕获将在下一周期使能，且不会扰动正在进行的运动。
+- **已使能。** 在 `LockEn` 已为 `1` 时再写入 `LockEn=1` 是空操作——计数器和已逝周期计时器*仅*在禁用 → 启用的转变时复位。
+- **事件生成冲突（仅 Standalone）。** 在非 Central-i 产品上，捕获引脚与事件生成共用。设置 `LockEn=1` 会强制 [EventOn](../../18-event-generation/EventOn.md)=0（反之亦然）。Central-i 远程驱动器具有独立硬件，因此这两个功能可以共存。
+- **表已满。** 一旦 [LockValTable](LockValTable-LockValTabB.md) 和 `LockValTabB` 都已存满，历史记录停止，但 `LockCntr` 和 [LockVal](LockVal-AuxLockVal.md) 在此后每个事件时仍继续更新。禁用后再重新使能即可重新开始。
 - **辅助编码器。** 提供 `AuxLockEn` 以保持对称性，但当前固件仅将捕获机制接入主编码器。
 - **Central-i 断连。** 在断连的端口上，远程驱动器不会馈送锁存配置寄存器，也不会有捕获位置返回主控。
 

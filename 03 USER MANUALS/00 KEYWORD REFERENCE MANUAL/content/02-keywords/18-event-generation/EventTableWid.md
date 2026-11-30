@@ -1,6 +1,6 @@
 ---
 keyword: EventTableWid
-summary: Per-entry pulse width array; -1 uses the global EventPulseWid.
+summary: Sets the pulse width for each event table entry. A value of -1 uses the inherited or global width according to the table mode and first entry.
 availability:
 - controller
 - ci-master
@@ -24,12 +24,12 @@ attributes:
 overrides:
   ci-master:
     array_size: 65001
-last_updated: '2026-11-01'
+last_updated: '2026-11-30'
 doc_revision: '2026.11'
 ---
 # EventTableWid
 
-Per-entry pulse width array; -1 uses the global EventPulseWid.
+Sets the pulse width for each event table entry. A value of -1 uses the inherited or global width according to the table mode and first entry.
 
 ## Overview
 
@@ -60,8 +60,8 @@ When the begin entry is positive, each entry's width is resolved as follows:
 | Entry value | Width used for that entry |
 |-------------|---------------------------|
 | Positive | The requested pulse duration in [EventPulseRes](EventPulseRes.md) units. It becomes the carried-forward width for later `-1` entries. |
-| -1 | The carried-forward width — the most recent non-`-1` per-entry value seen earlier in the active range; if none has been seen yet, the global [EventPulseWid](EventPulseWid.md). (A `0` entry also updates the carried width to `0`, so a later `-1` then yields a zero-width pulse rather than reaching back to an earlier positive value.) |
-| 0 | A zero-width pulse for that entry. A `0` on a non-begin entry does **not** toggle — toggle mode is enabled only when the begin entry itself is `0`. |
+| -1 | The carried-forward width — the most recent non-`-1` per-entry value seen earlier in the active range; if none has been seen yet, the global [EventPulseWid](EventPulseWid.md). (A `0` entry also updates the carried width to `0`, so a later `-1` then sends zero rather than reaching back to an earlier positive value.) |
+| 0 | The drive sends a width field of zero. Use a positive width when an output pulse is required. A `0` on a non-begin entry does **not** toggle — toggle mode is enabled only when the begin entry itself is `0`. |
 
 On AGM800 and AGM800-EC firmware containing the software-table width fix, `EventType=2` with incremental or hardware SIN-COS feedback limits explicit and inherited pulse widths to **41.93792 ms** on every row. For 5.3.0-rc7 behavior, see [EventPulseWid](EventPulseWid.md).
 
@@ -75,7 +75,7 @@ Set the begin entry ([EventTableBeg](EventTableBeg.md) index) to `-1` if you wan
 ; Per-entry widths (begin entry positive): set the begin entry to a width
 AEventTableWid[1]=50     ; begin entry: 50-unit pulse; enables per-entry mode
 AEventTableWid[2]=100    ; second entry uses a 100-unit pulse
-AEventTableWid[3]=0      ; third entry produces a zero-width pulse (does NOT toggle)
+AEventTableWid[3]=0      ; third entry sends a width of zero in pulse mode
 AEventTableWid[2]        ; query the second entry's pulse width
 
 ; Global width for the whole range: set the begin entry to -1
