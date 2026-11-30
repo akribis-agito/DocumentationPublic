@@ -20,7 +20,7 @@ attributes:
   scaling: 1.0
   implemented: final
 overrides: {}
-last_updated: '2026-11-24'
+last_updated: '2026-11-30'
 doc_revision: '2026.11'
 language: zh-CN
 ---
@@ -39,10 +39,10 @@ language: zh-CN
 | 3 | 速度环比例增益 |
 | 4 | 速度环积分增益 |
 | 5 | 速度前馈增益 |
-| 6 | 位置环积分增益（仅限 central-i v5） |
+| 6 | 位置环积分增益（v5 独立驱动器上为零） |
 | 7 | 速度环当前生效的积分电流限值（mA），来自 [VelIntLim](../04-velocity-control/VelIntLim.zh.md) |
 
-索引 6（位置环积分增益）仅在 central-i v5 上存在，其中 [PosKi](../03-position-control/PosKi.md) 可用且可参与调度。在 v4 上仅报告索引 1–5。
+在 v5 驱动器上，读取 [6] 可查看当前的 [PosKi](../03-position-control/PosKi.zh.md)。独立驱动器的读数为零；Central-i 主站支持非零的位置环积分增益。v4 仅报告索引 1–5。
 
 ## 工作原理
 

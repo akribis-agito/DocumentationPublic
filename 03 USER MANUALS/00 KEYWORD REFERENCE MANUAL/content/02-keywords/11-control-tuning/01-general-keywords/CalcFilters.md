@@ -22,8 +22,8 @@ attributes:
   scaling: 1.0
   implemented: final
 overrides: {}
-last_updated: '2026-06-02'
-doc_revision: '2026.06'
+last_updated: '2026-11-30'
+doc_revision: '2026.11'
 ---
 # CalcFilters
 
@@ -46,21 +46,21 @@ The keywords whose change requires a `CalcFilters` to take effect are:
 
 ### What marks a filter as needing recalculation
 
-On central-i v5, each time one of the definition keywords above is written the new value is compared against the value that was in effect at the last successful calculation. If it differs, the corresponding filter is flagged as "pending recalculation" in [FilterStatus](FilterStatus.md) (bit `n+0` of that filter's field is set). Writing a value identical to the one already in use does not flag the filter. On older firmware that has no per-filter status word, any write to a definition keyword instead sets [StatReg](../../07-status-and-faults/StatReg.md) bit 26 ("filters modified") unconditionally — the value is not compared first.
+On standalone and Central-i v5 firmware, each time one of the definition keywords above is written the new value is compared against the value that was in effect at the last successful calculation. If it differs, the corresponding filter is flagged as "pending recalculation" in [FilterStatus](FilterStatus.md) (bit `n+0` of that filter's field is set). Writing a value identical to the one already in use does not flag the filter. On older firmware that has no per-filter status word, any write to a definition keyword instead sets [StatReg](../../07-status-and-faults/StatReg.md) bit 26 ("filters modified") unconditionally — the value is not compared first.
 
 ### What CalcFilters does, per filter
 
 For every filter flagged as pending, the controller:
 
 1. **Validates the definition.** The filter type must be a known type; each parameter must be within its allowed range. The result is written to that filter's field in [FilterStatus](FilterStatus.md): bit `n+1` is set if the filter type is unknown, and bits `n+2`–`n+5` are set per out-of-range parameter.
-2. **On success**, computes the new coefficients, switches the running filter to them, clears that filter's history buffer (so the new filter starts clean), clears the pending-recalculation flag, and records the accepted definition as the new reference for future change-detection.
-3. **On failure** (unknown type or out-of-range parameter), the controller rejects that filter's changes. The whole definition reverts to the last accepted state: the filter on/off flag, the filter type, and all four defining parameters are restored to the values from the last successful calculation. The filter therefore keeps running with its previous, valid coefficients. An error is logged and returned. (This validate-and-revert behaviour is present on central-i v5 only.)
+2. **On success**, computes the new coefficients, switches the running filter to them, clears the pending-recalculation flag, and records the accepted definition as the new reference for future change-detection.
+3. **On failure** (unknown type or out-of-range parameter), the controller rejects that filter's changes. The whole definition reverts to the last accepted state: the filter on/off flag, the filter type, and all four defining parameters are restored to the values from the last successful calculation. The filter therefore keeps running with its previous, valid coefficients. An error is logged and returned.
 
 After processing all of an axis's filters, the controller returns a single reply: an error if any filter failed validation, otherwise success.
 
 ### Status bits cleared
 
-On older firmware, [StatReg](../../07-status-and-faults/StatReg.md) bit 26 ("filters modified") and bit 27 ("calc-filters failed") track the calculation result: when `CalcFilters` completes with no failure both bits are cleared, and if any filter failed validation the "calc-filters failed" bit (27) is set instead. On that firmware the enable sequence checks these bits, so the axis cannot be enabled while bit 26 or bit 27 is set — see [MotorOn](../../08-axis-operation/01-general-keywords/MotorOn.md). On central-i v5 the per-filter result is reported through [FilterStatus](FilterStatus.md) rather than through these `StatReg` bits, `CalcFilters` is permitted in motion and with the motor on, and bits 26 and 27 no longer block enabling.
+On older firmware, [StatReg](../../07-status-and-faults/StatReg.md) bit 26 ("filters modified") and bit 27 ("calc-filters failed") track the calculation result: when `CalcFilters` completes with no failure both bits are cleared, and if any filter failed validation the "calc-filters failed" bit (27) is set instead. On that firmware the enable sequence checks these bits, so the axis cannot be enabled while bit 26 or bit 27 is set — see [MotorOn](../../08-axis-operation/01-general-keywords/MotorOn.md). On standalone and Central-i v5 firmware the per-filter result is reported through [FilterStatus](FilterStatus.md) rather than through these `StatReg` bits, `CalcFilters` is permitted in motion and with the motor on, and bits 26 and 27 no longer block enabling.
 
 ### Order of messages matters
 

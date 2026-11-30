@@ -22,7 +22,7 @@ attributes:
   scaling: 1.0
   implemented: final
 overrides: {}
-last_updated: '2026-10-12'
+last_updated: '2026-11-30'
 doc_revision: '2026.11'
 language: zh-CN
 ---
@@ -32,7 +32,7 @@ language: zh-CN
 
 ## 概述
 
-`PosFiltDef` 保存由 [PosFiltOn](PosFiltOn.md) 启用的位置环滤波器定义。每个滤波器由 5 个连续数组元素描述（一个类型码加上最多四个参数）。v4 仅支持单个滤波器，数组占元素 `[1]`–`[5]`；Central-i v5 支持两个滤波器，占元素 `[1]`–`[10]`：
+`PosFiltDef` 保存由 [PosFiltOn](PosFiltOn.md) 启用的位置环滤波器定义。每个滤波器由 5 个连续数组元素描述（一个类型码加上最多四个参数）。v4 仅支持单个滤波器，数组占元素 `[1]`–`[5]`；独立驱动器和 Central-i 主站的 v5 固件均支持两个滤波器，占元素 `[1]`–`[10]`：
 
 | 滤波器（N） | 说明 | 数组元素 |
 |---|---|---|
@@ -73,7 +73,7 @@ ACalcFilters            ; recompute filter coefficients
 
 ## 版本间变更
 
-在 **v4** 上，仅支持规划器后滤波器（滤波器 1，元素 `[1]`–`[5]`）；位置误差滤波器（滤波器 2，元素 `[6]`–`[10]`）**仅限 Central-i v5**。v4 上 `PosFiltDef` 只能在电机关闭且不在运动时更改。在 **v5（Central-i）** 上，两个滤波器均可用，且 `PosFiltDef` 也可在电机使能和运动中更改。
+v4 仅支持轨迹规划后的滤波器，修改时轴必须静止且电机已关闭。独立驱动器和 Central-i 主站的 v5 固件均支持轨迹规划后的滤波器和位置误差滤波器。可在电机使能或轴运动时修改 `PosFiltDef`，再执行 `CalcFilters` 使设置生效。
 
 ## 另请参阅
 

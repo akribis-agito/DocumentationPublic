@@ -26,8 +26,8 @@ overrides:
     range:
     - 0
     - 20000
-last_updated: '2026-05-29'
-doc_revision: '2026.06'
+last_updated: '2026-11-30'
+doc_revision: '2026.11'
 language: zh-CN
 ---
 # PosKi
@@ -38,7 +38,7 @@ language: zh-CN
 
 `PosKi` 是外环（位置环）的积分增益。它将位置控制器转变为 PI 控制器：[PosGain](PosGain.md) 单独提供比例指令，而 `PosKi` 随时间累积该比例输出，并将累积值加入速度环参考值 [VelRef](../../10-motion/01-kinematics-status/VelRef.md)。这使位置环能够将稳态位置误差驱动至零。
 
-`PosKi` 仅在 **central-i v5** 上可用。它是一个数组，因此可以参与增益调度；未使用调度时，使用第一个元素 `PosKi[1]`。请参阅 [ScheduleMode](../01-general-keywords/ScheduleMode.md)。
+在 v5 独立驱动器上，`PosKi` 只接受 0。Central-i v5 主站支持非零值，可启用位置环积分。它是一个数组，因此可以参与增益调度；未使用调度时，使用第一个元素 `PosKi[1]`。请参阅 [ScheduleMode](../01-general-keywords/ScheduleMode.md)。
 
 ## 工作原理
 

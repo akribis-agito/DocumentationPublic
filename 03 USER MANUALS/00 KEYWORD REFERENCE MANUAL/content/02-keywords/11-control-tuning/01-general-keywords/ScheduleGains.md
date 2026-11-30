@@ -20,7 +20,7 @@ attributes:
   scaling: 1.0
   implemented: final
 overrides: {}
-last_updated: '2026-11-24'
+last_updated: '2026-11-30'
 doc_revision: '2026.11'
 ---
 # ScheduleGains
@@ -38,10 +38,10 @@ Read-only array reporting the tuning gains the control loops are using right now
 | 3 | Velocity-loop proportional gain |
 | 4 | Velocity-loop integral gain |
 | 5 | Velocity feedforward gain |
-| 6 | Position-loop integral gain (central-i v5 only) |
+| 6 | Position-loop integral gain (zero on standalone v5) |
 | 7 | Active velocity-loop integral-current limit in mA, from [VelIntLim](../04-velocity-control/VelIntLim.md) |
 
-Index 6 (the position-loop integral gain) exists only on central-i v5, where [PosKi](../03-position-control/PosKi.md) is available and schedulable. On v4 only indices 1–5 are reported.
+On v5 drives, read [6] for the active [PosKi](../03-position-control/PosKi.md). It reads zero on standalone drives. Central-i masters support a nonzero position integral gain. On v4 only indices 1–5 are reported.
 
 ## How it works
 

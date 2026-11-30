@@ -22,7 +22,7 @@ attributes:
   scaling: 1.0
   implemented: final
 overrides: {}
-last_updated: '2026-10-12'
+last_updated: '2026-11-30'
 doc_revision: '2026.11'
 language: zh-CN
 ---
@@ -68,7 +68,7 @@ APosFiltOn[2]       ; 读取位置误差滤波器使能状态
 
 ## 版本差异
 
-在 **v4** 中，仅支持 `PosFiltOn[1]`（规划器后滤波器）；位置误差滤波器 `PosFiltOn[2]` 为 **central-i v5 专属**。在 v4 上，`PosFiltOn` 只能在电机关闭且不在运动中时更改。在 **v5（central-i）** 中，两个索引均可用，且 `PosFiltOn` 也可在电机使能和运动中时更改。
+v4 仅支持轨迹规划后的滤波器，修改时轴必须静止且电机已关闭。独立驱动器和 Central-i 主站的 v5 固件均支持轨迹规划后的滤波器和位置误差滤波器。可在电机使能或轴运动时修改 `PosFiltOn`，再执行 `CalcFilters` 使设置生效。
 
 ## 另请参阅
 

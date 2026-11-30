@@ -22,7 +22,7 @@ attributes:
   scaling: 1.0
   implemented: final
 overrides: {}
-last_updated: '2026-10-12'
+last_updated: '2026-11-30'
 doc_revision: '2026.11'
 ---
 # PosFiltDef
@@ -31,7 +31,7 @@ Defines the type and parameters of each position-loop filter.
 
 ## Overview
 
-`PosFiltDef` holds the definition of the position-loop filters that [PosFiltOn](PosFiltOn.md) enables. Each filter is described by 5 consecutive array elements (a type code plus up to four parameters). On v4 a single filter is supported, so the array spans elements `[1]`–`[5]`; on central-i v5 two filters are supported and they occupy elements `[1]`–`[10]`:
+`PosFiltDef` holds the definition of the position-loop filters that [PosFiltOn](PosFiltOn.md) enables. Each filter is described by 5 consecutive array elements (a type code plus up to four parameters). On v4 a single filter is supported, so the array spans elements `[1]`–`[5]`; on standalone and Central-i v5 drives two filters are supported and they occupy elements `[1]`–`[10]`:
 
 | Filter (N) | Description | Array elements |
 |---|---|---|
@@ -72,7 +72,7 @@ ACalcFilters            ; recompute filter coefficients
 
 ## Changes between versions
 
-In **v4** only the post-profiler filter (filter 1, elements `[1]`–`[5]`) is supported; the position-error filter (filter 2, elements `[6]`–`[10]`) is **central-i v5 only**. On v4 `PosFiltDef` can only be changed with the motor off and out of motion. On **v5 (central-i)** both filters are available and `PosFiltDef` may also be changed while the motor is on and in motion.
+On v4, only the post-profiler filter is available, and edits require a stationary axis with the motor off. On standalone and Central-i v5 drives, both the post-profiler and position-error filters are available. You can edit `PosFiltDef` with the motor enabled or in motion. Apply the changes with `CalcFilters`.
 
 ## See also
 

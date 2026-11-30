@@ -7443,13 +7443,13 @@
     {
       "path": "02-keywords/11-control-tuning/01-general-keywords/CalcFilters.md",
       "keyword": "CalcFilters",
-      "last_updated": "2026-06-02",
-      "doc_revision": "2026.06",
-      "sha256": "5305290c1d8a3167ed2d52885668a66f666fd01dc9d4fbc93a6e85ffc1c01ace",
+      "last_updated": "2026-11-30",
+      "doc_revision": "2026.11",
+      "sha256": "317e74713a90201622559946a7143125b162eafecf13e51a2641b972797ad38d",
       "variants": {
         "zh-CN": {
           "path": "02-keywords/11-control-tuning/01-general-keywords/CalcFilters.zh.md",
-          "sha256": "e76d0841c49bb8b0ec2c19fde422d15c6135e66c5cd0320dbc5ac58039214f54"
+          "sha256": "2880fabb3eb4233c18f8ae84aac1592993a2ee41df8ef009f7a93245983c470f"
         }
       }
     },
@@ -7482,13 +7482,13 @@
     {
       "path": "02-keywords/11-control-tuning/01-general-keywords/ScheduleGains.md",
       "keyword": "ScheduleGains",
-      "last_updated": "2026-05-29",
-      "doc_revision": "2026.06",
-      "sha256": "198122800f1a1b133964b8f1b163f78543e15e32d7d5edeacc17d5b6507944b2",
+      "last_updated": "2026-11-30",
+      "doc_revision": "2026.11",
+      "sha256": "0fdc396fa27021f262977c9be2a080bd88a36626f20f55bc1c2cdc46ecf7d734",
       "variants": {
         "zh-CN": {
           "path": "02-keywords/11-control-tuning/01-general-keywords/ScheduleGains.zh.md",
-          "sha256": "1a42aa038851729bf7384556bd2ab6725b35ba3c937b4ff92c0cd5293be6071c"
+          "sha256": "73b938661759b5a21fad138f9a5f30667c2dc8abb3728364a091f4ae352c65e3"
         }
       }
     },
@@ -7690,26 +7690,26 @@
     {
       "path": "02-keywords/11-control-tuning/03-position-control/PosFiltDef.md",
       "keyword": "PosFiltDef",
-      "last_updated": "2026-10-12",
+      "last_updated": "2026-11-30",
       "doc_revision": "2026.11",
-      "sha256": "e8437b62dbdcc08c5a3db3604c1712768b899dfb17656d21b547a19bb850f322",
+      "sha256": "79ce19d10c81406df176b5be2f4cd683f48c263638fca49d019d85edcb442c4e",
       "variants": {
         "zh-CN": {
           "path": "02-keywords/11-control-tuning/03-position-control/PosFiltDef.zh.md",
-          "sha256": "fc37b508e5554ca3da2afb1454d98bd27660544dab5ab62e0298b6edc8851904"
+          "sha256": "474be36bbae18c4dafcc8b14dc2e2af500a11029ee4c39d0f734a1e71aa5a4f8"
         }
       }
     },
     {
       "path": "02-keywords/11-control-tuning/03-position-control/PosFiltOn.md",
       "keyword": "PosFiltOn",
-      "last_updated": "2026-10-12",
+      "last_updated": "2026-11-30",
       "doc_revision": "2026.11",
-      "sha256": "3a1c1d399fce01ddc1cf8b3df808389e0350ab60644e135eb599463c99a3fab1",
+      "sha256": "8a90ae7774f6fe2c616f0ab723c715e307ef7b0b1493d87aef6e04106c8db228",
       "variants": {
         "zh-CN": {
           "path": "02-keywords/11-control-tuning/03-position-control/PosFiltOn.zh.md",
-          "sha256": "4eaab318bb79b31542b3e0a4f348c2b1206e852e834b12d0f5a80369728c1e11"
+          "sha256": "56bc336b82bc1ee6c2c62e02f982a6d315a1c6ae848dad6582887b321b137edb"
         }
       }
     },
@@ -7729,13 +7729,13 @@
     {
       "path": "02-keywords/11-control-tuning/03-position-control/PosKi.md",
       "keyword": "PosKi",
-      "last_updated": "2026-05-29",
-      "doc_revision": "2026.06",
-      "sha256": "df18246f5259912c4b7bcf35c6840e77c01bb5ce98af299d192083e92dda9b4f",
+      "last_updated": "2026-11-30",
+      "doc_revision": "2026.11",
+      "sha256": "57030fbaf01bdd118fd7c1835e98df9339f422f4201dc87fbc2c69a40b766bf8",
       "variants": {
         "zh-CN": {
           "path": "02-keywords/11-control-tuning/03-position-control/PosKi.zh.md",
-          "sha256": "17da9d890660886ebe44371edb70a786b0a01bebdd00479c64b371097127b6a9"
+          "sha256": "8e147ba55830e87b61d3cd1a59c19317e93933fc27fe67be345cdc483cf22a22"
         }
       }
     },

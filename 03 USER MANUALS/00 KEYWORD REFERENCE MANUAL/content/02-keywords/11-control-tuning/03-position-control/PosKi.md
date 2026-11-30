@@ -26,8 +26,8 @@ overrides:
     range:
     - 0
     - 20000
-last_updated: '2026-05-29'
-doc_revision: '2026.06'
+last_updated: '2026-11-30'
+doc_revision: '2026.11'
 ---
 # PosKi
 
@@ -37,7 +37,7 @@ Integral gain of the position loop (central-i v5) — accumulates the scaled pos
 
 `PosKi` is the integral gain of the outer (position) loop. It turns the position controller into a PI controller: where [PosGain](PosGain.md) alone provides a proportional command, `PosKi` accumulates that proportional output over time and adds the accumulated value to the velocity-loop reference [VelRef](../../10-motion/01-kinematics-status/VelRef.md). This allows the position loop to drive steady-state position error toward zero.
 
-`PosKi` is available on **central-i v5 only**. It is an array, so it can take part in gain scheduling; without scheduling the first element `PosKi[1]` is used. See [ScheduleMode](../01-general-keywords/ScheduleMode.md).
+On v5 standalone drives, `PosKi` accepts only 0. On Central-i v5 masters, a nonzero value enables position-loop integral action. It is an array, so it can take part in gain scheduling; without scheduling the first element `PosKi[1]` is used. See [ScheduleMode](../01-general-keywords/ScheduleMode.md).
 
 ## How it works
 

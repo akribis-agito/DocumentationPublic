@@ -22,7 +22,7 @@ attributes:
   scaling: 1.0
   implemented: final
 overrides: {}
-last_updated: '2026-10-12'
+last_updated: '2026-11-30'
 doc_revision: '2026.11'
 ---
 # PosFiltOn
@@ -67,7 +67,7 @@ APosFiltOn[2]       ; read the position-error filter enable state
 
 ## Changes between versions
 
-In **v4** only `PosFiltOn[1]` (the post-profiler filter) is supported; the position-error filter `PosFiltOn[2]` is **central-i v5 only**. On v4 `PosFiltOn` can only be changed with the motor off and out of motion. On **v5 (central-i)** both indices are available and `PosFiltOn` may also be changed while the motor is on and in motion.
+On v4, only the post-profiler filter is available, and edits require a stationary axis with the motor off. On standalone and Central-i v5 drives, both the post-profiler and position-error filters are available. You can edit `PosFiltOn` with the motor enabled or in motion. Apply the changes with `CalcFilters`.
 
 ## See also
 
