@@ -1385,13 +1385,13 @@
     {
       "path": "02-keywords/03-encoder/03-event-based-feedback-logging/LockCntr-AuxLockCntr.md",
       "keyword": "LockCntr-AuxLockCntr",
-      "last_updated": "2026-10-21",
+      "last_updated": "2026-11-30",
       "doc_revision": "2026.11",
-      "sha256": "57959660e5bf20d363be235c9378f801135262614ef6e0ad21be0116738f1979",
+      "sha256": "4140982e5b05e5e25ff1fc35990f7262c20ea65b21e81e2b96c6dd6af09320f9",
       "variants": {
         "zh-CN": {
           "path": "02-keywords/03-encoder/03-event-based-feedback-logging/LockCntr-AuxLockCntr.zh.md",
-          "sha256": "9133a88bf421d9f8ed74e13eb6e10f70321c8566ef62e0b473251248fe92ee12"
+          "sha256": "f148767892880e92b4a9f8ad1ab301f4f04ace0f827773f743e6e66680d2621a"
         }
       }
     },
@@ -1450,13 +1450,13 @@
     {
       "path": "02-keywords/03-encoder/03-event-based-feedback-logging/LockLost.md",
       "keyword": "LockLost",
-      "last_updated": "2026-11-01",
+      "last_updated": "2026-11-30",
       "doc_revision": "2026.11",
-      "sha256": "8036c6a0546c2f6bd016dfca613a0fa98e0b753fbfaa733555bc29c1b5f64695",
+      "sha256": "3da5b30898c0468f85ea0296aa5aaeecccff2fcafa527e091b41e95292a7e94d",
       "variants": {
         "zh-CN": {
           "path": "02-keywords/03-encoder/03-event-based-feedback-logging/LockLost.zh.md",
-          "sha256": "50e798347a764f84defa865ae9f558293899b7d9c63794d2acdc03e66ed610a4"
+          "sha256": "25fa2d10b21406e81e0d4011ba1eeb95cb15926b6deaff8a8a1d046587ac4362"
         }
       }
     },

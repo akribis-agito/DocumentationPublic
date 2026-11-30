@@ -1,6 +1,6 @@
 ---
 summary: Counts digital events and serves as the index into the feedback-logging history arrays.
-last_updated: '2026-10-21'
+last_updated: '2026-11-30'
 doc_revision: '2026.11'
 ---
 # LockCntr/AuxLockCntr
@@ -38,7 +38,7 @@ The counter is serviced once per control cycle, and at most one capture is recor
 
 On Central-i masters, if more than one trigger edge occurs within a single control cycle, `LockCntr` advances by one with the position of the last edge, and [LockLost](LockLost.md) advances by one. The earlier edges in that cycle are not counted or stored separately. Central-i firmware without `LockLost` ignored such a cycle: `LockCntr` did not advance. An edge that arrives while the position of the previous edge is still being read is read afterwards and recorded as its own entry, and `LockLost` does not change; a further edge before that second read is made adds one to `LockLost`.
 
-To capture every edge as a distinct entry, keep the trigger edges well apart. In a bench measurement with four events at a fixed gap on a Central-i master, every edge was recorded at gaps of 200 µs and above. Closer edges can share a capture; see [LockLost](LockLost.md).
+In a motor-off bench test, an AGM800 and AGA101 remote received four internally generated trigger edges. With the single latch and the firmware tested, `LockCntr` recorded two captures at 100 µs between edges and all four at the tested spacings of 200, 500, 1000 and 2000 µs. For applications that need a separate position for every edge, verify capture at the shortest spacing expected on your setup.
 
 ## Examples
 

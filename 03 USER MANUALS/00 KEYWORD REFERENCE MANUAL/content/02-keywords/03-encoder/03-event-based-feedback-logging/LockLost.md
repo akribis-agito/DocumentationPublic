@@ -21,7 +21,7 @@ attributes:
   scaling: 1.0
   implemented: final
 overrides: {}
-last_updated: '2026-11-24'
+last_updated: '2026-11-30'
 doc_revision: '2026.11'
 ---
 # LockLost
@@ -57,7 +57,7 @@ The remote unit samples the trigger once per control cycle (about 61 µs). It la
 
 [LockTimeTable](LockTimeTable-LockTimeTabB.md) stamps a capture with the control cycle in which its position was read, so an edge that was read after the previous reply carries that later cycle, not the cycle of the edge itself.
 
-On this single-latch path, keep trigger edges well apart. In a bench measurement with four events at a fixed gap, every edge was recorded at gaps of 200 µs and above.
+In a motor-off bench test, an AGM800 and AGA101 remote received four internally generated trigger edges. With the single latch and the firmware tested, `LockCntr` recorded two captures at 100 µs between edges and all four at the tested spacings of 200, 500, 1000 and 2000 µs. For applications that need a separate position for every edge, verify capture at the shortest spacing expected on your setup.
 
 ## With the lock FIFO
 
