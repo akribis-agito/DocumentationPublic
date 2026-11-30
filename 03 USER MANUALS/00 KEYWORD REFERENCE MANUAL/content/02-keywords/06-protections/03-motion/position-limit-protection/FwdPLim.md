@@ -27,8 +27,8 @@ overrides:
     range:
     - -2251799813685248
     - 2251799813685247
-last_updated: '2026-05-29'
-doc_revision: '2026.06'
+last_updated: '2026-11-30'
+doc_revision: '2026.11'
 ---
 # FwdPLim
 
@@ -73,7 +73,7 @@ Beyond the one-shot [MotionReason](../../../10-motion/05-motion-status/MotionRea
 
 ### Data type by version
 
-On central-i v5 the limit is stored as a 64-bit position, extending the usable travel range well beyond the 32-bit range used on standalone/v4 (see the frontmatter `range` override). The braking and clamping logic is otherwise identical.
+On central-i v5 the limit is stored as a 64-bit position, extending the usable travel range well beyond the 32-bit range used on standalone v5 and v4 (see the frontmatter `range` override). The braking and clamping logic is otherwise identical.
 
 ### Edge cases
 

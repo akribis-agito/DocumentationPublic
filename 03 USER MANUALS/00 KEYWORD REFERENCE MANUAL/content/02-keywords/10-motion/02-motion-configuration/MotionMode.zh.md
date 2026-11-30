@@ -42,7 +42,7 @@ language: zh-CN
 
 `Begin` 读取 `MotionMode` 并根据其值进行分支。值 `-1`（无效选择）会被拒绝并返回错误，每个有效值在置位 [MotionStat](../05-motion-status/MotionStat.md) 的运动中位（位 0）之前都会运行各自的初始化设置。这些模式分为两大类：
 
-- **间接**模式 —— 由控制器自身的规划器在 [Speed](../03-kinematics-configuration/Speed.md)/[Accel](../03-kinematics-configuration/Accel.md)/[Decel](../03-kinematics-configuration/Decel.md) 约束下生成轨迹：点动、PTP、PTP 重复、PD 间接、电子齿轮间接、eCam 间接、摇杆位置间接。若 `|Speed|` 超过 [MaxVel](../../06-protections/03-motion/general-maximum-limits/MaxVel.md)，`Begin` 会以错误码 271 拒绝这些模式。在 central-i v5 上，若 `Accel` 或 `Decel` 超过 [MaxAcc](../../06-protections/03-motion/general-maximum-limits/MaxAcc.md)，`Begin` 还会以错误码 324 额外拒绝点动以及 PTP 系列模式（PTP、PTP 重复，以及 v5 正弦 PTP 模式 20/21）。MaxAcc 闸门**不**适用于 PD/电子齿轮/eCam/摇杆间接模式。
+- **间接**模式 —— 由控制器自身的规划器在 [Speed](../03-kinematics-configuration/Speed.md)/[Accel](../03-kinematics-configuration/Accel.md)/[Decel](../03-kinematics-configuration/Decel.md) 约束下生成轨迹：点动、PTP、PTP 重复、PD 间接、电子齿轮间接、eCam 间接、摇杆位置间接。若 `|Speed|` 超过 [MaxVel](../../06-protections/03-motion/general-maximum-limits/MaxVel.md)，`Begin` 会以错误码 271 拒绝这些模式。在 v5 上，若 `Accel` 或 `Decel` 超过 [MaxAcc](../../06-protections/03-motion/general-maximum-limits/MaxAcc.md)，`Begin` 还会以错误码 324 额外拒绝点动以及 PTP 系列模式（PTP、PTP 重复，以及 产品支持的正弦 PTP 模式 20/21）。MaxAcc 闸门**不**适用于 PD/电子齿轮/eCam/摇杆间接模式。
 - **直接**模式 —— 参考值由用户的位置/速度指令直接驱动（脉冲方向直接、电子齿轮直接、ECAM 直接、FIFO、从轴、CNCA/CNCB、矢量、样条缓冲区、摇杆速度）。
 
 下表列出了 `MotionMode` 所描述的运动类型。
@@ -81,7 +81,7 @@ language: zh-CN
 | Mode 22 | 未定义 | **PVAJ** —— 在本轴上执行下载的位置/速度/加速度/加加速度列表（[PVAJ 概述](../15-motion-mode-pvaj/00-overview.md)） |
 | Mode 23 | 未定义 | **MultiAxisPVAJ** —— 将同一列表作为单一协调运动跨多个轴执行 |
 
-Central-i v5 新增了两种正弦曲线点到点模式，以及两种 PVAJ 模式（22/23）—— 后者遵循下载的轨迹表，而非由控制器计算的曲线，参见 [PVAJ 概述](../15-motion-mode-pvaj/00-overview.md)。PVAJ 模式**仅适用于 AGM800**，且要求列表在 `Begin` 之前完成校验与使能。与其他 PTP 系列模式一样，正弦模式（20/21）受 `Begin` 在 [MaxVel](../../06-protections/03-motion/general-maximum-limits/MaxVel.md)（错误 271）和 [MaxAcc](../../06-protections/03-motion/general-maximum-limits/MaxAcc.md)（错误 324）上的双重闸门约束。
+v5 新增了两种正弦曲线点到点模式，以及两种 PVAJ 模式（22/23）—— 后者遵循下载的轨迹表，而非由控制器计算的曲线，参见 [PVAJ 概述](../15-motion-mode-pvaj/00-overview.md)。PVAJ 模式**仅适用于 AGM800**，且要求列表在 `Begin` 之前完成校验与使能。与其他 PTP 系列模式一样，正弦模式（20/21）受 `Begin` 在 [MaxVel](../../06-protections/03-motion/general-maximum-limits/MaxVel.md)（错误 271）和 [MaxAcc](../../06-protections/03-motion/general-maximum-limits/MaxAcc.md)（错误 324）上的双重闸门约束。
 
 ## 示例
 

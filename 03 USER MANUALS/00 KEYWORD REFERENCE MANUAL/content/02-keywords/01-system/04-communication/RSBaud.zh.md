@@ -22,8 +22,8 @@ attributes:
   scaling: 1.0
   implemented: final
 overrides: {}
-last_updated: '2026-05-28'
-doc_revision: '2026.06'
+last_updated: '2026-11-30'
+doc_revision: '2026.11'
 language: zh-CN
 ---
 # RSBaud
@@ -45,7 +45,7 @@ language: zh-CN
 | 2 | 19200 |
 | 3 | 38400 |
 | 4 | 115200 |
-| 5 | 57600 |
+| 5 (v4) | 57600 |
 
 请注意，索引 `5`（57600 bit/s）在数值顺序上是乱序的——它是在原有四种速率之后追加的。
 
@@ -57,7 +57,7 @@ language: zh-CN
 
 ## 版本间变更
 
-在 central-i（v5）上，`57600` 条目（索引 `5`）**不可用**——有效范围仅为 `1`–`4`。在 standalone/v4 上，支持完整范围 `1`–`5`（包括 `5` = 57600）。
+独立式和 Central-i v5 控制器接受索引 1–4。索引 5（57600 bit/s）适用于 v4。
 
 ## 示例
 

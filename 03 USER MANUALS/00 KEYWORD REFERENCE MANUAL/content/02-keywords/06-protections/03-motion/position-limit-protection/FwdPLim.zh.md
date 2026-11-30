@@ -27,8 +27,8 @@ overrides:
     range:
     - -2251799813685248
     - 2251799813685247
-last_updated: '2026-05-29'
-doc_revision: '2026.06'
+last_updated: '2026-11-30'
+doc_revision: '2026.11'
 language: zh-CN
 ---
 # FwdPLim
@@ -74,7 +74,7 @@ DecelerationSpeed = -Decel·T + sqrt(Decel²·T² + 2·Decel·(FwdPLim·2^k - Po
 
 ### 按版本的数据类型
 
-在 central-i v5 上，限位以 64 位位置存储，将可用行程范围扩展到远超 standalone/v4 所用的 32 位范围（参见前置数据中的 `range` 覆盖）。除此之外，制动与钳位逻辑完全相同。
+在 central-i v5 上，限位以 64 位位置存储，将可用行程范围扩展到远超 独立式 v5 及 v4 所用的 32 位范围（参见前置数据中的 `range` 覆盖）。除此之外，制动与钳位逻辑完全相同。
 
 ### 边界情况
 

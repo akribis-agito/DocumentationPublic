@@ -55,7 +55,7 @@ language: zh-CN
 | 静态制动器已抱闸且正在使用 | 114 |
 | 参考值已超出软件限位，且模式不是点动/PTP/速度摇杆 | 164 |
 | 在间接模式下（jog/PTP/PTP-rep/PD-indirect/gear-indirect/eCam-indirect/joystick-pos-indirect）[Speed](../03-kinematics-configuration/Speed.md) 超过 [MaxVel](../../06-protections/03-motion/general-maximum-limits/MaxVel.md) | 271 |
-| （central-i v5）在点动或 PTP 系列模式下（PTP、PTP-rep 以及 v5 正弦 PTP 模式 20/21），指令的 [Accel](../03-kinematics-configuration/Accel.md) 或 [Decel](../03-kinematics-configuration/Decel.md) 超过 [MaxAcc](../../06-protections/03-motion/general-maximum-limits/MaxAcc.md) | 324 |
+| （v5）在点动或 PTP 系列模式下（PTP、PTP-rep 以及 产品支持的正弦 PTP 模式 20/21），指令的 [Accel](../03-kinematics-configuration/Accel.md) 或 [Decel](../03-kinematics-configuration/Decel.md) 超过 [MaxAcc](../../06-protections/03-motion/general-maximum-limits/MaxAcc.md) | 324 |
 | 龙门过渡进行中（该轴尚未为平滑过渡做好准备） | 292 |
 | [MotionMode](../02-motion-configuration/MotionMode.md) 不是有效的运动模式 | 48 |
 

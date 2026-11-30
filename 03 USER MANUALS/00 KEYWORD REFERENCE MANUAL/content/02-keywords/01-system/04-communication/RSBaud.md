@@ -22,8 +22,8 @@ attributes:
   scaling: 1.0
   implemented: final
 overrides: {}
-last_updated: '2026-05-28'
-doc_revision: '2026.06'
+last_updated: '2026-11-30'
+doc_revision: '2026.11'
 ---
 # RSBaud
 
@@ -44,7 +44,7 @@ The value is an index into the table below, not the rate itself. The default, `4
 | 2 | 19200 |
 | 3 | 38400 |
 | 4 | 115200 |
-| 5 | 57600 |
+| 5 (v4) | 57600 |
 
 Note that index `5` (57600 bit/s) is out of numeric order — it was appended after the original four rates.
 
@@ -56,7 +56,7 @@ See the communication manual for more information.
 
 ## Changes between versions
 
-On central-i (v5) the `57600` entry (index `5`) is **not available** — the valid range is `1`–`4` only. On standalone/v4 the full range `1`–`5` (including `5` = 57600) is supported.
+Standalone and Central-i v5 accept indices 1–4. Index 5 (57600 bit/s) is available in v4.
 
 ## Examples
 

@@ -54,7 +54,7 @@ Before any motion-mode handling, `Begin` validates the axis state. The first fai
 | Static brake locked and in use | 114 |
 | Reference already outside software limits and mode is not jog/PTP/velocity-joystick | 164 |
 | [Speed](../03-kinematics-configuration/Speed.md) exceeds [MaxVel](../../06-protections/03-motion/general-maximum-limits/MaxVel.md) in an indirect mode (jog/PTP/PTP-rep/PD-indirect/gear-indirect/eCam-indirect/joystick-pos-indirect) | 271 |
-| (central-i v5) Commanded [Accel](../03-kinematics-configuration/Accel.md) or [Decel](../03-kinematics-configuration/Decel.md) exceeds [MaxAcc](../../06-protections/03-motion/general-maximum-limits/MaxAcc.md) in a jog or PTP-family mode (PTP, PTP-rep, and the v5 sine PTP modes 20/21) | 324 |
+| (v5) Commanded [Accel](../03-kinematics-configuration/Accel.md) or [Decel](../03-kinematics-configuration/Decel.md) exceeds [MaxAcc](../../06-protections/03-motion/general-maximum-limits/MaxAcc.md) in a jog or PTP-family mode (PTP, PTP-rep, and supported sine PTP modes 20/21) | 324 |
 | Gantry transition in progress (the axis is not yet ready for the smoothing transition) | 292 |
 | [MotionMode](../02-motion-configuration/MotionMode.md) is not a valid motion mode | 48 |
 

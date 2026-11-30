@@ -514,13 +514,13 @@
     {
       "path": "02-keywords/01-system/04-communication/RSBaud.md",
       "keyword": "RSBaud",
-      "last_updated": "2026-05-28",
-      "doc_revision": "2026.06",
-      "sha256": "bcb35a2df35689ff7bfa9d3aaac333f6f2573093dfb101d775af651ee8410c0b",
+      "last_updated": "2026-11-30",
+      "doc_revision": "2026.11",
+      "sha256": "6f4fe2b1a96ccd1895789673d7875a5ac88c5eed11a2d0e7d22f3def4094d412",
       "variants": {
         "zh-CN": {
           "path": "02-keywords/01-system/04-communication/RSBaud.zh.md",
-          "sha256": "f42b9d816783c45bf637098907bd704117c341a6eaf9eddf7de6c4e347d2f381"
+          "sha256": "8aa28a3a28ec3334e66cc3aca5aa8ba00cbd116b135a85ab698bdbf425003e41"
         }
       }
     },
@@ -2022,13 +2022,13 @@
     {
       "path": "02-keywords/05-inputs-outputs/02-analog-inputs/AInFilt.md",
       "keyword": "AInFilt",
-      "last_updated": "2026-05-29",
-      "doc_revision": "2026.06",
-      "sha256": "d2ede23284de606b3077fa18359e2650b9d3c6c115ae4579619800f0ff64bb2d",
+      "last_updated": "2026-11-30",
+      "doc_revision": "2026.11",
+      "sha256": "0cb358f1378afd91c76f46278df9ef75f9e797a40e123ef1d1b5a37b70739890",
       "variants": {
         "zh-CN": {
           "path": "02-keywords/05-inputs-outputs/02-analog-inputs/AInFilt.zh.md",
-          "sha256": "18ccc6b4a5199a894997bbd56ae55a18734810915f6c5e98b8f72f4e6a7e5924"
+          "sha256": "9513bc00735b555fa2fac7dfd45c37424d4b62f7aa54785d232b434d94586949"
         }
       }
     },
@@ -2659,13 +2659,13 @@
     {
       "path": "02-keywords/06-protections/03-motion/general-maximum-limits/MaxAcc.md",
       "keyword": "MaxAcc",
-      "last_updated": "2026-06-02",
-      "doc_revision": "2026.06",
-      "sha256": "84c421897f8c545781dea217fe1e9ada62fa5e89442450789df3a6a8edbcf48c",
+      "last_updated": "2026-11-30",
+      "doc_revision": "2026.11",
+      "sha256": "45efc134f7ef3b12ee435d95d34f08b5dc74ade58cd96cb635b83f5cfaff8da9",
       "variants": {
         "zh-CN": {
           "path": "02-keywords/06-protections/03-motion/general-maximum-limits/MaxAcc.zh.md",
-          "sha256": "abff7741bc3519ab851cfcecc81217e44b8e97fd4cbd0958f05770506766beca"
+          "sha256": "d634b753e9a667275dff75daecfcdd3070414fb816056224d3fae03ee0d40306"
         }
       }
     },
@@ -2802,13 +2802,13 @@
     {
       "path": "02-keywords/06-protections/03-motion/position-limit-protection/FwdPLim.md",
       "keyword": "FwdPLim",
-      "last_updated": "2026-05-29",
-      "doc_revision": "2026.06",
-      "sha256": "d8d56fb61a83dca52affd89fe00a2e4061863cb0f941d99a79b34c884b4e181c",
+      "last_updated": "2026-11-30",
+      "doc_revision": "2026.11",
+      "sha256": "1a199d2cdc5c75c67cded55e462a4f41e94bb15cae39482187984568f4211d69",
       "variants": {
         "zh-CN": {
           "path": "02-keywords/06-protections/03-motion/position-limit-protection/FwdPLim.zh.md",
-          "sha256": "7c4eef50d7d45ad570c8ff1e9d00cb533875de75ed8e10252d9e7460826289d6"
+          "sha256": "0672b964e51dd7c2518e405420b37dfd2c93f1e2c248c0acd42bde3c728acd97"
         }
       }
     },
@@ -2828,13 +2828,13 @@
     {
       "path": "02-keywords/06-protections/03-motion/position-limit-protection/RevPLim.md",
       "keyword": "RevPLim",
-      "last_updated": "2026-05-29",
-      "doc_revision": "2026.06",
-      "sha256": "ff4b0f79730a3e0d00be7f4b421ef131043e9ecc8b6106fcb65a6f7495358fd9",
+      "last_updated": "2026-11-30",
+      "doc_revision": "2026.11",
+      "sha256": "4f6948693c2aff0f4ec2d9d64263c5b06ac2ad3f2db405a67c4a5b60a99f4791",
       "variants": {
         "zh-CN": {
           "path": "02-keywords/06-protections/03-motion/position-limit-protection/RevPLim.zh.md",
-          "sha256": "78065f568f79bec060d0b061596e959e55cc290d36ac95aed620e945e2a68a40"
+          "sha256": "cbb4ea474b2cc7ddd96bab8688385f853da58fe4a3dc4c6c2e4179f9e1ebe419"
         }
       }
     },
@@ -5012,13 +5012,13 @@
     {
       "path": "02-keywords/10-motion/02-motion-configuration/00-overview.md",
       "keyword": "00-overview",
-      "last_updated": "2026-05-29",
-      "doc_revision": "2026.06",
-      "sha256": "24e3f02fa5153c938dfd46da6a467cefb807a4340ee5cc95e68e845e8335497f",
+      "last_updated": "2026-11-30",
+      "doc_revision": "2026.11",
+      "sha256": "6d7f060a9b288ae856cec7c048455f2b415deb032b20650db04b799c76b66ba3",
       "variants": {
         "zh-CN": {
           "path": "02-keywords/10-motion/02-motion-configuration/00-overview.zh.md",
-          "sha256": "1ec4036e0a64f6173007ffec6d66717cebf0ed3f83868a3d5686a50c68541520"
+          "sha256": "4d6ff655cef4d904f8b7b2b38a4e6b3a03270c8e94a29c9da46fb6bfec632dad"
         }
       }
     },
@@ -5040,11 +5040,11 @@
       "keyword": "MotionMode",
       "last_updated": "2026-11-30",
       "doc_revision": "2026.11",
-      "sha256": "27da1347d9192d28cdbf565bba96464b7162256038503032ac73efb055d333fb",
+      "sha256": "9088bf6e88cc7c65148e0f2a2829901434e7a5424bdcc5ae7f4b997900a05070",
       "variants": {
         "zh-CN": {
           "path": "02-keywords/10-motion/02-motion-configuration/MotionMode.zh.md",
-          "sha256": "c2feeb01e8500e1d6729290fbc5234558903b751ddce5517b82799b6a5a1360f"
+          "sha256": "3e33ef69a9be2e676146c6668a4beaabced7c2702c8fddbdaa7c6e4429881150"
         }
       }
     },
@@ -5404,11 +5404,11 @@
       "keyword": "Begin",
       "last_updated": "2026-11-30",
       "doc_revision": "2026.11",
-      "sha256": "575be920e98a8464b7ecfe4e6ae93c8ec2c11634f823fac8f6e9990374e81c2c",
+      "sha256": "903f162e80828bfc1d9b749ec3e9eb81e57a58a08271d3d53ca6552d7cc5668d",
       "variants": {
         "zh-CN": {
           "path": "02-keywords/10-motion/04-motion-command/Begin.zh.md",
-          "sha256": "d38eedef6df37ba130645def5dd496ae50000ec8f69a02e0d46da9de137ee70a"
+          "sha256": "2e99fca2a80de4778ae339ab129043c4e73b0daf8f63592ae880a7af7b956afd"
         }
       }
     },
