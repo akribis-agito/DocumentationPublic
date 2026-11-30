@@ -22,8 +22,8 @@ attributes:
   scaling: 1.0
   implemented: final
 overrides: {}
-last_updated: '2026-06-02'
-doc_revision: '2026.06'
+last_updated: '2026-11-30'
+doc_revision: '2026.11'
 ---
 # Print
 
@@ -35,9 +35,9 @@ User-program statement that outputs a text string to the host.
 
 ## How it works
 
-`Print` is intended to be used from within a user program rather than as a direct host command. When the program is compiled, each printed string literal is stored in the program memory; at run time the `Print` statement passes the address of that string and the firmware streams the text out over the communication channel that is servicing the program. Execution continues with the next program line after the text has been queued.
+`Print` is intended to be used from within a user program rather than as a direct host command. When the program is compiled, each printed string literal is stored in the program memory; at run time the `Print` statement passes the address of that string and the firmware formats the text for the host print queue. Execution continues with the next program line after the text has been queued.
 
-Because the message is emitted on the active communication channel, it appears in the host tool that is connected to the controller — making `Print` useful for tracing program flow, reporting intermediate values, or signalling that a particular branch was reached. It does not affect motion or any keyword value.
+To see the message on a host, connect to the push/printf socket. On AGM800 and AGM800-EC the socket uses the effective command port plus 10, normally 50010. See [EthernetPort](../../01-system/04-communication/EthernetPort.md).
 
 ## Examples
 

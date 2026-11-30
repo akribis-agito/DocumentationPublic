@@ -22,8 +22,8 @@ attributes:
   scaling: 1.0
   implemented: final
 overrides: {}
-last_updated: '2026-05-29'
-doc_revision: '2026.06'
+last_updated: '2026-11-30'
+doc_revision: '2026.11'
 ---
 # CurrAInTh
 
@@ -62,7 +62,7 @@ ACurrAInTh=0         ; disable this condition
 - **After trigger** — both `CurrAInTh` and [CurrPosThDir](CurrPosThDir.md) are cleared to `0` to prevent repeat triggers.
 - **Sign sensitivity** — positive threshold fires on `value > threshold`; negative fires on `value < threshold`.
 - **Motor off** — the threshold engine does not run.
-- **Save** — flash-saveable.
+- **Power-up** — the threshold starts at 0. Set it again after power-up if automatic switching uses this input.
 
 ## See also
 

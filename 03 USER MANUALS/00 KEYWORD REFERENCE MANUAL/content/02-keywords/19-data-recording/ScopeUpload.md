@@ -22,8 +22,8 @@ attributes:
   scaling: 1.0
   implemented: final
 overrides: {}
-last_updated: '2026-06-02'
-doc_revision: '2026.06'
+last_updated: '2026-11-30'
+doc_revision: '2026.11'
 ---
 # ScopeUpload
 
@@ -35,13 +35,13 @@ Command that transfers the Central-i scope buffer to the host.
 
 ## How it works
 
-Each invocation streams the complete samples (packets) currently waiting in the buffer, then frees the space they occupied so capture can continue:
+Each invocation sends a batch of complete samples (packets) from the buffer, then frees the space they occupied so capture can continue:
 
-1. The number of complete packets available is determined from the free space and packet size reported by [ScopeStatus](ScopeStatus.md). If less than one full packet is available, nothing is sent.
+1. The number of complete packets available is determined from the free space and packet size reported by [ScopeStatus](ScopeStatus.md). If there are no complete packets to upload, the reply reports zero packets.
 2. A single call transmits a bounded amount of data; if more packets are queued than fit in one transfer, repeated `ScopeUpload` calls are needed to drain them.
 3. As packets are sent, their buffer space is released, which is reflected as increasing free space in [ScopeStatus](ScopeStatus.md) (index 2).
 
-Because the scope runs in the background, a host typically calls `ScopeUpload` periodically to keep the buffer from filling. Uploading is also how a scope that has paused because the buffer is full ([ScopeStatus](ScopeStatus.md) index 3 = `2`) resumes capturing, since the upload frees the space it was waiting for.
+Upload regularly to retain older samples. A full scope normally overwrites the oldest packet. While that packet is being uploaded, a due sample can be skipped instead. Check [ScopeStatus](ScopeStatus.md) index 5 for either kind of loss.
 
 ## Examples
 

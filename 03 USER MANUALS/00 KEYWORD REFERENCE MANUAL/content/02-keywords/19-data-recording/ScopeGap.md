@@ -22,8 +22,8 @@ attributes:
   scaling: 1.0
   implemented: final
 overrides: {}
-last_updated: '2026-06-02'
-doc_revision: '2026.06'
+last_updated: '2026-11-30'
+doc_revision: '2026.11'
 ---
 # ScopeGap
 
@@ -31,7 +31,7 @@ Sets the Central-i scope sampling interval.
 
 ## Overview
 
-`ScopeGap` sets the sampling interval of the Central-i scope, controlling how frequently the signals in [ScopeParams](ScopeParams.md) are captured. A larger value samples less often, extending the time span the fixed buffer covers. It is a non-axis parameter saved to flash. The scope reads the interval live, so `ScopeGap` can be changed while the scope is running and the new rate takes effect immediately. This is the Central-i-scope counterpart of [LoggerGap](LoggerGap.md) and [RecGap](RecGap.md).
+`ScopeGap` sets the sampling interval of the Central-i scope, controlling how frequently the signals in [ScopeParams](ScopeParams.md) are captured. A larger value samples less often, extending the time span the fixed buffer covers. It is a non-axis parameter saved to flash. The scope reads the interval live, so `ScopeGap` can be changed while the scope is running and the new interval is loaded when the current countdown expires. This is the Central-i-scope counterpart of [LoggerGap](LoggerGap.md) and [RecGap](RecGap.md).
 
 ## How it works
 
@@ -41,7 +41,7 @@ $$
 \text{Sample period}\ [\text{ms}] \approx \text{ScopeGap}
 $$
 
-A value of `1` captures on every tick (about 1 kHz). Because the buffer holds a fixed number of samples, a larger `ScopeGap` trades time resolution for a longer total capture window before the buffer fills and the scope pauses (see [ScopeStatus](ScopeStatus.md)). Refer to the keyword attributes for the allowed range and default.
+A value of `1` captures on every tick (about 1 kHz). Because the buffer holds a fixed number of samples, a larger `ScopeGap` trades time resolution for a longer total capture window before the oldest sample is overwritten (see [ScopeStatus](ScopeStatus.md)). Refer to the keyword attributes for the allowed range and default.
 
 ## Examples
 

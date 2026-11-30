@@ -12,7 +12,7 @@
 
 - **触发式记录器 — `Rec*` 关键字。** 在一次采集过程中捕获固定长度、触发对齐的窗口，完成后上传。支持触发配置，部分产品支持两个独立的记录系统。这是下文详细说明的机制；其记录系统历史上称为"示波器 1 和 2"。
 - **连续记录器 — `Logger*` 关键字**（参见 [LoggerOn](LoggerOn.md)）。在后台无触发地持续运行，采样最多 40 个参数，并在运行期间通过 [LoggerUpload](LoggerUpload.md) 增量读取。
-- **Central-i 信号示波器 — `Scope*` 关键字**（参见 [ScopeOn](ScopeOn.md)，仅限 Central-i / v5）。持续流式传输最多六路信号用于实时监控，通过 [ScopeUpload](ScopeUpload.md) 增量读取；若缓冲区在被读取前填满则暂停。
+- **Central-i 信号示波器 — `Scope*` 关键字**（参见 [ScopeOn](ScopeOn.md)，仅限 Central-i / v5）。持续流式传输最多六路信号用于实时监控，通过 [ScopeUpload](ScopeUpload.md) 增量读取；缓冲区满时通常覆盖最早的未读数据包。
 
 当需要精确的、触发对齐的快照时，使用触发式记录器；当需要在开放时间段内监控信号时，使用连续记录器或 Central-i 示波器。本概述其余部分介绍触发式记录器（`Rec*`）。
 

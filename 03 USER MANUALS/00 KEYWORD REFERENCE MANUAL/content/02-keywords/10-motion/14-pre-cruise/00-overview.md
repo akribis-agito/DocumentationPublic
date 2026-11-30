@@ -2,7 +2,7 @@
 
 Pre-cruise is an optional first stage of a sine point-to-point move in which the axis travels a defined opening stretch at a higher speed before slowing to the normal cruise speed for the rest of the move.
 
-These keywords apply to the sine point-to-point motion modes added in v5: [MotionMode](../02-motion-configuration/MotionMode.md) `= 20` (sine PTP) and `= 21` (sine PTP repetitive). **The pre-cruise feature, and these keywords, are central-i v5 only.**
+These keywords apply to the sine point-to-point motion modes added in v5: [MotionMode](../02-motion-configuration/MotionMode.md) `= 20` (sine PTP) and `= 21` (sine PTP repetitive). Standalone v5 also lists the pre-cruise parameters. Only Central-i v5 runs the sine PTP modes that use them.
 
 ## What pre-cruise is for
 

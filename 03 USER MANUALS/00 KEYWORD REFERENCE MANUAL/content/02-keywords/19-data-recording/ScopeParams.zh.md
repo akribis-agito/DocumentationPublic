@@ -22,8 +22,8 @@ attributes:
   scaling: 1.0
   implemented: final
 overrides: {}
-last_updated: '2026-06-02'
-doc_revision: '2026.06'
+last_updated: '2026-11-30'
+doc_revision: '2026.11'
 language: zh-CN
 ---
 # ScopeParams
@@ -40,7 +40,7 @@ language: zh-CN
 
 启动示波器时（参见 [ScopeOn](ScopeOn.md)）才分析该列表，而非在写入元素时分析。无法解析为可捕获信号的条目——未知 CAN 码、无效轴或数组索引、或指令关键字——将被静默跳过：不向数据包贡献任何内容，也不触发错误。
 
-写入缓冲区的每个已捕获采样由一个时间戳加每个已配置信号各一个值组成；这决定了 [ScopeStatus](ScopeStatus.md)（索引 1）报告的数据包大小。选择的信号越多，每个采样越大，因此固定缓冲区在暂停前能够存储的采样数越少。示波器启动时，已配置的列表快照至 [ScopeAbout](ScopeAbout.md)，即使之后修改了选择，上位机仍可解析上传内容。
+写入缓冲区的每个已捕获采样由一个时间戳加每个已配置信号各一个值组成；这决定了 [ScopeStatus](ScopeStatus.md)（索引 1）报告的数据包大小。选择的信号越多，每个采样越大，因此固定缓冲区在覆盖最早数据包前能够存储的采样数越少。示波器启动时，已配置的列表快照至 [ScopeAbout](ScopeAbout.md)，即使之后修改了选择，上位机仍可解析上传内容。
 
 ## 示例
 

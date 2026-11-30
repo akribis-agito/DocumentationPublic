@@ -3699,13 +3699,13 @@
     {
       "path": "02-keywords/08-axis-operation/03-current-operation-mode/CurrAInTh.md",
       "keyword": "CurrAInTh",
-      "last_updated": "2026-05-29",
-      "doc_revision": "2026.06",
-      "sha256": "1570a6d6992f4a8ae42fb47e8bb8eb8eb448d227c3cd14e65cc6039bcd23f297",
+      "last_updated": "2026-11-30",
+      "doc_revision": "2026.11",
+      "sha256": "b8db330e9aaab6719c40ae025e3f2cda9175fd77b71d6896ca75a1a5c766c458",
       "variants": {
         "zh-CN": {
           "path": "02-keywords/08-axis-operation/03-current-operation-mode/CurrAInTh.zh.md",
-          "sha256": "5b39632eacbec9fda89fcb620b13868260aebff859ad6a37079e945514bd90fc"
+          "sha256": "312e25f6aef4434d8ccd58bf3e1f80d300d18e72b6e57d474cf388448527b9be"
         }
       }
     },
@@ -7352,13 +7352,13 @@
     {
       "path": "02-keywords/10-motion/14-pre-cruise/00-overview.md",
       "keyword": "00-overview",
-      "last_updated": "2026-05-30",
-      "doc_revision": "2026.06",
-      "sha256": "fc326eaf1685a52ee57dac42a0fb639790c05e2e3724fbd389d0b69ff0fa5b1d",
+      "last_updated": "2026-11-30",
+      "doc_revision": "2026.11",
+      "sha256": "38823e84f2e3c0c22cb54bd3999f9badbc1edddc6226948a306da7829ee5af13",
       "variants": {
         "zh-CN": {
           "path": "02-keywords/10-motion/14-pre-cruise/00-overview.zh.md",
-          "sha256": "e89cca8842f4e5daf78c14bc726beab8114f3c4999f4da3555a677298e28a421"
+          "sha256": "ac1f685f2b0b210181b655b6b6162f56bab48b57fb9770f9b62bcfe8d103d44a"
         }
       }
     },
@@ -9471,13 +9471,13 @@
     {
       "path": "02-keywords/17-user-program/02-program-execution/Compare.md",
       "keyword": "Compare",
-      "last_updated": "2026-05-29",
-      "doc_revision": "2026.06",
-      "sha256": "c90a84573aabed57fc7c4b8da2ced35ee68f552de0799d385a885212cf7e443e",
+      "last_updated": "2026-11-30",
+      "doc_revision": "2026.11",
+      "sha256": "0afaa1a8223443d1b3e2b8e48571986387fc2fb09932e149e0d74ed2c73cfa51",
       "variants": {
         "zh-CN": {
           "path": "02-keywords/17-user-program/02-program-execution/Compare.zh.md",
-          "sha256": "84d85dd3ce3bf5d05795fe187179706df02029ed0d962d1ea43e3964600474dd"
+          "sha256": "7df62d297204a407d9719dc9fa4f94e404de78fe793e7df155cf20085b168174"
         }
       }
     },
@@ -9497,13 +9497,13 @@
     {
       "path": "02-keywords/17-user-program/02-program-execution/Jump.md",
       "keyword": "Jump",
-      "last_updated": "2026-05-29",
-      "doc_revision": "2026.06",
-      "sha256": "4bdac571fc383d8d147a21a4ce91746767985b669275c18946217b333f0554e6",
+      "last_updated": "2026-11-30",
+      "doc_revision": "2026.11",
+      "sha256": "20755f219c9e15d2b2f355317a380bb5380727874820bcc66f2a22dbf78f1118",
       "variants": {
         "zh-CN": {
           "path": "02-keywords/17-user-program/02-program-execution/Jump.zh.md",
-          "sha256": "fcf697283d8b3e3857af3ec673242c1e810cfd151a3960262895c417e232cbf8"
+          "sha256": "4f9599fe91962012ccbb3d7bbda61614974fc3381bb47b59d77905f2cd2e68a8"
         }
       }
     },
@@ -9575,26 +9575,26 @@
     {
       "path": "02-keywords/17-user-program/02-program-execution/Print.md",
       "keyword": "Print",
-      "last_updated": "2026-06-02",
-      "doc_revision": "2026.06",
-      "sha256": "f1508a71aeb55e851466f1c91eedd7ca6ad3e1579714976abd349e1a6d850f86",
+      "last_updated": "2026-11-30",
+      "doc_revision": "2026.11",
+      "sha256": "1feb44d8f3ec73adbcc843336104f638c908cd4363cc4482c69921f364cf35cc",
       "variants": {
         "zh-CN": {
           "path": "02-keywords/17-user-program/02-program-execution/Print.zh.md",
-          "sha256": "34da132c1f7bfa0d0afe69b1866e43b031dd6c5e37565cb5622292d6c66c5650"
+          "sha256": "eca36f0b1d1847942f0fda5bd4849c509947eb386ef034011051dfb218255af1"
         }
       }
     },
     {
       "path": "02-keywords/17-user-program/02-program-execution/ProgArg.md",
       "keyword": "ProgArg",
-      "last_updated": "2026-05-29",
-      "doc_revision": "2026.06",
-      "sha256": "57597bbc6df8276153912d7e1320e1b0209202679cc0cd03541aea2c9cde65ed",
+      "last_updated": "2026-11-30",
+      "doc_revision": "2026.11",
+      "sha256": "66fb5ef9e6aeb2181f6b225e932c23bd70fc9f2629c63745a29cce3a4993d4de",
       "variants": {
         "zh-CN": {
           "path": "02-keywords/17-user-program/02-program-execution/ProgArg.zh.md",
-          "sha256": "ac65421bfd3d6471d8e3483f77ef8c4c54a307365eb60f6f705b356d783c8b98"
+          "sha256": "8909e556b596bcc60c3f9ca064783b42cddc2bc405cf4e2216ab648079d64eec"
         }
       }
     },
@@ -9640,13 +9640,13 @@
     {
       "path": "02-keywords/17-user-program/02-program-execution/ProgArgThis.md",
       "keyword": "ProgArgThis",
-      "last_updated": "2026-05-29",
-      "doc_revision": "2026.06",
-      "sha256": "1f1e8774c0c3c4c96fdfe34076497ce42e0415baf54880e24588cac45e71a7f3",
+      "last_updated": "2026-11-30",
+      "doc_revision": "2026.11",
+      "sha256": "955193417213df18a485e3e0e6746830f54145630b3633daac2e9083b8a79ce9",
       "variants": {
         "zh-CN": {
           "path": "02-keywords/17-user-program/02-program-execution/ProgArgThis.zh.md",
-          "sha256": "aab816191b42ff5174e0c25a6b1be2f34b122d573aee19e404c0a3e24116fe91"
+          "sha256": "797a942933c5787b73b56754ec4d2d31de6af00c580c85b50a9c0a4627801f21"
         }
       }
     },
@@ -9965,13 +9965,13 @@
     {
       "path": "02-keywords/17-user-program/02-program-execution/ProgFunc.md",
       "keyword": "ProgFunc",
-      "last_updated": "2026-05-29",
-      "doc_revision": "2026.06",
-      "sha256": "3384522258220fe063faaea9d25bbf13aa01231a65efac4530cacbea624459cd",
+      "last_updated": "2026-11-30",
+      "doc_revision": "2026.11",
+      "sha256": "6158234b393e55acf7f09d0ef1c5b527419dcd4fc7e3fcbbdedd767f9931dff3",
       "variants": {
         "zh-CN": {
           "path": "02-keywords/17-user-program/02-program-execution/ProgFunc.zh.md",
-          "sha256": "8b9a74fff73a428132175beb0875e0d0af468f25bb2feb15769d326e55e33274"
+          "sha256": "f17f111ec7edf5cfd43e843f86cb9c7b0d5bf360a13a730b98a629e2d9494297"
         }
       }
     },
@@ -10745,13 +10745,13 @@
     {
       "path": "02-keywords/19-data-recording/00-overview.md",
       "keyword": "00-overview",
-      "last_updated": "2026-10-10",
+      "last_updated": "2026-11-30",
       "doc_revision": "2026.11",
-      "sha256": "dbec6f8d0690ea1cd74d99008d271db54e97170e39897262844a0c1cddecae5e",
+      "sha256": "b9bb4ffbff9fa6627e2f068bed265a708995dec3a03064d11155a578739827b1",
       "variants": {
         "zh-CN": {
           "path": "02-keywords/19-data-recording/00-overview.zh.md",
-          "sha256": "ffa0d5c75029ba6ac99f6d8179840bc3fcfec1c56faf631b0162e31f82ce354a"
+          "sha256": "a4251e26f6a9d275f68451841b18cf80e72758f938872e4dfc85adffe5c0430d"
         }
       }
     },
@@ -11148,65 +11148,65 @@
     {
       "path": "02-keywords/19-data-recording/ScopeGap.md",
       "keyword": "ScopeGap",
-      "last_updated": "2026-06-02",
-      "doc_revision": "2026.06",
-      "sha256": "18eaf7480c228320dcdd8fd5e3d215176163b3b24f2433f9601ae1ce228f9aba",
+      "last_updated": "2026-11-30",
+      "doc_revision": "2026.11",
+      "sha256": "9fbccda09a8a459ffbb058ef9ecea66fb6e5944d1796d9bdad5425ff4c22a8dd",
       "variants": {
         "zh-CN": {
           "path": "02-keywords/19-data-recording/ScopeGap.zh.md",
-          "sha256": "bf84a3cbcc3f96fc1005a9c7556c438f42e12946d018aaed0a110c0a2fab8bb0"
+          "sha256": "e5246f6d0a1d2b7cc18df8146c250dce0ea325f93722c2f392e318a0dfd3ac4e"
         }
       }
     },
     {
       "path": "02-keywords/19-data-recording/ScopeOn.md",
       "keyword": "ScopeOn",
-      "last_updated": "2026-06-02",
-      "doc_revision": "2026.06",
-      "sha256": "58fc7e228be2ec19f508a7e63dffb0f4e4cbff6cfc64c92267e88ce48b603761",
+      "last_updated": "2026-11-30",
+      "doc_revision": "2026.11",
+      "sha256": "80e564b594454cf84da304d0b909b8ed4e72d9a3c3abdc9a33ce7b0387d2fb75",
       "variants": {
         "zh-CN": {
           "path": "02-keywords/19-data-recording/ScopeOn.zh.md",
-          "sha256": "7a7cba4493be42089c73240f66509924d56cb0cde5f04feb3346fa6dfa2bd40f"
+          "sha256": "fa8c7b1e48e4e353209ba89446d2354f6f0c5d18e267aaca1ca1b02977480021"
         }
       }
     },
     {
       "path": "02-keywords/19-data-recording/ScopeParams.md",
       "keyword": "ScopeParams",
-      "last_updated": "2026-06-02",
-      "doc_revision": "2026.06",
-      "sha256": "fd17e2c86c0eaac7675477bc1bdb868c8c2f19ffc9e57babea1ddaf53ff1ed9f",
+      "last_updated": "2026-11-30",
+      "doc_revision": "2026.11",
+      "sha256": "3f8f45ce1607ebda8baf94f925ac0f40be7021be64d881ce5407a5871bbc28cc",
       "variants": {
         "zh-CN": {
           "path": "02-keywords/19-data-recording/ScopeParams.zh.md",
-          "sha256": "32c4b6a99bc307e3eacc2cc4b74d17bf0bd638277b67dc45d93a2f41ee0c7f1e"
+          "sha256": "04468afe9b9258c69bd25a83ec23b8f2d9c48aa474dd0a64b1032bb9b2597ada"
         }
       }
     },
     {
       "path": "02-keywords/19-data-recording/ScopeStatus.md",
       "keyword": "ScopeStatus",
-      "last_updated": "2026-06-02",
-      "doc_revision": "2026.06",
-      "sha256": "7c7fcee0eabff39040688fa5986b89930d021450bde5bc5ea94923deb0cbb25b",
+      "last_updated": "2026-11-30",
+      "doc_revision": "2026.11",
+      "sha256": "b3ff6413d29bb01cee0c207098cd0f42f5c827d7cd3ac56d407733e2062ffa82",
       "variants": {
         "zh-CN": {
           "path": "02-keywords/19-data-recording/ScopeStatus.zh.md",
-          "sha256": "bd2c25d706753bfe5c4fd81eceb9f9b44c9f1b46b23acd22ca7c3f4efe56f25f"
+          "sha256": "e3d8c6f57a3939cb484e98aad24dd28a4e841418dc5353c3e032a55ad2039cee"
         }
       }
     },
     {
       "path": "02-keywords/19-data-recording/ScopeUpload.md",
       "keyword": "ScopeUpload",
-      "last_updated": "2026-06-02",
-      "doc_revision": "2026.06",
-      "sha256": "a7477cb3fa22d450b6e7e23ec175902a05464b0444a5c1f6b367985d18e66b56",
+      "last_updated": "2026-11-30",
+      "doc_revision": "2026.11",
+      "sha256": "6abe019068ad317c47341d87b6ab63c9fb113dbf3c71a46f6d74897f0201726e",
       "variants": {
         "zh-CN": {
           "path": "02-keywords/19-data-recording/ScopeUpload.zh.md",
-          "sha256": "d5042af809425ae993a0efafa8f2976279148259e92b23de7e5a97f12ab44609"
+          "sha256": "f95d2731f2a633665b6dd12d94f9c7129cc66597748a05ea1371b53c1b0f3a2f"
         }
       }
     },

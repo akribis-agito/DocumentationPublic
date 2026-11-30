@@ -12,7 +12,7 @@ This section groups three independent data-capture mechanisms. They share the id
 
 - **Triggered recorder — `Rec*` keywords.** Captures a fixed-length, trigger-aligned window in one pass and uploads it when complete. Supports trigger configuration and (on some products) two independent recording systems. This is the mechanism described in detail below; historically its recording systems are called "scopes 1 and 2".
 - **Continuous logger — `Logger*` keywords** (see [LoggerOn](LoggerOn.md)). Runs indefinitely in the background with no trigger, sampling up to 40 parameters, and is drained incrementally with [LoggerUpload](LoggerUpload.md) while it keeps running.
-- **Central-i signal scope — `Scope*` keywords** (see [ScopeOn](ScopeOn.md), Central-i / v5 only). Streams up to six signals continuously for live monitoring, drained incrementally with [ScopeUpload](ScopeUpload.md); pauses if the buffer fills before it is read.
+- **Central-i signal scope — `Scope*` keywords** (see [ScopeOn](ScopeOn.md), Central-i / v5 only). Streams up to six signals continuously for live monitoring, drained incrementally with [ScopeUpload](ScopeUpload.md); normally replaces the oldest unread packet when full.
 
 Use the triggered recorder when you need a precise, trigger-aligned snapshot; use the continuous logger or the Central-i scope when you want to monitor signals over an open-ended period. The rest of this overview describes the triggered recorder (`Rec*`).
 

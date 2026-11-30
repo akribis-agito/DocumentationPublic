@@ -22,8 +22,8 @@ attributes:
   scaling: 1.0
   implemented: final
 overrides: {}
-last_updated: '2026-06-02'
-doc_revision: '2026.06'
+last_updated: '2026-11-30'
+doc_revision: '2026.11'
 ---
 # ScopeOn
 
@@ -41,7 +41,7 @@ Setting `ScopeOn` from `0` to `1` prepares a fresh session in one step:
 2. The circular capture buffer is reset (free space set to full, packet identifier and lost-packets counter cleared).
 3. The configuration is snapshotted into [ScopeAbout](ScopeAbout.md) so an upload can be interpreted later.
 
-From then on, the scope evaluates one sample every [ScopeGap](ScopeGap.md) tick in the background and appends it to the buffer. If the buffer fills before the data is read out, the scope **pauses** — [ScopeStatus](ScopeStatus.md) index 3 reads `2` (paused because full) and the lost-sample counter advances — and it resumes automatically once [ScopeUpload](ScopeUpload.md) frees space. Setting `ScopeOn` back to `0` stops sampling immediately; data already buffered remains available for upload.
+From then on, the scope evaluates one sample every [ScopeGap](ScopeGap.md) tick in the background and appends it to the buffer. When the buffer fills, the next sample replaces the oldest packet. If [ScopeUpload](ScopeUpload.md) is reading that packet, the drive skips the incoming sample and reports state 2 for that sampling opportunity. Both cases increment `ScopeStatus[5]`. Setting `ScopeOn` back to `0` stops sampling immediately; data already buffered remains available for upload.
 
 The scope is one of three independent capture mechanisms: the trigger-aligned recording scope (`Rec*` keywords) captures a fixed-length window in one pass; the continuous logger ([LoggerOn](LoggerOn.md)) runs indefinitely with up to 40 parameters; and this Central-i scope streams up to six signals for live monitoring.
 

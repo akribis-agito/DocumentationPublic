@@ -22,8 +22,8 @@ attributes:
   scaling: 1.0
   implemented: final
 overrides: {}
-last_updated: '2026-05-29'
-doc_revision: '2026.06'
+last_updated: '2026-11-30'
+doc_revision: '2026.11'
 language: zh-CN
 ---
 # CurrAInTh
@@ -63,7 +63,7 @@ ACurrAInTh=0         ; disable this condition
 - **触发后** —— `CurrAInTh` 和 [CurrPosThDir](CurrPosThDir.md) 均被清零为 `0`，以防止重复触发。
 - **符号敏感性** —— 正阈值在 `value > threshold` 时触发；负阈值在 `value < threshold` 时触发。
 - **电机失能** —— 阈值引擎不运行。
-- **保存** —— 可保存至闪存。
+- **上电** —— 此阈值的初始值为 0。若需通过该输入自动切换模式，请在上电后重新设置。
 
 ## 另请参阅
 

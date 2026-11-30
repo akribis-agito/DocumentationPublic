@@ -22,8 +22,8 @@ attributes:
   scaling: 1.0
   implemented: final
 overrides: {}
-last_updated: '2026-06-02'
-doc_revision: '2026.06'
+last_updated: '2026-11-30'
+doc_revision: '2026.11'
 ---
 # ScopeParams
 
@@ -39,7 +39,7 @@ The array is 1-indexed: `ScopeParams[1]` is the first captured signal, up to `Sc
 
 The list is analyzed when the scope is started (see [ScopeOn](ScopeOn.md)), not when an element is written. An entry that does not resolve to a capturable signal — an unknown CAN code, an invalid axis or array index, or a command keyword — is silently skipped: it contributes nothing to the packet and raises no error.
 
-Each captured sample written to the buffer consists of a time stamp followed by one value per configured signal; this determines the packet size reported by [ScopeStatus](ScopeStatus.md) (index 1). Selecting more signals makes each sample larger and therefore reduces the number of samples the fixed buffer can hold before it pauses. The configured list is snapshotted into [ScopeAbout](ScopeAbout.md) when the scope starts, so a host can interpret an upload even if the selection is later changed.
+Each captured sample written to the buffer consists of a time stamp followed by one value per configured signal; this determines the packet size reported by [ScopeStatus](ScopeStatus.md) (index 1). Selecting more signals makes each sample larger and therefore reduces the number of samples the fixed buffer can hold before the oldest packet is overwritten. The configured list is snapshotted into [ScopeAbout](ScopeAbout.md) when the scope starts, so a host can interpret an upload even if the selection is later changed.
 
 ## Examples
 

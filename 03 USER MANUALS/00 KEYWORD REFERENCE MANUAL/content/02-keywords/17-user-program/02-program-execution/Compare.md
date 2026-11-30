@@ -22,8 +22,8 @@ attributes:
   scaling: 1.0
   implemented: partial
 overrides: {}
-last_updated: '2026-05-29'
-doc_revision: '2026.06'
+last_updated: '2026-11-30'
+doc_revision: '2026.11'
 ---
 # Compare
 
@@ -39,7 +39,7 @@ Throughout this page, `pop1` is the value popped first (the top of the stack) an
 
 ## How it works
 
-The index selects both the comparison and the operand data type. On v4 (standalone and Central-i) the eight comparisons are available for **32-bit integer** operands only — operation index `2`–`9`. On Central-i v5 the same eight comparisons are also provided for **32-bit float** (`10`–`17`), **64-bit integer** (`18`–`25`) and **64-bit double-precision float** (`26`–`33`), so the operation index ranges from `2` to `33`. The numbering starts at 2 for compatibility with the operation numbering used by related keywords; using a float/long/double index on a v4 controller is rejected as an out-of-range operation.
+The index selects both the comparison and the operand data type. On v4 (standalone and Central-i) the eight comparisons are available for **32-bit integer** operands only — operation index `2`–`9`. On standalone and Central-i v5 the same eight comparisons are also provided for **32-bit float** (`10`–`17`), **64-bit integer** (`18`–`25`) and **64-bit double-precision float** (`26`–`33`), so the operation index ranges from `2` to `33`. The numbering starts at 2 for compatibility with the operation numbering used by related keywords; using a float/long/double index on a v4 controller is rejected as an out-of-range operation.
 
 | Operation | 32-bit integer | float | 64-bit integer | double | True if |
 | --------- | -------------- | ----- | -------------- | ------ | ------- |

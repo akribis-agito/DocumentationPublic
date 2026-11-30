@@ -22,8 +22,8 @@ attributes:
   scaling: 1.0
   implemented: final
 overrides: {}
-last_updated: '2026-06-02'
-doc_revision: '2026.06'
+last_updated: '2026-11-30'
+doc_revision: '2026.11'
 language: zh-CN
 ---
 # ScopeOn
@@ -42,7 +42,7 @@ language: zh-CN
 2. 循环捕获缓冲区复位（空闲空间设为全满，数据包标识符和丢包计数器清零）。
 3. 配置快照至 [ScopeAbout](ScopeAbout.md)，以便后续上传时能够解析数据。
 
-此后，示波器在后台每隔 [ScopeGap](ScopeGap.md) 个节拍评估一次采样并追加至缓冲区。若缓冲区在数据读出前已满，示波器将**暂停**——[ScopeStatus](ScopeStatus.md) 索引 3 读取为 `2`（因缓冲区满而暂停），丢包计数器递增——并在 [ScopeUpload](ScopeUpload.md) 释放空间后自动恢复。将 `ScopeOn` 设回 `0` 立即停止采样；已缓冲的数据仍可上传。
+此后，示波器在后台每隔 [ScopeGap](ScopeGap.md) 个节拍评估一次采样并追加至缓冲区。缓冲区满时，新采样覆盖最早的数据包。若 [ScopeUpload](ScopeUpload.md) 正在读取该包，驱动器跳过这次新采样，运行状态变为 2。两种情况下 `ScopeStatus[5]` 都加 1。将 `ScopeOn` 设回 `0` 立即停止采样；已缓冲的数据仍可上传。
 
 示波器是三种独立捕获机制之一：触发对齐记录示波器（`Rec*` 关键字）一次性捕获固定长度窗口；连续记录器（[LoggerOn](LoggerOn.md)）可无限期运行，最多支持 40 个参数；而此 Central-i 示波器最多流式传输六路信号用于实时监控。
 

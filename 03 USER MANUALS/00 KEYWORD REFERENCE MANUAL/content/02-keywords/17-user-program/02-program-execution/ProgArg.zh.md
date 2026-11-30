@@ -24,8 +24,8 @@ attributes:
 overrides:
   ci-master:
     array_size: 13
-last_updated: '2026-05-29'
-doc_revision: '2026.06'
+last_updated: '2026-11-30'
+doc_revision: '2026.11'
 language: zh-CN
 ---
 # ProgArg
@@ -38,7 +38,7 @@ language: zh-CN
 
 ## 工作原理
 
-`ProgArg[thread], position` 针对指定线程的当前调用栈帧进行解析，并返回给定实参位置处的值，编号规则与 [ProgArgThis](ProgArgThis.md) 相同：位置 `1` 是调用前最后一个通过 [ProgPushArg](ProgPushArg.md) 压入的值，位置 `2` 是其前一个，依此类推。有效位置范围为 `0`–`20`（Central-i v5 为 `0`–`26`），覆盖函数的参数与局部变量空间；位置 `1` 是第一个（最后压入的）参数，而位置 `0` 指向帧引用/返回槽，而非用户提供的参数。
+`ProgArg[thread], position` 针对指定线程的当前调用栈帧进行解析，并返回给定实参位置处的值，编号规则与 [ProgArgThis](ProgArgThis.md) 相同：位置 `1` 是调用前最后一个通过 [ProgPushArg](ProgPushArg.md) 压入的值，位置 `2` 是其前一个，依此类推。有效位置范围在 v4 中为 `0`–`20`，在独立式和 Central-i v5 控制器上为 `0`–`26`，覆盖函数的参数与局部变量空间；位置 `1` 是第一个（最后压入的）参数，而位置 `0` 指向帧引用/返回槽，而非用户提供的参数。
 
 由于读取的是所选线程的*当前*帧，返回值反映该线程在查询时刻正在执行的函数。若请求的位置超出线程当前帧范围，将引发"调用栈中无操作数"错误。
 

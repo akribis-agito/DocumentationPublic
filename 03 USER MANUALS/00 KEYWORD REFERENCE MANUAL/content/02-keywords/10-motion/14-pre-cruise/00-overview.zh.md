@@ -2,7 +2,7 @@
 
 预巡航是正弦点到点运动的可选初始阶段，在此阶段轴以较高速度行驶一段开始行程，然后降至正常巡航速度完成运动的其余部分。
 
-这些关键字适用于 v5 新增的正弦点到点运动模式：[MotionMode](../02-motion-configuration/MotionMode.md) `= 20`（正弦 PTP）和 `= 21`（正弦 PTP 重复）。**预巡航功能及这些关键字仅适用于 central-i v5。**
+这些关键字适用于 v5 新增的正弦点到点运动模式：[MotionMode](../02-motion-configuration/MotionMode.md) `= 20`（正弦 PTP）和 `= 21`（正弦 PTP 重复）。独立式 v5 控制器也列出预巡航参数。只有 Central-i v5 运行使用这些参数的正弦 PTP 模式。
 
 ## 预巡航的用途
 

@@ -22,8 +22,8 @@ attributes:
   scaling: 1.0
   implemented: final
 overrides: {}
-last_updated: '2026-06-02'
-doc_revision: '2026.06'
+last_updated: '2026-11-30'
+doc_revision: '2026.11'
 language: zh-CN
 ---
 # ScopeUpload
@@ -36,13 +36,13 @@ language: zh-CN
 
 ## 工作原理
 
-每次调用将流式传输缓冲区中当前等待的所有完整采样（数据包），并释放其占用的空间以便捕获继续：
+每次调用从缓冲区发送一批完整采样（数据包），并释放其占用的空间以便捕获继续：
 
-1. 根据 [ScopeStatus](ScopeStatus.md) 报告的空闲空间和数据包大小，确定可用的完整数据包数量。若不足一个完整数据包，则不发送任何内容。
+1. 根据 [ScopeStatus](ScopeStatus.md) 报告的空闲空间和数据包大小，确定可用的完整数据包数量。若没有可上传的完整数据包，应答中的包数为 0。
 2. 单次调用传输有限量的数据；若排队的数据包超过单次传输容量，则需多次调用 `ScopeUpload` 才能完全清空。
 3. 数据包发送后，其缓冲空间随即释放，体现为 [ScopeStatus](ScopeStatus.md)（索引 2）中空闲空间的增加。
 
-由于示波器在后台运行，上位机通常定期调用 `ScopeUpload` 以防止缓冲区填满。上传也是使因缓冲区满而暂停（[ScopeStatus](ScopeStatus.md) 索引 3 = `2`）的示波器恢复捕获的方式，因为上传释放了示波器等待的空间。
+为保留较早的采样，请定期上传。缓冲区满时通常覆盖最早的数据包。如果该包正在上传，驱动器会跳过新采样。两种情况都会使 [ScopeStatus](ScopeStatus.md) 的索引 5 递增。
 
 ## 示例
 

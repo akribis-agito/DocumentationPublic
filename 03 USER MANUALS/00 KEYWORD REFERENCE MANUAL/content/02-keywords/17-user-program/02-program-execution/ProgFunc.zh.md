@@ -1,7 +1,7 @@
 ---
 summary: 标记用户程序函数起始位置的标签关键字。
-last_updated: '2026-05-29'
-doc_revision: '2026.06'
+last_updated: '2026-11-30'
+doc_revision: '2026.11'
 language: zh-CN
 ---
 # ProgFunc
@@ -16,7 +16,7 @@ language: zh-CN
 
 `ProgFunc[]` 是标记程序位置的标签，而非一条可执行指令——它记录函数的起始位置，以便 [ProgFuncCall](ProgFuncCall.md) 可通过索引跳转至此。函数索引是两者之间的纽带：`AProgFuncCall,3` 始终跳转到 `AProgFunc[3]`。
 
-函数可接收输入参数并返回输出值。调用前使用 [ProgPushArg](ProgPushArg.md) 将参数暂存于调用线程的调用栈上，在函数内部使用 [ProgArgThis](ProgArgThis.md) 读取参数，输出值由 [Return](Return.md) 放回数值栈。一个函数的输入参数、输出参数与局部变量之和有限制（Central-i v5 最多 26 个条目，v4 最多 20 个）；详见 [ProgArgThis](ProgArgThis.md)。
+函数可接收输入参数并返回输出值。调用前使用 [ProgPushArg](ProgPushArg.md) 将参数暂存于调用线程的调用栈上，在函数内部使用 [ProgArgThis](ProgArgThis.md) 读取参数，输出值由 [Return](Return.md) 放回数值栈。一个函数的输入参数、输出参数与局部变量之和有限制（独立式和 Central-i v5 控制器最多 26 个条目，v4 最多 20 个）；详见 [ProgArgThis](ProgArgThis.md)。
 
 由于标签仅标记位置，若前置代码线性执行到达标签处，执行将*直接穿入*函数体。请在第一个 `ProgFunc[]` 标签之前放置 [ProgHalt](ProgHalt.md)（或无限循环），避免主程序运行进入函数——否则将在调用栈为空时遇到 [Return](Return.md) 并引发错误。
 

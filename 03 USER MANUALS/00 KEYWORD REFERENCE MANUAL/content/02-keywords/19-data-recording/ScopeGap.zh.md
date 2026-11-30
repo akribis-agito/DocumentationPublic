@@ -22,8 +22,8 @@ attributes:
   scaling: 1.0
   implemented: final
 overrides: {}
-last_updated: '2026-06-02'
-doc_revision: '2026.06'
+last_updated: '2026-11-30'
+doc_revision: '2026.11'
 language: zh-CN
 ---
 # ScopeGap
@@ -32,7 +32,7 @@ language: zh-CN
 
 ## 概述
 
-`ScopeGap` 设置 Central-i 示波器的采样间隔，控制 [ScopeParams](ScopeParams.md) 中信号的捕获频率。较大的值采样频率较低，从而在固定缓冲区内覆盖更长的时间跨度。该参数为非轴参数，保存至闪存。示波器实时读取该间隔，因此 `ScopeGap` 可在示波器运行期间修改，新速率立即生效。它是 [LoggerGap](LoggerGap.md) 和 [RecGap](RecGap.md) 在 Central-i 示波器中的对应项。
+`ScopeGap` 设置 Central-i 示波器的采样间隔，控制 [ScopeParams](ScopeParams.md) 中信号的捕获频率。较大的值采样频率较低，从而在固定缓冲区内覆盖更长的时间跨度。该参数为非轴参数，保存至闪存。示波器实时读取该间隔，因此 `ScopeGap` 可在示波器运行期间修改，当前倒计时结束后使用新间隔。它是 [LoggerGap](LoggerGap.md) 和 [RecGap](RecGap.md) 在 Central-i 示波器中的对应项。
 
 ## 工作原理
 
@@ -42,7 +42,7 @@ $$
 \text{采样周期}\ [\text{ms}] \approx \text{ScopeGap}
 $$
 
-值为 `1` 时，每个节拍捕获一次（约 1 kHz）。由于缓冲区存储固定数量的采样，较大的 `ScopeGap` 以牺牲时间分辨率换取更长的总捕获窗口，在缓冲区填满且示波器暂停前（参见 [ScopeStatus](ScopeStatus.md)）。允许范围和默认值请参阅关键字属性。
+值为 `1` 时，每个节拍捕获一次（约 1 kHz）。由于缓冲区存储固定数量的采样，较大的 `ScopeGap` 会降低时间分辨率，但会延长最早采样被覆盖前的时间（参见 [ScopeStatus](ScopeStatus.md)）。允许范围和默认值请参阅关键字属性。
 
 ## 示例
 
