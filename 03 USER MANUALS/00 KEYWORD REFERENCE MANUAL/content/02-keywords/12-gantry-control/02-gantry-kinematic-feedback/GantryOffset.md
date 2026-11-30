@@ -27,7 +27,7 @@ overrides:
     range:
     - -2251799813685248
     - 2251799813685247
-last_updated: '2026-11-24'
+last_updated: '2026-11-23'
 doc_revision: '2026.11'
 ---
 # GantryOffset

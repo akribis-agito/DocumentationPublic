@@ -1,8 +1,6 @@
 ---
 keyword: GantryMode
 summary: Selects the coordinate and yaw-reference behavior for a gantry pair.
-last_updated: '2026-11-24'
-doc_revision: '2026.11'
 can_code: 916
 availability:
 - controller
@@ -24,6 +22,8 @@ attributes:
   scaling: 1.0
   implemented: final
 overrides: {}
+last_updated: '2026-11-23'
+doc_revision: '2026.11'
 ---
 # GantryMode
 

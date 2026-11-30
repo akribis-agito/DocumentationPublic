@@ -1,6 +1,6 @@
 ---
 summary: Offset added to the raw absolute encoder reading.
-last_updated: '2026-11-24'
+last_updated: '2026-11-23'
 doc_revision: '2026.11'
 ---
 # EncAbsOff/AuxEncAbsOff

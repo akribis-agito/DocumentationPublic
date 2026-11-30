@@ -24,7 +24,7 @@ overrides:
   agm800-ec:
     units: scaling
     scaling: 1.024
-last_updated: '2026-11-01'
+last_updated: '2026-11-30'
 doc_revision: '2026.11'
 ---
 # FricVBandPos

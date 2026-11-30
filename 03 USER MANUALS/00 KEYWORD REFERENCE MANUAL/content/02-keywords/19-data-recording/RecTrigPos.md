@@ -48,8 +48,8 @@ overrides:
     array_size: 2
   agd101-ec-17a:
     array_size: 2
-last_updated: '2026-06-02'
-doc_revision: '2026.06'
+last_updated: '2026-11-23'
+doc_revision: '2026.11'
 ---
 # RecTrigPos
 

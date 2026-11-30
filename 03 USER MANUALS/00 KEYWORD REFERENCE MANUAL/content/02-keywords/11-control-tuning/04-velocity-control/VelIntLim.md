@@ -1,8 +1,6 @@
 ---
 keyword: VelIntLim
 summary: Limits the velocity controller’s integral current contribution for each gain-schedule set.
-last_updated: '2026-11-24'
-doc_revision: '2026.11'
 can_code: 915
 availability:
 - controller
@@ -24,6 +22,8 @@ attributes:
   scaling: 1.0
   implemented: final
 overrides: {}
+last_updated: '2026-11-23'
+doc_revision: '2026.11'
 ---
 # VelIntLim
 

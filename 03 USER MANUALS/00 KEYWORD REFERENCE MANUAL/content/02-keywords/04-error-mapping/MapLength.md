@@ -26,7 +26,7 @@ overrides:
     - 1
     - 3000
 summary: Number of correction points along each error-mapping dimension.
-last_updated: '2026-10-17'
+last_updated: '2026-11-20'
 doc_revision: '2026.11'
 ---
 # MapLength

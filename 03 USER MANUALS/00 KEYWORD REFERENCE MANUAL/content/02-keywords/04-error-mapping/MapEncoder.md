@@ -20,7 +20,7 @@ attributes:
   implemented: final
 overrides: {}
 summary: Selects which axis encoder drives each error-mapping dimension.
-last_updated: '2026-11-24'
+last_updated: '2026-11-23'
 doc_revision: '2026.11'
 ---
 # MapEncoder

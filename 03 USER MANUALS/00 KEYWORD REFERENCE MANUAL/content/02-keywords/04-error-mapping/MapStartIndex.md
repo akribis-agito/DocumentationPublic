@@ -26,7 +26,7 @@ overrides:
     - 1
     - 5000
 summary: MapTable index where the active error-mapping data begins.
-last_updated: '2026-10-17'
+last_updated: '2026-11-20'
 doc_revision: '2026.11'
 ---
 # MapStartIndex

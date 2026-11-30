@@ -1,8 +1,6 @@
 ---
 keyword: BeginSkipProt
 summary: Selects Orbit FR software position-limit handling for supported Begin moves.
-last_updated: '2026-11-24'
-doc_revision: '2026.11'
 can_code: 917
 availability:
 - ci-master
@@ -25,6 +23,8 @@ attributes:
   scaling: 1.0
   implemented: final
 overrides: {}
+last_updated: '2026-11-23'
+doc_revision: '2026.11'
 ---
 # BeginSkipProt
 

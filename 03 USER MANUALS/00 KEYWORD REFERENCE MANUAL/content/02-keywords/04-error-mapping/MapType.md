@@ -22,7 +22,7 @@ attributes:
   implemented: final
 overrides: {}
 summary: Selects the error-mapping dimension (off, 1D, 2D, or 3D).
-last_updated: '2026-10-10'
+last_updated: '2026-11-21'
 doc_revision: '2026.11'
 ---
 # MapType

@@ -1,7 +1,5 @@
 ---
 summary: Reports the latest position-lock capture in the coordinate system before error mapping.
-last_updated: '2026-11-23'
-doc_revision: '2026.11'
 keyword: LockValBefMap
 can_code: 957
 availability:
@@ -29,6 +27,8 @@ overrides:
     range:
     - -2251799813685248
     - 2251799813685247
+last_updated: '2026-11-23'
+doc_revision: '2026.11'
 ---
 # LockValBefMap
 

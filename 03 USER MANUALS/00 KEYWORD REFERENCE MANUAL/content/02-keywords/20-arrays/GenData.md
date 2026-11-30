@@ -50,7 +50,7 @@ overrides:
     array_size: 1001
   agd101-ec-17a:
     array_size: 1001
-last_updated: '2026-11-24'
+last_updated: '2026-11-23'
 doc_revision: '2026.11'
 ---
 # GenData
