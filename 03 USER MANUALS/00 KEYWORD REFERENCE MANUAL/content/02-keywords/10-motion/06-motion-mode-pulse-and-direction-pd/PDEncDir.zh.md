@@ -22,7 +22,7 @@ attributes:
   scaling: 1.0
   implemented: final
 overrides: {}
-last_updated: '2026-11-24'
+last_updated: '2026-11-30'
 doc_revision: '2026.11'
 language: zh-CN
 ---
@@ -34,7 +34,7 @@ language: zh-CN
 
 `PDEncDir` 反转 [PDPos](PDPos.md) 累积的符号，即翻转给定方向信号下计数器的运动方向。它无需重新接线即可反转脉冲方向解码的感知方向，且与 [PDFact](PDFact.md) / [PDFactDen](PDFactDen.md) 设置的幅值缩放相互独立。它与反馈方向关键字 [EncDir](../../03-encoder/01-general-settings/EncDir-AuxEncDir.md) 类似，但作用于 P/D *输入*而非编码器反馈。
 
-> **适用范围：** `PDEncDir` 在 **v5（独立式和 central-i）** 上实现。在 v4 上为保留/未实现——参见下方*版本间变更*。
+> **适用范围**　v5 独立驱动器使用此设置控制本机 P/D 输入的位置计数方向。Central-i 主站也列出此关键字，但它不能反转远端编码器输入的计数方向。
 
 ## 工作原理
 
@@ -56,9 +56,9 @@ APDEncDir=1          ; inverted accumulation direction
 
 ## 版本间变更
 
-`PDEncDir` 适用于 **v5（独立式和 central-i）**。在 v4 上该关键字为保留（未实现）。在 v5 上，它是一个读/写闪存参数，范围为 0–1，应用上述符号。
+v4 固件中该关键字为保留项。
 
-自 FPGA v5.5.0-rc3 起，所有产品对 P/D 输入的计数方向一致：方向低电平时递增。在此之前，AGD155-AF、AGD155-EC、AGD200 和 AGD301（以及设置为 P/D 的 Central-i 编码器）在方向高电平时递增，只有 AGD101 在方向低电平时递增。如果您曾在这些产品上设置 `PDEncDir = 1` 或调换方向线来补偿，请在升级后撤销。
+自 FPGA v5.5.0-rc3 起，所有产品对 P/D 输入的计数方向一致：方向低电平时递增。在此之前，AGD155-AF、AGD155-EC、AGD200 和 AGD301（以及设置为 P/D 的 Central-i 编码器）在方向高电平时递增，只有 AGD101 在方向低电平时递增。如果您曾在独立驱动器上设置 `PDEncDir = 1` 或调换方向线来补偿，请在升级后撤销。
 
 ## 另请参阅
 

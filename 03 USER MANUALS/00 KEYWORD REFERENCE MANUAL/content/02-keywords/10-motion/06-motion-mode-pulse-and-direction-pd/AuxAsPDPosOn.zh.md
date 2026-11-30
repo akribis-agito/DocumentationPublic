@@ -22,8 +22,8 @@ attributes:
   scaling: 1.0
   implemented: final
 overrides: {}
-last_updated: '2026-05-29'
-doc_revision: '2026.06'
+last_updated: '2026-11-30'
+doc_revision: '2026.11'
 language: zh-CN
 ---
 # AuxAsPDPosOn
@@ -36,7 +36,7 @@ language: zh-CN
 
 这是一个控制器级（非轴）设置，保存至闪存，取值为 0 或 1（默认 0）。在电机使能或运动中时不能更改。支持具有 P/D 输入的多轴单元。
 
-> 仅适用于 v5（Central-i）。
+> 此功能适用于配有本机 P/D 输入的多轴 v5 独立驱动器。Central-i 主站也列出此关键字，但它不能切换远端的辅助反馈来源。
 
 ## 工作原理
 

@@ -22,8 +22,8 @@ attributes:
   scaling: 1.0
   implemented: final
 overrides: {}
-last_updated: '2026-05-29'
-doc_revision: '2026.06'
+last_updated: '2026-11-30'
+doc_revision: '2026.11'
 ---
 # AuxAsPDPosOn
 
@@ -35,7 +35,7 @@ Routes the pulse-and-direction inputs into the auxiliary encoder feedback (dual-
 
 It is a single, controller-wide (non-axis) setting saved to flash, valued 0 or 1 (default 0). It cannot be changed while a motor is on or in motion. It is supported on multi-axis units with P/D inputs.
 
-> Available from v5 (Central-i) only.
+> This routing is available on multi-axis v5 standalone drives with local P/D inputs. Central-i masters also list the keyword, but changing it there does not switch the remote auxiliary feedback source.
 
 ## How it works
 

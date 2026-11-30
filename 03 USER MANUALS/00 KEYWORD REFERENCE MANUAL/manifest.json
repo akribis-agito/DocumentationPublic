@@ -5599,37 +5599,37 @@
       "keyword": "00-overview",
       "last_updated": "2026-10-19",
       "doc_revision": "2026.11",
-      "sha256": "71619f1e0cfe27a6979b916e87d1c2db947d84001a4b9c90e40cb8913c4b62ea",
+      "sha256": "44a4e5c9ec74efb3a2ab116af8390317876de8af08b89517a86c5564e0aeb4ca",
       "variants": {
         "zh-CN": {
           "path": "02-keywords/10-motion/06-motion-mode-pulse-and-direction-pd/00-overview.zh.md",
-          "sha256": "a00c9fa80b315abb8c72e93929be4a018d9d795d995dbd93dfbea719d9d4d6c7"
+          "sha256": "cafaa3a1938f6544d19e2e44f61041b8f434b2c7d35962b9a55109ad2ea8d2a9"
         }
       }
     },
     {
       "path": "02-keywords/10-motion/06-motion-mode-pulse-and-direction-pd/AuxAsPDPosOn.md",
       "keyword": "AuxAsPDPosOn",
-      "last_updated": "2026-05-29",
-      "doc_revision": "2026.06",
-      "sha256": "a23797fadee7e20db7f039a257523da5544cb1b36d55c78719754607b0c846b9",
+      "last_updated": "2026-11-30",
+      "doc_revision": "2026.11",
+      "sha256": "7ec32d7a4d2365d6073ac0e47d6e54962e7ed3aa314370780d0c7cd5553539f8",
       "variants": {
         "zh-CN": {
           "path": "02-keywords/10-motion/06-motion-mode-pulse-and-direction-pd/AuxAsPDPosOn.zh.md",
-          "sha256": "6d21ee7b88693d99a4c19f75066f5a52738c38109c3c940f8fe42f979a4d9074"
+          "sha256": "d15e306669c687f6828a9bdd10b37807d08bbcfb3d0442038dea9c8567b3b6ef"
         }
       }
     },
     {
       "path": "02-keywords/10-motion/06-motion-mode-pulse-and-direction-pd/PDEncDir.md",
       "keyword": "PDEncDir",
-      "last_updated": "2026-11-01",
+      "last_updated": "2026-11-30",
       "doc_revision": "2026.11",
-      "sha256": "adf4412dedb279d2cfce4b4c87a70df8dc58c763dd901dd20615dd917a2d2627",
+      "sha256": "095c41003a8f21c579db34572ffc0eaa4227d9235c06b49d14b17d784dc92a94",
       "variants": {
         "zh-CN": {
           "path": "02-keywords/10-motion/06-motion-mode-pulse-and-direction-pd/PDEncDir.zh.md",
-          "sha256": "c1a73d10da9a9caeb9a1168694f07b22fcb82552dd6aa574a44bfbbcb43d97b7"
+          "sha256": "43aa0240f26487ac02a2c5e9c11738e4946031c805e149bc018ae5818cab43f7"
         }
       }
     },
@@ -5662,26 +5662,26 @@
     {
       "path": "02-keywords/10-motion/06-motion-mode-pulse-and-direction-pd/PDFact.md",
       "keyword": "PDFact",
-      "last_updated": "2026-06-02",
-      "doc_revision": "2026.06",
-      "sha256": "5acc5a791b0b643763f575bd95465e2df1a42003f66f31b46ae090a290b77e8d",
+      "last_updated": "2026-11-30",
+      "doc_revision": "2026.11",
+      "sha256": "cc6470c4337e930ba22fef7d085876d573e111e3e206466a58dedf072b21dfd5",
       "variants": {
         "zh-CN": {
           "path": "02-keywords/10-motion/06-motion-mode-pulse-and-direction-pd/PDFact.zh.md",
-          "sha256": "0aae1546e7ff882c583894b3cef1beee00427d2fdeb3203e279abf3c727a6299"
+          "sha256": "fbcd36a8b773de5c7d1711afad55735e6c20d8f6aba90d5345031b73cd7ef909"
         }
       }
     },
     {
       "path": "02-keywords/10-motion/06-motion-mode-pulse-and-direction-pd/PDFactDen.md",
       "keyword": "PDFactDen",
-      "last_updated": "2026-06-02",
-      "doc_revision": "2026.06",
-      "sha256": "e64b0d2476799e94ee70e96474bb419cf0b2e88730b6f736b35165b33f229723",
+      "last_updated": "2026-11-30",
+      "doc_revision": "2026.11",
+      "sha256": "c9b0602bfdc2296fe08697ba8ca5e82d688489c6d7690aecd9157243f1e23423",
       "variants": {
         "zh-CN": {
           "path": "02-keywords/10-motion/06-motion-mode-pulse-and-direction-pd/PDFactDen.zh.md",
-          "sha256": "fbf66882dd15b4d909d04c08707b488661473274547b1d2850005b51118469fa"
+          "sha256": "7fd151f99699150ac578383199c75bb37bc12c8ca646844e23de715bc7432e2e"
         }
       }
     },

@@ -22,8 +22,8 @@ attributes:
   scaling: 1.0
   implemented: final
 overrides: {}
-last_updated: '2026-06-02'
-doc_revision: '2026.06'
+last_updated: '2026-11-30'
+doc_revision: '2026.11'
 language: zh-CN
 ---
 # PDFactDen
@@ -42,7 +42,7 @@ language: zh-CN
 PDPos increment = (pulses this cycle) × PDFact / PDFactDen
 ```
 
-在 Central-i v5 上，当 [PDEncDir](PDEncDir.md) 为 1 时，累积增量将被取反；在其他版本上，`PDEncDir` 未实现，无任何效果。
+在使用本机 P/D 输入的 v5 独立驱动器上，[PDEncDir](PDEncDir.zh.md) 为 1 时，`PDPos` 减去缩放后的增量；为 0 时则加上该增量。此设置不改变 `PDVel` 的符号。
 
 最小值为 `1`（比例在 0 时未定义），最大值为 16,777,215。由于每个周期的除法余数会被保留，即使 `PDFact/PDFactDen` 为非整数比例，累积至 `PDPos` 的结果也是精确的，不会产生漂移——详见 [PDFact](PDFact.md)。
 
@@ -58,4 +58,4 @@ APDFactDen          ; read the current denominator
 
 - [PDFact](PDFact.md) — 缩放系数的分子（以及精确余数机制）
 - [PDPos](PDPos.md) — 缩放结果累积至的计数器
-- [PDEncDir](PDEncDir.md) — 累积方向反转（仅限 Central-i v5）
+- [PDEncDir](PDEncDir.zh.md) — 本机 P/D 输入的位置计数方向

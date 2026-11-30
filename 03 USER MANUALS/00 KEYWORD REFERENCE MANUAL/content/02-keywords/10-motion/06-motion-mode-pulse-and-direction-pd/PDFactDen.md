@@ -22,8 +22,8 @@ attributes:
   scaling: 1.0
   implemented: final
 overrides: {}
-last_updated: '2026-06-02'
-doc_revision: '2026.06'
+last_updated: '2026-11-30'
+doc_revision: '2026.11'
 ---
 # PDFactDen
 
@@ -41,7 +41,7 @@ Each controller cycle the increment added to [PDPos](PDPos.md) is:
 PDPos increment = (pulses this cycle) × PDFact / PDFactDen
 ```
 
-On Central-i v5 the accumulated increment is then negated when [PDEncDir](PDEncDir.md) is 1; on other versions `PDEncDir` is not implemented and has no effect.
+On v5 standalone drives using their local P/D input, [PDEncDir](PDEncDir.md) selects whether `PDPos` adds the scaled increment (0) or subtracts it (1). Changing this setting leaves the sign of `PDVel` unchanged.
 
 The minimum value is `1` (the ratio is undefined at 0), and the maximum is 16,777,215. Because the per-cycle remainder of the division is carried forward, even a non-integer `PDFact/PDFactDen` ratio accumulates into `PDPos` exactly, without drift — see [PDFact](PDFact.md).
 
@@ -57,4 +57,4 @@ APDFactDen          ; read the current denominator
 
 - [PDFact](PDFact.md) — numerator of the scaling factor (and the exact-remainder mechanism)
 - [PDPos](PDPos.md) — counter the scaling is accumulated into
-- [PDEncDir](PDEncDir.md) — accumulation direction inversion (Central-i v5 only)
+- [PDEncDir](PDEncDir.md) — position count direction for the local P/D input

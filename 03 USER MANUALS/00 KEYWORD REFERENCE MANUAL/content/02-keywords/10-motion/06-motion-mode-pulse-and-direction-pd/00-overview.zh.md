@@ -1,6 +1,6 @@
 # 运动模式 - 脉冲方向（PD）
 
-本节内容涵盖直接 PD 运动（[MotionMode](../../../02-keywords/10-motion/02-motion-configuration/MotionMode.md) = 3）和间接 PD 运动（[MotionMode](../../../02-keywords/10-motion/02-motion-configuration/MotionMode.md) = 4）。本节所有关键字仅在这两种运动模式下适用。
+本节内容涵盖直接 PD 运动（[MotionMode](../../../02-keywords/10-motion/02-motion-configuration/MotionMode.md) = 3）和间接 PD 运动（[MotionMode](../../../02-keywords/10-motion/02-motion-configuration/MotionMode.md) = 4）。支持此功能的多轴独立驱动器也可使用本机 P/D 输入计数器作为辅助反馈。
 
 脉冲方向指令是一种传统方法，用于将负责轨迹规划的控制器与驱动电机的驱动器解耦。
 

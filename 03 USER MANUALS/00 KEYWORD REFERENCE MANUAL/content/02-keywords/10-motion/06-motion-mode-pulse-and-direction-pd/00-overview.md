@@ -1,6 +1,6 @@
 # Motion mode - Pulse and direction (PD)
 
-This section extends from direct PD motion ([MotionMode](../../../02-keywords/10-motion/02-motion-configuration/MotionMode.md) = 3) and indirect PD motion ([MotionMode](../../../02-keywords/10-motion/02-motion-configuration/MotionMode.md) = 4). All the keywords in this section are only applicable under these motion modes.
+This section extends from direct PD motion ([MotionMode](../../../02-keywords/10-motion/02-motion-configuration/MotionMode.md) = 3) and indirect PD motion ([MotionMode](../../../02-keywords/10-motion/02-motion-configuration/MotionMode.md) = 4). The local input counters can also supply auxiliary feedback on supported multi-axis standalone drives.
 
 Pulse and direction command is a traditional method to decouple the controller that does the profiling, from the amplifier that drives the motor.
 

@@ -22,8 +22,8 @@ attributes:
   scaling: 1.0
   implemented: final
 overrides: {}
-last_updated: '2026-06-02'
-doc_revision: '2026.06'
+last_updated: '2026-11-30'
+doc_revision: '2026.11'
 language: zh-CN
 ---
 # PDFact
@@ -34,7 +34,7 @@ language: zh-CN
 
 `PDFact` 是缩放系数的分子，该系数应用于检测到的脉冲数，然后进行符号修正并累积至内部计数器 [PDPos](PDPos.md)。它与分母 [PDFactDen](PDFactDen.md) 共同构成有理数比例 `PDFact / PDFactDen`，将输入脉冲计数转换为 `PDPos` 增量。这样，解码后的脉冲方向指令便可匹配所需的轴分辨率。
 
-`PDFact` 为负值时，会反转累积方向。在 Central-i v5 上，方向也可以通过 [PDEncDir](PDEncDir.md) 单独反转；在独立控制器和 Central-i v4 上，`PDEncDir` 无效，因此累积符号仅由脉冲计数器方向和 `PDFact` 的符号决定。
+负的 `PDFact` 会反转脉冲计数的缩放方向。
 
 ## 工作原理
 
@@ -44,11 +44,11 @@ language: zh-CN
 PDPos increment = (pulses this cycle) × PDFact / PDFactDen
 ```
 
-在 Central-i v5 上，当 [PDEncDir](PDEncDir.md) 为 1 时，累积增量将被取反（为 0 时保持不变）；在其他版本上，`PDEncDir` 未实现，无任何效果。
+在使用本机 P/D 输入的 v5 独立驱动器上，[PDEncDir](PDEncDir.zh.md) 为 1 时，`PDPos` 减去缩放后的增量；为 0 时则加上该增量。此设置不改变 `PDVel` 的符号。
 
 **计数不会因舍入而丢失。** 由于 `PDFact/PDFactDen` 通常为小数，缩放后会产生余数；控制器将该余数带入下一个周期。因此随时间推移，累积的 `PDPos` 将精确匹配有理数缩放比例而不产生漂移——正是为了能精确跟踪该余数，`PDFact` 和 `PDFactDen` 才以独立整数的形式分别保存（而非合并为一个值）。
 
-取值范围为 ±16,777,215。`PDFact` 为**负值**时，会反转累积方向。在 Central-i v5 上，这与 [PDEncDir](PDEncDir.md) 的反转相互独立，因此两者可叠加（两者均为负时恢复为正常方向）；在其他版本上，`PDEncDir` 无效。
+取值范围为 ±16,777,215。在 v5 独立驱动器上，如果 `PDFact` 为负且 `PDEncDir = 1`，两次反转相互抵消，`PDPos` 按原方向累加。
 
 ### 计算示例
 
@@ -69,4 +69,4 @@ APDFact             ; read the current numerator
 
 - [PDFactDen](PDFactDen.md) — 缩放系数的分母
 - [PDPos](PDPos.md) — 缩放结果累积至的计数器
-- [PDEncDir](PDEncDir.md) — 累积方向反转（仅限 Central-i v5），与 `PDFact` 符号共同作用
+- [PDEncDir](PDEncDir.zh.md) — 本机 P/D 输入的位置计数方向
