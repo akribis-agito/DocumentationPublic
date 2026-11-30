@@ -11135,13 +11135,13 @@
     {
       "path": "02-keywords/19-data-recording/ScopeAbout.md",
       "keyword": "ScopeAbout",
-      "last_updated": "2026-06-02",
-      "doc_revision": "2026.06",
-      "sha256": "d0efa049f6ee66de6320670d5e91456a5e2112bd02dbccd70b9f466b9f1f9beb",
+      "last_updated": "2026-11-30",
+      "doc_revision": "2026.11",
+      "sha256": "36a9008c8f84f1bc2022fef8b1dd2666b240d6843559d97b68877c28569afbf3",
       "variants": {
         "zh-CN": {
           "path": "02-keywords/19-data-recording/ScopeAbout.zh.md",
-          "sha256": "9dc53ba094ec66e762094dfa5ef5eaa87f6fb09887589fd1dcedbb58c84e18a0"
+          "sha256": "28ac26be4378b2b4e148984388b08116bf8f2d3c4e908c72963af728611058a6"
         }
       }
     },

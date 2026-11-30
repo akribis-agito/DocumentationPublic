@@ -22,8 +22,8 @@ attributes:
   scaling: 1.0
   implemented: final
 overrides: {}
-last_updated: '2026-06-02'
-doc_revision: '2026.06'
+last_updated: '2026-11-30'
+doc_revision: '2026.11'
 language: zh-CN
 ---
 # ScopeAbout
@@ -36,14 +36,14 @@ language: zh-CN
 
 ## 工作原理
 
-该数组为 1 索引。其前导元素存储会话元数据（如会话开始时间），其余元素镜像 [ScopeParams](ScopeParams.md) 中已配置的信号列表，使上位机能够将上传中的每一捕获列与其对应的信号配对。每次示波器通过 [ScopeOn](ScopeOn.md) 从关闭切换至开启时，快照均会刷新。
+索引 1 未使用。其前导元素存储会话元数据（如会话开始时间），其余元素镜像 [ScopeParams](ScopeParams.md) 中已配置的信号列表，使上位机能够将上传中的每一捕获列与其对应的信号配对。每次示波器通过 [ScopeOn](ScopeOn.md) 从关闭切换至开启时，快照均会刷新。
 
 由于采样间隔从 [ScopeGap](ScopeGap.md) 实时读取（可动态修改），它不包含在此快照中；请直接从 [ScopeGap](ScopeGap.md) 读取。该关键字是 [LoggerAbout](LoggerAbout.md) 在 Central-i 示波器中的对应项。
 
 ## 示例
 
 ```text
-AScopeAbout[1]      ; 查询第一个会话元数据条目
+AScopeAbout[3]      ; 读取本次采集的开始时间
 AScopeAbout[4]      ; 查询会话快照中的某个捕获信号条目
 ```
 

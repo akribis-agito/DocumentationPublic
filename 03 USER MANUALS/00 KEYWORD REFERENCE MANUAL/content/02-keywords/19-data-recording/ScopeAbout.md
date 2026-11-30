@@ -22,8 +22,8 @@ attributes:
   scaling: 1.0
   implemented: final
 overrides: {}
-last_updated: '2026-06-02'
-doc_revision: '2026.06'
+last_updated: '2026-11-30'
+doc_revision: '2026.11'
 ---
 # ScopeAbout
 
@@ -35,14 +35,14 @@ Reports metadata about the current Central-i scope session.
 
 ## How it works
 
-The array is 1-indexed. Its leading elements carry session metadata (such as the session start time), and the remaining elements mirror the configured signal list from [ScopeParams](ScopeParams.md), so a host can pair each captured column in an upload with the signal it represents. The snapshot is refreshed each time the scope transitions from off to on through [ScopeOn](ScopeOn.md).
+Index 1 is unused. Its leading elements carry session metadata (such as the session start time), and the remaining elements mirror the configured signal list from [ScopeParams](ScopeParams.md), so a host can pair each captured column in an upload with the signal it represents. The snapshot is refreshed each time the scope transitions from off to on through [ScopeOn](ScopeOn.md).
 
 Because the sampling interval is taken live from [ScopeGap](ScopeGap.md) (it can be changed on the fly), it is not part of this snapshot; read it from [ScopeGap](ScopeGap.md) directly. This keyword is the Central-i-scope counterpart of [LoggerAbout](LoggerAbout.md).
 
 ## Examples
 
 ```text
-AScopeAbout[1]      ; query the first session-metadata entry
+AScopeAbout[3]      ; read the session start time
 AScopeAbout[4]      ; query a captured-signal entry from the session snapshot
 ```
 
