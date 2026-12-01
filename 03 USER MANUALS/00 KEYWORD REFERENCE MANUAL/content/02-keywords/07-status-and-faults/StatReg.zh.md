@@ -42,7 +42,7 @@ language: zh-CN
 |--------|-------|------------------|
 | 0 | Commutation | 换相 / 自动定相已完成 |
 | 1 | Regeneration | 再生处于活动状态 |
-| 2 | — | 保留 |
+| 2 | 摩擦前馈限幅 | 在支持此状态位的 Central-i 固件中，当轴的摩擦前馈电流请求超过 FricLim 设定的正限值或负限值并被限幅时置 1。下一周期未限幅或摩擦补偿复位时清零。 |
 | 3 | Over-voltage | 母线电压超过 [MaxVBus](../06-protections/02-current-and-voltage/MaxVBus.md) |
 | 4 | Under-voltage | 母线电压低于 [MinVBus](../06-protections/02-current-and-voltage/MinVBus.md) |
 | 5 | Initial delay | 上电初始延迟已完成 |

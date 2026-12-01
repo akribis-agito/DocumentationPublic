@@ -41,7 +41,7 @@ Read-only bitfield reporting general axis status, saturations, limits and multi-
 |--------|-------|------------------|
 | 0 | Commutation | Commutation / auto-phasing has completed |
 | 1 | Regeneration | Regeneration is active |
-| 2 | — | Reserved |
+| 2 | Friction feedforward clipped | On supporting Central-i firmware, set when the axis clips its requested friction feedforward current at either FricLim bound. Clears on the next unclipped cycle or when friction compensation resets. |
 | 3 | Over-voltage | Bus voltage exceeded [MaxVBus](../06-protections/02-current-and-voltage/MaxVBus.md) |
 | 4 | Under-voltage | Bus voltage below [MinVBus](../06-protections/02-current-and-voltage/MinVBus.md) |
 | 5 | Initial delay | Power-up initial delay completed |
