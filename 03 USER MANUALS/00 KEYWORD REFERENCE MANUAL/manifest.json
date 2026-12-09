@@ -1,7 +1,7 @@
 {
   "manual": "Keyword Reference Manual",
   "version": "2026.12",
-  "generated": "2026-12-01",
+  "generated": "2026-12-09",
   "document_count": 994,
   "documents": [
     {
@@ -1008,26 +1008,26 @@
     {
       "path": "02-keywords/02-motor-and-amplifier/MotForceConst.md",
       "keyword": "MotForceConst",
-      "last_updated": "2026-11-28",
-      "doc_revision": "2026.11",
-      "sha256": "6f93889481932405e3d5818d3a27e067e8fa7a0dec9f76a69b84ccf894e9f121",
+      "last_updated": "2026-12-09",
+      "doc_revision": "2026.12",
+      "sha256": "e87fbd6fb42470ce889f536edb6f0ecd0b1542b9f947e5fe292fa50584e7f1be",
       "variants": {
         "zh-CN": {
           "path": "02-keywords/02-motor-and-amplifier/MotForceConst.zh.md",
-          "sha256": "5e87200cd0e423802d84ff7c0ef1e64cadee1e2b70c29dde2b8eab119ebe2a9d"
+          "sha256": "5c8b287c347e5117dd75447103458826517ddb37b08dc2d73f87a5579f5ff667"
         }
       }
     },
     {
       "path": "02-keywords/02-motor-and-amplifier/MotTorqConst.md",
       "keyword": "MotTorqConst",
-      "last_updated": "2026-11-28",
-      "doc_revision": "2026.11",
-      "sha256": "e0d66b4fe34219dc6843c7c003825dfce321fd40c725013377af1192710c6a0f",
+      "last_updated": "2026-12-09",
+      "doc_revision": "2026.12",
+      "sha256": "f031e770b3a52d4f2dfa2db1c23a3f762860e7c99f52d122d7c9a7c423bf8a55",
       "variants": {
         "zh-CN": {
           "path": "02-keywords/02-motor-and-amplifier/MotTorqConst.zh.md",
-          "sha256": "ded262ffc80119c51326f2145cf646e90087ea6bf92d326df1295a08fd0c7ad8"
+          "sha256": "d5909b02a2a234cd68c5af470a6a97721d12b310910d6d1a6383c5e6f3936121"
         }
       }
     },
@@ -1398,13 +1398,13 @@
     {
       "path": "02-keywords/03-encoder/03-event-based-feedback-logging/LockEn-AuxLockEn.md",
       "keyword": "LockEn-AuxLockEn",
-      "last_updated": "2026-11-30",
-      "doc_revision": "2026.11",
-      "sha256": "52df6978e8138e5a9b09878bda8a1eb3817b2baab3ba2d5845a89a866c55f1c8",
+      "last_updated": "2026-12-07",
+      "doc_revision": "2026.12",
+      "sha256": "d1cec0b835737907cb6acd53eab7d85d343a326f18462c8ae34b940ebc5c5357",
       "variants": {
         "zh-CN": {
           "path": "02-keywords/03-encoder/03-event-based-feedback-logging/LockEn-AuxLockEn.zh.md",
-          "sha256": "05e5761e938ebef549a2f5e420d16b632096cce4499bce8a0c62082e267b5bd8"
+          "sha256": "ed827ade20d71dec30e83fdbe5e76b1464b297b451d91ad18bee2c9a91a4879f"
         }
       }
     },
@@ -1489,13 +1489,13 @@
     {
       "path": "02-keywords/03-encoder/03-event-based-feedback-logging/LockTimeTable-LockTimeTabB.md",
       "keyword": "LockTimeTable-LockTimeTabB",
-      "last_updated": "2026-10-10",
-      "doc_revision": "2026.11",
-      "sha256": "10e4ada65e73f1469e4a42453ce7df46b55bf76419f1edd9d3265834417aaa5b",
+      "last_updated": "2026-12-07",
+      "doc_revision": "2026.12",
+      "sha256": "6eea3684ce57484467251204531e4d7f2762481f9b809dcd8b26d96946303fbb",
       "variants": {
         "zh-CN": {
           "path": "02-keywords/03-encoder/03-event-based-feedback-logging/LockTimeTable-LockTimeTabB.zh.md",
-          "sha256": "f879ca4b219fad0e08d1af65da94bc5c2bf8c786a5885d8632b6410551d1a491"
+          "sha256": "0c5516d6249036ed0fc5c44bf000b94871b151a12b28c10e443ce3b3b22aa972"
         }
       }
     },
@@ -3426,13 +3426,13 @@
     {
       "path": "02-keywords/07-status-and-faults/StatReg.md",
       "keyword": "StatReg",
-      "last_updated": "2026-11-24",
-      "doc_revision": "2026.11",
-      "sha256": "19b96d71d67b9ceed7b10fc2ac4345bd51f63389ccbde5a80ea14b15a1680178",
+      "last_updated": "2026-12-01",
+      "doc_revision": "2026.12",
+      "sha256": "1333f7fb29355c8380ead9164dc399796eaa34d72191d881aba2d9b4deca6ffe",
       "variants": {
         "zh-CN": {
           "path": "02-keywords/07-status-and-faults/StatReg.zh.md",
-          "sha256": "1ed86152fd774d27d4c57d537bff40902b1e8ca53485c8817d0b519d63426340"
+          "sha256": "62a08977161d9f982c409136287b2d7c416865f99526abdfd7a3464f8bee98ac"
         }
       }
     },

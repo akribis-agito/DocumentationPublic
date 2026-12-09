@@ -1,7 +1,7 @@
 ---
 summary: Enables or disables event-based feedback logging.
-last_updated: '2026-11-30'
-doc_revision: '2026.11'
+last_updated: '2026-12-07'
+doc_revision: '2026.12'
 ---
 # LockEn/AuxLockEn
 

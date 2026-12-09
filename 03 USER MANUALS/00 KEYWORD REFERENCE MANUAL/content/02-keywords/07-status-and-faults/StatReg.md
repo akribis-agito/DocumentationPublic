@@ -22,8 +22,8 @@ attributes:
   scaling: 1.0
   implemented: partial
 overrides: {}
-last_updated: '2026-11-24'
-doc_revision: '2026.11'
+last_updated: '2026-12-01'
+doc_revision: '2026.12'
 ---
 # StatReg
 
