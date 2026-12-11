@@ -22,8 +22,8 @@ attributes:
   scaling: 1.0
   implemented: final
 overrides: {}
-last_updated: '2026-06-02'
-doc_revision: '2026.06'
+last_updated: '2026-12-11'
+doc_revision: '2026.12'
 ---
 # CIDisconnect
 
@@ -57,3 +57,4 @@ ACIStatus[1]         ; reads 0 (disabled) after the disconnect completes
 - [CIStatus](CIStatus.md) — link state (cleared by this command)
 - [CIIdentity](CIIdentity.md) — device identity (cleared by this command)
 - [CIGlobalStat](CIGlobalStat.md) — system-wide connection summary
+- [CiLinkSpeed](CiLinkSpeed.md) — can be changed once the port is disconnected

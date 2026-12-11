@@ -22,8 +22,8 @@ attributes:
   scaling: 1.0
   implemented: final
 overrides: {}
-last_updated: '2026-11-30'
-doc_revision: '2026.11'
+last_updated: '2026-12-11'
+doc_revision: '2026.12'
 ---
 # CIConnect
 
@@ -51,9 +51,9 @@ The sequence is:
 4. **Configure** — link timing from [CILinkConfig](CILinkConfig.md) is written to the port and the synchronous mailbox is set up for cyclic exchange.
 5. **Sync** — the link enters synchronised operation: `CIStatus[1]` becomes `3` (connected) and per-cycle data is exchanged.
 
-`CIConnect` rejects the request up front (returning an error, without changing state) when the port is already connected, when an amplifier device type is requested on a port that cannot drive a motor, or when the configured [CIDeviceType](CIDeviceType.md) class is incompatible with the axis's `AmpType`.
+`CIConnect` rejects the request up front (returning an error, without changing state) when the port is already connected, when this firmware does not support the speed that [CiLinkSpeed](CiLinkSpeed.md) requests, when an amplifier device type is requested on a port that cannot drive a motor, or when the configured [CIDeviceType](CIDeviceType.md) class is incompatible with the axis's `AmpType`.
 
-A simulation device type (see [CIDeviceType](CIDeviceType.md)) skips the physical sequence: the port is marked connected immediately, [CIIdentity](CIIdentity.md) is filled with default channel counts so tools show a plausible interface, and the port's connected bit is set in [CIGlobalStat](CIGlobalStat.md).
+A simulation device type (see [CIDeviceType](CIDeviceType.md)) with a supported speed request skips the physical sequence: the port is marked connected immediately, [CIIdentity](CIIdentity.md) is filled with default channel counts so tools show a plausible interface, and the port's connected bit is set in [CIGlobalStat](CIGlobalStat.md).
 
 ## Examples
 
@@ -91,9 +91,10 @@ Common failures: `CIStatus[6] = 9` means the remote does not match `CIDeviceType
 - **Motor on / in motion.** Rejected — `CIConnect` cannot be issued while the motor is enabled or moving. Stop the axis and disable the motor first.
 - **Already connected.** Rejected up front (command error `158`, no state change) — disconnect with [CIDisconnect](CIDisconnect.md) before reconnecting.
 - **Faulty FPGA.** If the controller has flagged a faulty internal FPGA, `CIConnect` is rejected up front before any of the other checks, returning error `244` ("A faulty FPGA has been detected") with no change to the state machine or [CIStatus](CIStatus.md).
+- **Unsupported speed request.** If [CiLinkSpeed](CiLinkSpeed.md) requests a speed this firmware does not support, `CIConnect` is rejected up front with error `237` ("This functionality is not yet supported by this FW version"), with no change to the state machine or [CIStatus](CIStatus.md). Set `CiLinkSpeed` to 10 and connect again.
 - **Power-up.** When [CIAutoConnect](CIAutoConnect.md) is set for a port the firmware runs this same sequence during start-up, driving the state machine in a tight loop because interrupts are not yet active. The host can poll [CIStatus](CIStatus.md) afterwards.
 - **Standalone product.** Central-i is the master-side feature; on a standalone controller there are no Central-i ports to connect, so the keyword has no effect there.
-- **Simulation device type.** With [CIDeviceType](CIDeviceType.md) set to a simulation class the physical reset/get-device/configure phases are skipped: the port is marked connected immediately, [CIIdentity](CIIdentity.md) is filled with default channel counts, and the port's connected bit is set in [CIGlobalStat](CIGlobalStat.md). The [CIGlobalStat](CIGlobalStat.md) simulation (high) bit is not set by connect; that bit is governed by [MotorType](../../02-motor-and-amplifier/MotorType.md) = simulation.
+- **Simulation device type.** With [CIDeviceType](CIDeviceType.md) set to a simulation class and the requested speed supported, the physical reset/get-device/configure phases are skipped: the port is marked connected immediately, [CIIdentity](CIIdentity.md) is filled with default channel counts, and the port's connected bit is set in [CIGlobalStat](CIGlobalStat.md). The [CIGlobalStat](CIGlobalStat.md) simulation (high) bit is not set by connect; that bit is governed by [MotorType](../../02-motor-and-amplifier/MotorType.md) = simulation.
 - **Device-type mismatch with axis.** Requesting an amplifier class on a port that cannot drive a motor (command error `170`), or an amplifier-class `CIDeviceType` whose sub-type is incompatible with the axis's `AmpType` (command error `216`), is rejected before the sequence starts: the keyword returns the command error directly, leaving the state machine and [CIStatus](CIStatus.md) unchanged. A device/`AmpType` mismatch that is instead detected *during* the connection sequence faults the port and records the specific code (9, 11, 13, or 14) in [CIStatus](CIStatus.md)`[6]`.
 
 ## See also
@@ -104,3 +105,4 @@ Common failures: `CIStatus[6] = 9` means the remote does not match `CIDeviceType
 - [CIStatus](CIStatus.md) — per-axis state machine and error codes
 - [CIGlobalStat](CIGlobalStat.md) — system-wide connection summary
 - [CIIdentity](CIIdentity.md) — device identity populated on connect
+- [CiLinkSpeed](CiLinkSpeed.md) — speed requested for this port's next connection

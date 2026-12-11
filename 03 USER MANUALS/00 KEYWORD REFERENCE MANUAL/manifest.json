@@ -1,8 +1,8 @@
 {
   "manual": "Keyword Reference Manual",
   "version": "2026.12",
-  "generated": "2026-12-09",
-  "document_count": 994,
+  "generated": "2026-12-11",
+  "document_count": 995,
   "documents": [
     {
       "path": "01-keyword-usage-and-syntax/complex-can-code.md",
@@ -605,26 +605,26 @@
     {
       "path": "02-keywords/01-system/05-central-i/CIAutoConnect.md",
       "keyword": "CIAutoConnect",
-      "last_updated": "2026-06-02",
-      "doc_revision": "2026.06",
-      "sha256": "afab31eead33d0bf46ce4734b7a5032dfbecc62364b0b2bec9eebd4ef96f719e",
+      "last_updated": "2026-12-11",
+      "doc_revision": "2026.12",
+      "sha256": "1fb11e9defa12f4dcef8facb329e5c215110e95212eb0065934ee9b2568f0769",
       "variants": {
         "zh-CN": {
           "path": "02-keywords/01-system/05-central-i/CIAutoConnect.zh.md",
-          "sha256": "d866e6ba0b703357e1e5615876dcfb60bc89e7a16ad4948862296f9606ac689e"
+          "sha256": "90594b86fb442d816b606c9353654e3f2a1c7cb4c08bd7278d3a39572322fac6"
         }
       }
     },
     {
       "path": "02-keywords/01-system/05-central-i/CIConnect.md",
       "keyword": "CIConnect",
-      "last_updated": "2026-11-30",
-      "doc_revision": "2026.11",
-      "sha256": "b545f189d5a42450d4ed449e5a2067d3965e8bfd28b4aa7775ff6055c180fee4",
+      "last_updated": "2026-12-11",
+      "doc_revision": "2026.12",
+      "sha256": "fb4e22e7a84d70ffefd015023e4525f4084d1ff209b3c4708783f6abe0f53dc3",
       "variants": {
         "zh-CN": {
           "path": "02-keywords/01-system/05-central-i/CIConnect.zh.md",
-          "sha256": "e13999b2f6ced8c72e40fc2311bde6a202017fd306e52ef378b5b46cf724d64b"
+          "sha256": "545287cd96a8565703b9a8edda51dc251e271722f203ca41544a0cf4494eff40"
         }
       }
     },
@@ -644,13 +644,13 @@
     {
       "path": "02-keywords/01-system/05-central-i/CIDisconnect.md",
       "keyword": "CIDisconnect",
-      "last_updated": "2026-06-02",
-      "doc_revision": "2026.06",
-      "sha256": "0a470cbb9919f17ac8124b8e330e5bb7b1ed9428ff514bcda8a4a1fbfe0e32f8",
+      "last_updated": "2026-12-11",
+      "doc_revision": "2026.12",
+      "sha256": "062e976b1f1c66e8119fae6ffffd321c3ea2582029f6c8d2fe66edf4e91e1998",
       "variants": {
         "zh-CN": {
           "path": "02-keywords/01-system/05-central-i/CIDisconnect.zh.md",
-          "sha256": "96c858452ecc8e6dd43a8bc22f6f365c40dfe4a6459bc58e04300406e5634112"
+          "sha256": "3bbd8210318f906191403e1ba4c071ed44399f1957ff745f2a40ea136078b375"
         }
       }
     },
@@ -735,13 +735,13 @@
     {
       "path": "02-keywords/01-system/05-central-i/CIStatus.md",
       "keyword": "CIStatus",
-      "last_updated": "2026-11-30",
-      "doc_revision": "2026.11",
-      "sha256": "00717c0c485fa3c9c61f0e4870ca54d91e8e0ad3a18767eaa9a50b7baf47bd6d",
+      "last_updated": "2026-12-11",
+      "doc_revision": "2026.12",
+      "sha256": "0498ba80dd1dfd2646eb8c5e09389c7fc8dc277b3d9dd4f64352325a7b50d076",
       "variants": {
         "zh-CN": {
           "path": "02-keywords/01-system/05-central-i/CIStatus.zh.md",
-          "sha256": "16807f96908e873a7f6c6f3cdb3f57bb09c8d7394956ad332d1a7147944c8d4a"
+          "sha256": "b80c4576aa209f764a90ae7e698cf19e9547c1cdbe934c7535b9aaf9c9cee068"
         }
       }
     },
@@ -755,6 +755,19 @@
         "zh-CN": {
           "path": "02-keywords/01-system/05-central-i/CISyncDef.zh.md",
           "sha256": "a2e636e05348533858ff178e741a78c5785be974028e5a7bf8412bf90a6d9e25"
+        }
+      }
+    },
+    {
+      "path": "02-keywords/01-system/05-central-i/CiLinkSpeed.md",
+      "keyword": "CiLinkSpeed",
+      "last_updated": "2026-12-11",
+      "doc_revision": "2026.12",
+      "sha256": "5cd2c41e0765bf257b8b0685a07f5284651de3ca40859738b87c0917352a1874",
+      "variants": {
+        "zh-CN": {
+          "path": "02-keywords/01-system/05-central-i/CiLinkSpeed.zh.md",
+          "sha256": "e726a29131048fca266f5839885f54e3b2f2d63fa538ac672a498699ce49eab4"
         }
       }
     },

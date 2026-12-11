@@ -36,10 +36,10 @@ language: zh-CN
 
 ## 工作原理
 
-在引导过程中，端口初始化完成后，控制器会扫描每个端口。如果**任何**端口设置了 `CIAutoConnect = 1`，则首先等待一段短暂的稳定时间，以便远程单元上电，随后对每个自动连接端口运行与 [CIConnect](CIConnect.md) 相同的连接序列：
+在引导过程中，端口初始化完成后，控制器会扫描每个端口。如果**任何**端口设置了 `CIAutoConnect = 1`，则首先等待一段短暂的稳定时间，以便远程单元上电，随后处理每个自动连接端口。如果某端口的 [CiLinkSpeed](CiLinkSpeed.md) 请求了本固件不支持的速率，该端口不会连接：端口进入故障状态（`CIStatus[1] = 2`，`CIStatus[6] = 6`），不会尝试建立链路。其他自动连接端口运行与 [CIConnect](CIConnect.md) 相同的连接序列：
 
 - 对于真实远程单元，由于中断尚未运行，每端口状态机在一个紧凑循环中从复位一路驱动至同步状态（或错误状态）。成功后会运行连接时的特殊参数设置，端口开始周期数据交换。
-- 对于**仿真**设备类型（[CIDeviceType](CIDeviceType.md) 设为某仿真类别），端口立即标记为已连接，[CIIdentity](CIIdentity.md) 以默认通道计数填充 —— 不会尝试建立物理链路。
+- 对于**仿真**设备类型（[CIDeviceType](CIDeviceType.md) 设为某仿真类别），端口会立即标记为已连接，[CIIdentity](CIIdentity.md) 以默认通道计数填充 —— 不会尝试建立物理链路。
 
 由于自动连接发生在上位机介入之前，所得到的链路状态会通过 [CIStatus](CIStatus.md) 和 [CIGlobalStat](CIGlobalStat.md) 报告，上位机可在启动后轮询这些状态。
 
@@ -56,3 +56,4 @@ ACIAutoConnect=0     ; leave the port disconnected until CIConnect is issued
 - [CIDisconnect](CIDisconnect.md) —— 断开链路
 - [CIDeviceType](CIDeviceType.md) —— 在自动连接时选择真实或仿真行为
 - [CIStatus](CIStatus.md) / [CIGlobalStat](CIGlobalStat.md) —— 所得到的链路状态
+- [CiLinkSpeed](CiLinkSpeed.md) —— 此端口下次连接时请求使用的速率

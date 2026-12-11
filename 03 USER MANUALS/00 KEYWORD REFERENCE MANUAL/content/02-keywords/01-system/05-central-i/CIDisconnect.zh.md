@@ -58,3 +58,4 @@ ACIStatus[1]         ; reads 0 (disabled) after the disconnect completes
 - [CIStatus](CIStatus.md) — 链路状态（被此命令清除）
 - [CIIdentity](CIIdentity.md) — 设备身份（被此命令清除）
 - [CIGlobalStat](CIGlobalStat.md) — 系统级连接汇总
+- [CiLinkSpeed](CiLinkSpeed.md) — 端口断开后可更改

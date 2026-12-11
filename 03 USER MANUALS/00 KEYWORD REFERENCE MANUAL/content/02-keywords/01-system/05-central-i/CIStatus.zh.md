@@ -66,7 +66,7 @@ language: zh-CN
 | 3 | 同步消息未发送 |
 | 4 | 同步错误超时 |
 | 5 | 离线消息错误 |
-| 6 | 意外的 Central-i 引擎版本 |
+| 6 | 意外的 Central-i 引擎版本。启动时，若自动连接端口的 [CiLinkSpeed](CiLinkSpeed.md) 请求了本固件不支持的速率，也会记录此代码 |
 | 7 | 不支持的设备类型（请联系 Agito） |
 | 8 | 离线消息超时 |
 | 9 | 设备与 [CIDeviceType](CIDeviceType.md) 中声明的不一致 |
@@ -108,3 +108,4 @@ ACIStatus[4]                   ; count of synchronous-message errors
 - [CIIdentity](CIIdentity.md) — 所连接设备的标识
 - [CIConnect](CIConnect.md) / [CIDisconnect](CIDisconnect.md) — 驱动状态机
 - [CIDeviceType](CIDeviceType.md) — 期望设备（错误码 9）
+- [CiLinkSpeed](CiLinkSpeed.md) — 请求的速率（启动时的错误码 6）

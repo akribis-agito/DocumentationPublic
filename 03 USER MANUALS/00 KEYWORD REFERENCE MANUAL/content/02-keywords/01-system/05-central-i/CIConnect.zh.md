@@ -52,9 +52,9 @@ language: zh-CN
 4. **配置** —— 来自 [CILinkConfig](CILinkConfig.md) 的链路时序被写入端口，并为周期交换设置同步邮箱。
 5. **同步** —— 链路进入同步运行：`CIStatus[1]` 变为 `3`（已连接），并交换每周期数据。
 
-当端口已连接、当在无法驱动电机的端口上请求驱动器设备类型、或当所配置的 [CIDeviceType](CIDeviceType.md) 类别与轴的 `AmpType` 不兼容时，`CIConnect` 会预先拒绝该请求（返回错误，不改变状态）。
+当端口已连接、当本固件不支持 [CiLinkSpeed](CiLinkSpeed.md) 请求的速率、当在无法驱动电机的端口上请求驱动器设备类型、或当所配置的 [CIDeviceType](CIDeviceType.md) 类别与轴的 `AmpType` 不兼容时，`CIConnect` 会预先拒绝该请求（返回错误，不改变状态）。
 
-仿真设备类型（参见 [CIDeviceType](CIDeviceType.md)）会跳过物理序列：端口立即标记为已连接，[CIIdentity](CIIdentity.md) 以默认通道计数填充以便工具显示一个合理的接口，并在 [CIGlobalStat](CIGlobalStat.md) 中置位该端口的已连接位。
+仿真设备类型（参见 [CIDeviceType](CIDeviceType.md)）在请求速率受支持时会跳过物理序列：端口立即标记为已连接，[CIIdentity](CIIdentity.md) 以默认通道计数填充以便工具显示一个合理的接口，并在 [CIGlobalStat](CIGlobalStat.md) 中置位该端口的已连接位。
 
 ## 示例
 
@@ -92,9 +92,10 @@ ACIGlobalStat        ; the port's connected bit is now set in the system-wide su
 - **电机使能 / 运动中。** 被拒绝 —— 在电机使能或运动时无法发出 `CIConnect`。请先停止轴并禁用电机。
 - **已连接。** 预先被拒绝（命令错误 `158`，状态不变）—— 在重新连接前先用 [CIDisconnect](CIDisconnect.md) 断开。
 - **FPGA 故障。** 如果控制器已标记内部 FPGA 故障，`CIConnect` 会在所有其他检查之前被预先拒绝，返回错误 `244`（"A faulty FPGA has been detected"），状态机和 [CIStatus](CIStatus.md) 均不改变。
+- **请求速率不受支持。** 如果 [CiLinkSpeed](CiLinkSpeed.md) 请求了本固件不支持的速率，`CIConnect` 会被预先拒绝，返回错误 `237`（"该固件版本尚不支持此功能"），状态机和 [CIStatus](CIStatus.md) 均不改变。将 `CiLinkSpeed` 设为 10 后重新连接。
 - **上电。** 当某端口设置了 [CIAutoConnect](CIAutoConnect.md) 时，固件会在启动期间运行此相同序列，由于中断尚未激活，在一个紧凑循环中驱动状态机。上位机可在之后轮询 [CIStatus](CIStatus.md)。
 - **独立产品。** Central-i 是主机侧特性；在独立控制器上没有可连接的 Central-i 端口，因此该关键字在此处无效。
-- **仿真设备类型。** 当 [CIDeviceType](CIDeviceType.md) 设为某仿真类别时，物理的复位/获取设备/配置阶段被跳过：端口立即标记为已连接，[CIIdentity](CIIdentity.md) 以默认通道计数填充，并在 [CIGlobalStat](CIGlobalStat.md) 中置位该端口的已连接位。[CIGlobalStat](CIGlobalStat.md) 的仿真（高）位不会因连接而被置位；该位由 [MotorType](../../02-motor-and-amplifier/MotorType.md) = simulation 控制。
+- **仿真设备类型。** 当 [CIDeviceType](CIDeviceType.md) 设为某仿真类别且请求速率受支持时，物理的复位/获取设备/配置阶段被跳过：端口立即标记为已连接，[CIIdentity](CIIdentity.md) 以默认通道计数填充，并在 [CIGlobalStat](CIGlobalStat.md) 中置位该端口的已连接位。[CIGlobalStat](CIGlobalStat.md) 的仿真（高）位不会因连接而被置位；该位由 [MotorType](../../02-motor-and-amplifier/MotorType.md) = simulation 控制。
 - **设备类型与轴不匹配。** 在无法驱动电机的端口上请求驱动器类别（命令错误 `170`），或请求其子类型与轴的 `AmpType` 不兼容的驱动器类别 `CIDeviceType`（命令错误 `216`），都会在序列开始前被拒绝：该关键字直接返回命令错误，状态机和 [CIStatus](CIStatus.md) 保持不变。若设备/`AmpType` 不匹配是在连接序列*进行中*被检测到，则会使端口故障，并在 [CIStatus](CIStatus.md)`[6]` 中记录具体的代码（9、11、13 或 14）。
 
 ## 另请参阅
@@ -105,3 +106,4 @@ ACIGlobalStat        ; the port's connected bit is now set in the system-wide su
 - [CIStatus](CIStatus.md) —— 每轴状态机与错误码
 - [CIGlobalStat](CIGlobalStat.md) —— 系统级连接汇总
 - [CIIdentity](CIIdentity.md) —— 连接时填充的设备标识
+- [CiLinkSpeed](CiLinkSpeed.md) —— 此端口下次连接时请求使用的速率

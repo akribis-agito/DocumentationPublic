@@ -22,8 +22,8 @@ attributes:
   scaling: 1.0
   implemented: final
 overrides: {}
-last_updated: '2026-11-30'
-doc_revision: '2026.11'
+last_updated: '2026-12-11'
+doc_revision: '2026.12'
 ---
 # CIStatus
 
@@ -65,7 +65,7 @@ Per-axis array reporting the live Central-i port state, error counters, and last
 | 3 | Synchronous message not sent |
 | 4 | Synchronous error timeout |
 | 5 | Offline message error |
-| 6 | Unexpected Central-i engine version |
+| 6 | Unexpected Central-i engine version. Also recorded at start-up when an auto-connect port's [CiLinkSpeed](CiLinkSpeed.md) requests a speed this firmware does not support |
 | 7 | Device type not supported (contact Agito) |
 | 8 | Offline message timeout |
 | 9 | Device differs from the one declared in [CIDeviceType](CIDeviceType.md) |
@@ -107,3 +107,4 @@ ACIStatus[4]                   ; count of synchronous-message errors
 - [CIIdentity](CIIdentity.md) — connected device identity
 - [CIConnect](CIConnect.md) / [CIDisconnect](CIDisconnect.md) — drive the state machine
 - [CIDeviceType](CIDeviceType.md) — expected device (error code 9)
+- [CiLinkSpeed](CiLinkSpeed.md) — requested speed (error code 6 at start-up)
