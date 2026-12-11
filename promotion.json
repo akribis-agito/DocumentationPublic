@@ -20,17 +20,17 @@
       "access": "customer",
       "id": "keyword-reference",
       "origin": {
-        "commit": "c3341d75731939aa86eab264aa3d9f93a4e2993d",
+        "commit": "0d845de6313d05df9a793a34d917d5fa06f7a30b",
         "node": "docs-private",
         "source": "04PublicDocuments/03 USER MANUALS/KeywordReference/source"
       },
       "path": "03 USER MANUALS/00 KEYWORD REFERENCE MANUAL",
-      "pdf_commit": "c3341d75731939aa86eab264aa3d9f93a4e2993d",
+      "pdf_commit": "0d845de6313d05df9a793a34d917d5fa06f7a30b",
       "pdfs": {
         "en": "keyword-reference.en.pdf",
         "zh-CN": "keyword-reference.zh-CN.pdf"
       },
-      "release": "promotion-1.9",
+      "release": "promotion-1.10",
       "status": "current"
     }
   ]

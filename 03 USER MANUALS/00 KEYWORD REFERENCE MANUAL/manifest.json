@@ -737,11 +737,11 @@
       "keyword": "CIStatus",
       "last_updated": "2026-12-11",
       "doc_revision": "2026.12",
-      "sha256": "0498ba80dd1dfd2646eb8c5e09389c7fc8dc277b3d9dd4f64352325a7b50d076",
+      "sha256": "19b3a493ae1cb85717586e735cec17e4092b89525d72e039d11b29c944c20966",
       "variants": {
         "zh-CN": {
           "path": "02-keywords/01-system/05-central-i/CIStatus.zh.md",
-          "sha256": "b80c4576aa209f764a90ae7e698cf19e9547c1cdbe934c7535b9aaf9c9cee068"
+          "sha256": "cd8be28fea6e19d8f24ad854a01544b19f974d73eb1a6e8da0dfa97b4f0db2f5"
         }
       }
     },
