@@ -18,6 +18,38 @@
     },
     {
       "access": "customer",
+      "id": "ascii-programming",
+      "origin": {
+        "commit": "0c7d53287f4063c7ed73d3e650975a6a09e5a458",
+        "node": "docs-private",
+        "source": "04PublicDocuments/03 USER MANUALS/AsciiProgramming"
+      },
+      "path": "03 USER MANUALS/AsciiProgramming",
+      "pdfs": {
+        "en": "ascii-programming.en.pdf",
+        "zh-CN": "ascii-programming.zh-CN.pdf"
+      },
+      "release": "promotion-1.21",
+      "status": "current"
+    },
+    {
+      "access": "customer",
+      "id": "communication",
+      "origin": {
+        "commit": "0c7d53287f4063c7ed73d3e650975a6a09e5a458",
+        "node": "docs-private",
+        "source": "04PublicDocuments/03 USER MANUALS/Communication"
+      },
+      "path": "03 USER MANUALS/Communication",
+      "pdfs": {
+        "en": "communication.en.pdf",
+        "zh-CN": "communication.zh-CN.pdf"
+      },
+      "release": "promotion-1.21",
+      "status": "current"
+    },
+    {
+      "access": "customer",
       "id": "keyword-reference",
       "origin": {
         "commit": "e99f58eaa84f79b870f0f81d64826f5f510da040",
