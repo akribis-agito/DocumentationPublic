@@ -14,7 +14,10 @@
         "zh-CN": "agd200.zh-CN.pdf"
       },
       "release": "promotion-1.2",
-      "status": "current"
+      "status": "current",
+      "title": "AGD200",
+      "type": "manual",
+      "version": "3.5"
     },
     {
       "access": "customer",
@@ -30,7 +33,10 @@
         "zh-CN": "ascii-programming.zh-CN.pdf"
       },
       "release": "promotion-1.21",
-      "status": "current"
+      "status": "current",
+      "title": "Agito ASCII Protocol Programming Manual",
+      "type": "user",
+      "version": "1.2"
     },
     {
       "access": "customer",
@@ -46,7 +52,10 @@
         "zh-CN": "communication.zh-CN.pdf"
       },
       "release": "promotion-1.21",
-      "status": "current"
+      "status": "current",
+      "title": "Communication",
+      "type": "user",
+      "version": "3.5"
     },
     {
       "access": "customer",
@@ -63,7 +72,10 @@
         "zh-CN": "keyword-reference.zh-CN.pdf"
       },
       "release": "promotion-1.20",
-      "status": "current"
+      "status": "current",
+      "title": "Keyword Reference",
+      "type": "user",
+      "version": "1.0"
     }
   ]
 }
