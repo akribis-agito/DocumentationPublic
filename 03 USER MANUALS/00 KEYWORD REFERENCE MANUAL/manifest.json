@@ -1,8 +1,8 @@
 {
   "manual": "Keyword Reference Manual",
   "version": "2026.12",
-  "generated": "2026-12-13",
-  "document_count": 995,
+  "generated": "2026-12-17",
+  "document_count": 1001,
   "documents": [
     {
       "path": "01-keyword-usage-and-syntax/complex-can-code.md",
@@ -11692,6 +11692,84 @@
       }
     },
     {
+      "path": "02-keywords/22-draw-control/00-overview.md",
+      "keyword": "00-overview",
+      "last_updated": "2026-12-17",
+      "doc_revision": "2026.12",
+      "sha256": "399fd13b88600b89eafaabd83d398dc0107169f822985118dace61a114f10289",
+      "variants": {
+        "zh-CN": {
+          "path": "02-keywords/22-draw-control/00-overview.zh.md",
+          "sha256": "293692bd664c3e2a08531e4214feb33dea9cab47062abe9ddd0bd042b753db2c"
+        }
+      }
+    },
+    {
+      "path": "02-keywords/22-draw-control/DrawConsData.md",
+      "keyword": "DrawConsData",
+      "last_updated": "2026-12-16",
+      "doc_revision": "2026.12",
+      "sha256": "bf7f93082b8b368757c21ed333e320657ff3ef250a56ff4bd97b8cb18853be66",
+      "variants": {
+        "zh-CN": {
+          "path": "02-keywords/22-draw-control/DrawConsData.zh.md",
+          "sha256": "e72cb56d4c39c07418516e9bd50a7eb357deae596bddd93a6080e754c416261b"
+        }
+      }
+    },
+    {
+      "path": "02-keywords/22-draw-control/DrawConsole.md",
+      "keyword": "DrawConsole",
+      "last_updated": "2026-12-16",
+      "doc_revision": "2026.12",
+      "sha256": "e626331174a2f7d9dee6b91bb8bd1bd16d3423218ca1da2312a83a0269e8a172",
+      "variants": {
+        "zh-CN": {
+          "path": "02-keywords/22-draw-control/DrawConsole.zh.md",
+          "sha256": "9b337970429214a3171b77adcfe4d9404fb0b7bde03c7bc92e3bf21dca7ab992"
+        }
+      }
+    },
+    {
+      "path": "02-keywords/22-draw-control/DrawMsg.md",
+      "keyword": "DrawMsg",
+      "last_updated": "2026-12-17",
+      "doc_revision": "2026.12",
+      "sha256": "7cb3ee446f3ea1e5610d44ddbee5bf7850fa9509e82f63351977156748da3472",
+      "variants": {
+        "zh-CN": {
+          "path": "02-keywords/22-draw-control/DrawMsg.zh.md",
+          "sha256": "39f4ebd1e27fdb407e5a49fcff6c307c8d7b6b20c6523ce7f2878e97329f4721"
+        }
+      }
+    },
+    {
+      "path": "02-keywords/22-draw-control/DrawMsgData.md",
+      "keyword": "DrawMsgData",
+      "last_updated": "2026-12-17",
+      "doc_revision": "2026.12",
+      "sha256": "c9d9d53c01f6a78d38c6cdc2cb473cfb5a23ec09b2d5d75b521843d5e7d96fa8",
+      "variants": {
+        "zh-CN": {
+          "path": "02-keywords/22-draw-control/DrawMsgData.zh.md",
+          "sha256": "562e0d88fa218de3a66522e8b9871c8c0b4d45d65bc74be259c8f37422f44db3"
+        }
+      }
+    },
+    {
+      "path": "02-keywords/22-draw-control/DrawMsgErrCnt.md",
+      "keyword": "DrawMsgErrCnt",
+      "last_updated": "2026-12-17",
+      "doc_revision": "2026.12",
+      "sha256": "6626d235a3ed4d02097364f0f000b08d02ab838b8421112b26d37350af2942f2",
+      "variants": {
+        "zh-CN": {
+          "path": "02-keywords/22-draw-control/DrawMsgErrCnt.zh.md",
+          "sha256": "796a1b7999e0925e16279d59c092de6954affb9f7404caa8d8cfd077ae36f946"
+        }
+      }
+    },
+    {
       "path": "03-special-features/anti-cogging/AntiCoggAmp.md",
       "keyword": "AntiCoggAmp",
       "last_updated": "2026-05-29",
@@ -12825,13 +12903,13 @@
     {
       "path": "04-error-codes/instruction-error-codes.md",
       "keyword": "instruction-error-codes",
-      "last_updated": "2026-12-13",
+      "last_updated": "2026-12-16",
       "doc_revision": "2026.12",
-      "sha256": "42c57578ea7f7698ee8bff06958db32883ce21b295128778fa56ab30989bca5d",
+      "sha256": "7f76005fd4205028389d0d59117e703047085d2643e0d301fa312c817cbb56d1",
       "variants": {
         "zh-CN": {
           "path": "04-error-codes/instruction-error-codes.zh.md",
-          "sha256": "26139f5ff40d6629aed7b826772764612610d2a643bb9b73a7ee7fdd8ced5f9b"
+          "sha256": "bd13e87bc42e71fdf79044c77e73eb1c76ebd5471685ff9cad8daaab2545d2b7"
         }
       }
     },

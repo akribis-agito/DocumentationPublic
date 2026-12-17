@@ -350,6 +350,7 @@ The following is the list of instruction error codes and their descriptions.
 | 340 | UPMRptCalc is not allowed when UPM state is not Idle. Please check the UPMRptState before calling UPMRptCalc |
 | 341 | **RESERVED**: Not allowed when Gantry is on |
 | 342 | Out of range filter definitions at feedforward filter |
+| 343 | MessageToController request skipped: the scheme's DrawMsg mailbox still holds the previous request |
 | 346 | UPMRptCalc has no recorded motion. Run a motion with UPMRptOn = 1 before calling UPMRptCalc |
 | 380 | Total stroke cannot be zero |
 | 381 | Total and pre-cruise stroke must be in the same direction |
@@ -393,6 +394,7 @@ The following is the list of instruction error codes and their descriptions.
 | 419 | **RESERVED** |
 | 420 | **RESERVED** |
 | 421 | **RESERVED** |
+| 422 | MotorOn refused: the SIN/COS encoder setup failed its check (ConFlt 1003 main, 1026 aux). SinCosSetup[21] or AuxSinCosSet[21] names the entry to correct |
 | 800 | The parameter assignment or function call are not valid with one of SparkOn[x] on |
 
 <!-- END generated error-code table -->

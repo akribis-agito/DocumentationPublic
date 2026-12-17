@@ -350,6 +350,7 @@
 | 340 | 当UPM状态不是Idle时，不允许使用UPMRptCalc。在调用UPMRptCalc之前请检查UPMRptState |
 | 341 | **保留**：龙门模式开启时不允许此操作 |
 | 342 | 前馈滤波器超出了滤波器定义范围 |
+| 343 | 已跳过 MessageToController 请求：该方案的 DrawMsg 邮箱仍有上一个请求未处理 |
 | 346 | UPMRptCalc没有已记录的运动。请先在UPMRptOn = 1时运行一次运动，再调用UPMRptCalc |
 | 380 | 总行程不能为零 |
 | 381 | 总行程与预巡航行程必须方向一致 |
@@ -384,7 +385,7 @@
 | 410 | MotorOn 被拒绝：AnomDetectEn=1，但负载估计器的启动条件未满足（ConFlt 1074）。请检查所需参数，或设置 AnomDetectEn=0 |
 | 411 | AnomDetectEn=1 时，不能更改此轴的 EncRes / MotorType / MagneticPitch / MotTorqConst / MotForceConst / MotorJ / MotorMass / MotorJF。请先设置 AnomDetectEn=0 |
 | 412 | 无法设置 PDSubType=2（C0/C1）或 3（CW/CCW）：已加载的 FPGA 未报告支持这些模式，或此轴为 Central-i 远程轴（尚不支持远程 PD 输入） |
-| 413 | GantryOn 被拒绝 - 链路上没有在线的龙门伙伴驱动器。请检查龙门电缆、另一台驱动器（电源、固件）及其 GantryMode |
+| 413 | GantryOn 被拒绝 - 链路上没有在线的龙门伙伴驱动器。请检查龙门电缆，以及另一台驱动器的电源、固件和 GantryLink 角色 |
 | 414 | GantryOn 只能在龙门主站上发出。从站驱动器通过龙门链路从主站接收该命令 |
 | 415 | CNC 空间事件的位置或路径偏移超出有符号 32 位整数范围 |
 | 416 | 软件位置事件在一个控制采样周期内跨过了多个触发点 |
@@ -393,6 +394,7 @@
 | 419 | **保留** |
 | 420 | **保留** |
 | 421 | **保留** |
+| 422 | MotorOn refused: the SIN/COS encoder setup failed its check (ConFlt 1003 main, 1026 aux). SinCosSetup[21] or AuxSinCosSet[21] names the entry to correct _（中文待翻译）_ |
 | 800 | 在其中一个SparkOn[x]打开的情况下，参数赋值或函数调用无效 |
 
 <!-- END generated error-code table -->
