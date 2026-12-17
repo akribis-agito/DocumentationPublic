@@ -16,3 +16,7 @@ The table below shows the summary of motion status keywords.
 | 6 | [InTargetVelTh](InTargetVelTh.md) | Velocity settling window for current/force control. |
 | 7 | [InTargetTime](InTargetTime.md) | Minimum dwell inside the window before target-reached. |
 | 8 | [RptCounter](RptCounter.md) | Running count of completed repetitions. |
+| 9 | [SettleStat](SettleStat.md) | Bit-mapped state of the always-on window and post-motion windows A, B, C. |
+| 10 | [SettleTol](SettleTol.md) | Tolerances of settling windows A, B, C and the always-on window. |
+| 11 | [SettleTime](SettleTime.md) | Dwell time per settling window. |
+| 12 | [SettleMeas](SettleMeas.md) | Move time and per-window settle times of the last motion, in ms. |
