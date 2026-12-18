@@ -1,7 +1,7 @@
 ---
 summary: Number of bits of the absolute encoder reading.
-last_updated: '2026-11-01'
-doc_revision: '2026.11'
+last_updated: '2026-12-16'
+doc_revision: '2026.12'
 ---
 # EncAbsBits/AuxEncAbsBits
 
@@ -26,7 +26,7 @@ Range 12–45 bits, default 22.
 
 $$\text{ReadingCycle} = 2^{\,\text{EncAbsBits} - \text{EncAbsMB}}$$
 
-`ReadingCycle` is the size of one full turn of the masked absolute word. If `EncAbsBits ≥ 32` the firmware sets `ReadingCycle = 0` (no software wrap handling — the value fills the 32-bit word).
+`ReadingCycle` is the size of one full turn of the masked absolute word. If `EncAbsBits ≥ 32` the firmware sets `ReadingCycle = 0`, because the value does not fit its 32-bit storage. See [32-bit words](#32-bit-words).
 
 Each control cycle the raw reading is first right-shifted by [EncAbsMB](EncAbsMB-AuxEncAbsMB.md), then direction-handled, then accumulated; the delta between consecutive cycles is corrected by ±`ReadingCycle` when the masked reading wraps past its top or bottom quarter. So `EncAbsBits` indirectly sets both ends of the wrap window.
 
@@ -34,9 +34,29 @@ The bit layout the controller assumes for an absolute word is:
 
 ![Absolute-encoder word bit layout](EncAbsBits-layout.svg)
 
-The full word is `EncAbsBits` wide. The lowest `EncAbsMB` bits are discarded; what remains is the meaningful position. The high bits act as the multi-turn count and the low bits as the single-turn (within-one-revolution) position — see [EncAbsMB](EncAbsMB-AuxEncAbsMB.md) for the multi-turn split. The controller treats this as one contiguous unsigned word: it does **not** decode the multi-turn and single-turn halves separately, and `EncAbsMB` is a count of low bits to discard, not a selector for how many multi-turn bits the encoder carries. If the encoder reports more single-turn resolution than you want to accumulate, raise `EncAbsMB`; the high/low naming is only a description of where the turn boundary falls in the masked word.
+The full word is `EncAbsBits` wide. The lowest `EncAbsMB` bits are discarded; what remains is the meaningful position. The high bits act as the multi-turn count and the low bits as the single-turn (within-one-revolution) position — see [EncAbsMB](EncAbsMB-AuxEncAbsMB.md) for the multi-turn split. The controller treats this as one contiguous word: it does **not** decode the multi-turn and single-turn halves separately, and `EncAbsMB` is a count of low bits to discard, not a selector for how many multi-turn bits the encoder carries. If the encoder reports more single-turn resolution than you want to accumulate, raise `EncAbsMB`; the high/low naming is only a description of where the turn boundary falls in the masked word.
 
 Changing `EncAbsBits` on a brushless motor invalidates the commutation (the count-to-electrical-angle mapping changes), so the controller flags that commutation must be repeated.
+
+### 32-bit words
+
+A 32-bit word reaches 2^31 counts in the middle of its range (2147.48 mm at 1 nm per count). How the upper half is read depends on the product and firmware:
+
+| Product | Position at power-up with a raw word of 2^31 or more |
+|---|---|
+| AGM800 and AGM800-EC, firmware with the unsigned-word fix (see the release notes) | The unsigned word, so the same as after travelling there |
+| AGM800 and AGM800-EC, earlier firmware | 2^32 counts too low: the word is read as signed |
+| Standalone controllers | The word is read as signed; positions are 32-bit |
+
+With the fix:
+
+- The position counts continuously across 2^31 and across the encoder's own wrap (from 2^32 − 1 to 0), for any `EncAbsMB`.
+- The word itself still repeats after 2^32 counts. If the travel crosses the encoder's own wrap, power-up on the two sides of it gives positions one full word apart. Mount or preset the encoder so that the travel does not cross the wrap.
+- With [EncDir](EncDir-AuxEncDir.md) reversed, the reading is the negative of the word, because `ReadingCycle` is 0.
+- [EncAbsVal](EncAbsVal-AuxEncAbsVal.md) is a signed 32-bit value, so it still reads negative from 2^31 counts when `EncAbsMB` is 0.
+
+> [!warning]
+> Updating to firmware with the fix moves the power-up position by 2^32 counts (2^(32 − `EncAbsMB`) with low bits removed) on every axis that stands at a raw word of 2^31 or more. Before updating, check [EncAbsOff](EncAbsOff-AuxEncAbsOff.md), the software limits and the taught points of axes with `EncAbsBits = 32`.
 
 ### BiSS-C frame and read cycle
 

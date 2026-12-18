@@ -1,7 +1,7 @@
 ---
 summary: 绝对式编码器读数的位数。
-last_updated: '2026-10-16'
-doc_revision: '2026.10'
+last_updated: '2026-12-16'
+doc_revision: '2026.12'
 language: zh-CN
 ---
 # EncAbsBits/AuxEncAbsBits
@@ -27,7 +27,7 @@ language: zh-CN
 
 $$\text{ReadingCycle} = 2^{\,\text{EncAbsBits} - \text{EncAbsMB}}$$
 
-`ReadingCycle` 是掩码后绝对字的一整圈大小。如果 `EncAbsBits ≥ 32`，固件将 `ReadingCycle = 0`（无软件回绕处理——该值填满 32 位字）。
+`ReadingCycle` 是掩码后绝对字的一整圈大小。如果 `EncAbsBits ≥ 32`，该值超出其 32 位存储范围，固件将 `ReadingCycle` 设为 0。参见 [32 位字](#32-位字)。
 
 每个控制周期，原始读数首先右移 [EncAbsMB](EncAbsMB-AuxEncAbsMB.md) 位，然后进行方向处理，再进行累加；当掩码读数越过其顶部或底部四分之一回绕时，相邻周期之间的差值会以 ±`ReadingCycle` 修正。因此 `EncAbsBits` 间接设定了回绕窗口的两端。
 
@@ -35,9 +35,29 @@ $$\text{ReadingCycle} = 2^{\,\text{EncAbsBits} - \text{EncAbsMB}}$$
 
 ![绝对式编码器字位布局](EncAbsBits-layout.svg)
 
-完整字宽为 `EncAbsBits`。最低的 `EncAbsMB` 位被丢弃；剩余的是有意义的位置。高位作为多圈计数，低位作为单圈（一转之内）位置——有关多圈拆分参见 [EncAbsMB](EncAbsMB-AuxEncAbsMB.md)。控制器将其视为一个连续的无符号字：它**不**单独解码多圈和单圈两部分，并且 `EncAbsMB` 是要丢弃的低位计数，而非选择编码器携带多少多圈位的选择器。如果编码器报告的单圈分辨率超过你想要累加的范围，可增大 `EncAbsMB`；高/低命名只是对掩码字中圈边界落点的描述。
+完整字宽为 `EncAbsBits`。最低的 `EncAbsMB` 位被丢弃；剩余的是有意义的位置。高位作为多圈计数，低位作为单圈（一转之内）位置——有关多圈拆分参见 [EncAbsMB](EncAbsMB-AuxEncAbsMB.md)。控制器将其视为一个连续的字：它**不**单独解码多圈和单圈两部分，并且 `EncAbsMB` 是要丢弃的低位计数，而非选择编码器携带多少多圈位的选择器。如果编码器报告的单圈分辨率超过你想要累加的范围，可增大 `EncAbsMB`；高/低命名只是对掩码字中圈边界落点的描述。
 
 在无刷电机上更改 `EncAbsBits` 会使换相失效（计数到电角度的映射发生变化），因此控制器会标记必须重新进行换相。
+
+### 32 位字
+
+32 位字在量程中点达到 2^31 计数（每计数 1 nm 时为 2147.48 mm）。上半段如何读取取决于产品和固件：
+
+| 产品 | 原始字为 2^31 或以上时的上电位置 |
+|---|---|
+| AGM800 和 AGM800-EC，含无符号字修复的固件（见发布说明） | 按无符号字读取，与运动到该处后的位置相同 |
+| AGM800 和 AGM800-EC，更早的固件 | 偏低 2^32 计数：该字按有符号数读取 |
+| 独立控制器 | 该字按有符号数读取；位置为 32 位 |
+
+使用含修复的固件时：
+
+- 无论 `EncAbsMB` 取何值，位置在跨越 2^31 和编码器自身回绕点（从 2^32 − 1 到 0）时都连续计数。
+- 该字本身每 2^32 计数仍会重复。如果行程跨越编码器自身的回绕点，在其两侧上电得到的位置相差一整个字。安装或预设编码器时，应使行程不跨越回绕点。
+- [EncDir](EncDir-AuxEncDir.md) 为反向时，由于 `ReadingCycle` 为 0，读数为该字的负值。
+- [EncAbsVal](EncAbsVal-AuxEncAbsVal.md) 是有符号 32 位值，因此当 `EncAbsMB` 为 0 时，从 2^31 计数起仍读为负数。
+
+> [!warning]
+> 升级到含修复的固件后，凡是停在原始字为 2^31 或以上处的轴，上电位置都会移动 2^32 计数（移除低位时为 2^(32 − `EncAbsMB`)）。升级前，请检查 `EncAbsBits = 32` 的轴的 [EncAbsOff](EncAbsOff-AuxEncAbsOff.md)、软件限位和示教点。
 
 ### BiSS-C 帧与读取周期
 
