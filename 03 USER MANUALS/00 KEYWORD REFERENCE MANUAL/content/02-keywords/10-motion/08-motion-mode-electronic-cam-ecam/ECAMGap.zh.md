@@ -28,7 +28,7 @@ language: zh-CN
 ---
 # ECAMGap
 
-> **AGM800-EC** — 实际控制频率为 16,000 Hz；凸轮插值仍采用 `2^14` 定点域。下文的插值数值限值不会仅因实际时钟不同而按比例改变。 参见 [AGM800-EC 时间与单位](../../01-system/03-timing/AGM800-EC-units.zh.md)。
+> **AGM800-EC、AGD155-EC、AGD156-EC、AGD101-EC** — 控制频率为 16,000 Hz，因此相邻凸轮表条目的差值最大约为 `134 217` 用户单位，而不是下文给出的限值。参见 [16,000 Hz 下的时间与单位](../../01-system/03-timing/AGM800-EC-units.zh.md)。
 
 相邻 ECAM 主轴值之间的线性间距；其符号决定曲线方向。
 
@@ -65,7 +65,7 @@ PosRef = C + GenData[i1] + frac * (GenData[i2] - GenData[i1]) + cycle_offset
 
 插值后的从动件参考在每个控制周期还会被钳位至软件位置限位：若计算得到的 `PosRef` 将超过 [FwdPLim](../../06-protections/03-motion/position-limit-protection/FwdPLim.md)，则保持在 `FwdPLim`；若将低于 [RevPLim](../../06-protections/03-motion/position-limit-protection/RevPLim.md)，则保持在 `RevPLim`。该钳位作用于最终参考值（与 [ECAMStart](ECAMStart.md) / [ECAMEnd](ECAMEnd.md) 中描述的开始前/结束后对 `GenData[ECAMStart]` / `GenData[ECAMEnd]` 的钳位相互独立），因此表值超出位置限位的凸轮曲线将使从动件在限位处展平。
 
-由于插值以完整内部精度计算，相邻凸轮表条目的差值不得超过由产品采样频率决定的内部限值。在标准 16 384 Hz 控制频率（v4 和 v5 所有出货配置均采用）下，该限值约为 `131 071` 用户单位；违反此限制的曲线将在 [Begin](../04-motion-command/Begin.md) 时被拒绝。
+由于插值以完整内部精度计算，相邻凸轮表条目的差值不得超过由产品采样频率决定的内部限值。控制频率为 16 384 Hz 时，该限值约为 `131 071` 用户单位，16 000 Hz 时约为 `134 217`；违反此限制的曲线将在 [Begin](../04-motion-command/Begin.md) 时被拒绝。
 
 ### 方向
 

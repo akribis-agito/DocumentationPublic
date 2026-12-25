@@ -22,10 +22,12 @@ attributes:
   scaling: 1.0
   implemented: final
 overrides: {}
-last_updated: '2026-12-13'
+last_updated: '2026-12-18'
 doc_revision: '2026.12'
 ---
 # EncAbsErrTime
+
+> **AGM800-EC, AGD155-EC, AGD156-EC, AGD101-EC** — The value counts control cycles of 62.5 µs, so the tolerated time is `EncAbsErrTime / 16000` seconds. The same value is 2.4% longer than on a 16,384 Hz product. See [Timing and units at 16,000 Hz](../../01-system/03-timing/AGM800-EC-units.md).
 
 Number of control cycles an absolute-encoder error/warning/CRC condition may persist before the axis faults; -1 disables monitoring.
 

@@ -28,6 +28,8 @@ language: zh-CN
 ---
 # HallOnlyFilt
 
+> **AGM800-EC、AGD155-EC、AGD156-EC、AGD101-EC** — 滤波器每个 62.5 µs 的控制周期运行一次。相同的值得到的时间常数比 16,384 Hz 产品长 2.4%。参见 [16,000 Hz 下的时间与单位](../01-system/03-timing/AGM800-EC-units.zh.md)。
+
 在仅霍尔换相模式下，对基于霍尔传感器的换相角施加的数字滤波器。
 
 ## 概述

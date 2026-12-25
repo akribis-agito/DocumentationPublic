@@ -21,34 +21,11 @@ attributes:
   default: 0
   scaling: 1.0
   implemented: final
-overrides:
-  agd155-ec:
-    units: scaling
-    scaling: 1.048576
-  agd155-ec-var34:
-    units: scaling
-    scaling: 1.048576
-  agd155-ec-var34-3:
-    units: scaling
-    scaling: 1.048576
-  agd156-ec:
-    units: scaling
-    scaling: 1.048576
-  agd101-ec-34a:
-    units: scaling
-    scaling: 1.048576
-  agd101-ec-17a:
-    units: scaling
-    scaling: 1.048576
-  agm800-ec:
-    units: scaling
-    scaling: 1.048576
-last_updated: '2026-10-10'
-doc_revision: '2026.11'
+overrides: {}
+last_updated: '2026-12-18'
+doc_revision: '2026.12'
 ---
 # ddPosRef
-
-> **AGM800-EC** — The keyword conversion uses the 16,000 Hz control rate and an internal-to-external factor of `1.048576`. Reads divide by this factor; accepted writes multiply by it, with rounding for integer values. Embedded `UsrUnits`, `AuxUsrUnits` and `PDUsrUnits` ratios do not scale this keyword on AGM800-EC. User-unit descriptions below apply to products that use embedded scaling; use the EC conversion described here for AGM800-EC. See [AGM800-EC timing and units](../../01-system/03-timing/AGM800-EC-units.md).
 
 Acceleration reference, the second derivative of the position reference PosRef.
 
@@ -66,10 +43,10 @@ Every control cycle the controller produces `ddPosRef` by one of two methods, ch
 - **Derivative mode** (`FFWMode` = 0) — the acceleration is computed as the **second difference** of the fully post-processed position reference, the shaped and filtered signal the position loop itself uses:
 
 $$
-\text{ddPosRef} = \left( P_k - 2P_{k-1} + P_{k-2} \right) \times 2^{n}
+\text{ddPosRef} = \left( P_k - 2P_{k-1} + P_{k-2} \right) \times f_s^{2}
 $$
 
-where $P$ is the shaped+filtered position reference and $n$ is the sample-rate exponent (`SAMPLE_FREQUENCY_TWO_POWER`, 14 at the standard 16 kHz control rate, 15 at 32 kHz, 16 at 64 kHz).
+where $P$ is the shaped+filtered position reference in counts and $f_s$ is the control rate in samples per second (16,384 on most products, 16,000 on AGM800-EC, AGD155-EC, AGD156-EC and AGD101-EC), so the result is in counts/s².
 
 ### Which mode is selected
 

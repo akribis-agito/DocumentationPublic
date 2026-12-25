@@ -1,6 +1,6 @@
 # Push Events
 
-> **AGM800-EC** — 事件时间戳按 `timeSec + timeTick / 16000` 秒解码。每个 `timeTick` 单位为 62.5 µs，16 个周期的更新步长为 1 ms。数据包布局不变。下文的 16384 除数适用于传统 AGM800。 参见 [AGM800-EC 时间与单位](../03-timing/AGM800-EC-units.zh.md)。
+> **AGM800-EC** — 事件时间戳按 `timeSec + timeTick / 16000` 秒解码。每个 `timeTick` 单位为 62.5 µs，16 个周期的更新步长为 1 ms。数据包布局不变。下文的 16384 除数适用于 AGM800。 参见 [16,000 Hz 下的时间与单位](../03-timing/AGM800-EC-units.zh.md)。
 
 **概述：**
 

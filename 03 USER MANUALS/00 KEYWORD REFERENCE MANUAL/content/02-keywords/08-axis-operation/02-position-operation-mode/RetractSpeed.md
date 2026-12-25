@@ -27,33 +27,10 @@ overrides:
     range:
     - -20000000000
     - 20000000000
-  agd155-ec:
-    units: scaling
-    scaling: 1.024
-  agd155-ec-var34:
-    units: scaling
-    scaling: 1.024
-  agd155-ec-var34-3:
-    units: scaling
-    scaling: 1.024
-  agd156-ec:
-    units: scaling
-    scaling: 1.024
-  agd101-ec-34a:
-    units: scaling
-    scaling: 1.024
-  agd101-ec-17a:
-    units: scaling
-    scaling: 1.024
-  agm800-ec:
-    units: scaling
-    scaling: 1.024
-last_updated: '2026-11-30'
-doc_revision: '2026.11'
+last_updated: '2026-12-16'
+doc_revision: '2026.12'
 ---
 # RetractSpeed
-
-> **AGM800-EC** — The keyword conversion uses the 16,000 Hz control rate and an internal-to-external factor of `1.024`. Reads divide by this factor; accepted writes multiply by it, with rounding for integer values. Embedded `UsrUnits`, `AuxUsrUnits` and `PDUsrUnits` ratios do not scale this keyword on AGM800-EC. User-unit descriptions below apply to products that use embedded scaling; use the EC conversion described here for AGM800-EC. See [AGM800-EC timing and units](../../01-system/03-timing/AGM800-EC-units.md).
 
 Maximum velocity of the point-to-point move on entry to position mode.
 

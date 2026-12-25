@@ -28,7 +28,7 @@ language: zh-CN
 ---
 # MapType
 
-> **AGM800-EC** — 此产品的经过时间应按 **16,000 个控制周期/s（每周期 62.5 µs）** 计算。下文的 16,384 Hz 时间换算和示例描述传统配置。`2^14` 等定点比例保持不变。 参见 [AGM800-EC 时间与单位](../01-system/03-timing/AGM800-EC-units.zh.md)。
+> **AGM800-EC、AGD155-EC、AGD156-EC、AGD101-EC** — 这些产品的经过时间应按 **16,000 个控制周期/s（每周期 62.5 µs）** 计算。下文的 16,384 Hz 时间换算和示例描述 16,384 Hz 产品。 参见 [16,000 Hz 下的时间与单位](../01-system/03-timing/AGM800-EC-units.zh.md)。
 
 选择误差映射维度（关闭、1D、2D 或 3D）。
 
@@ -55,7 +55,7 @@ language: zh-CN
 
 写入 `MapType` **不会**突然开启或关闭修正。控制器保留一份活动类型的单独内部副本和一个 0..1 斜坡计数器：
 
-- **接入**（将 `MapType` 由 0 写为 1/2/3）：内部类型立即被设置，斜坡计数器从 0 开始，以 [MapErrOnStep](MapErrOnStep.md) 设定的速率向 `16384` 的满刻度（在 16 kHz 基本采样率下为一秒）攀升。在达到满刻度之前，修正值按 `counter / 16384` 缩放，因此修正值（以及 [MapErrOffset](MapErrOffset.md) 分量）平滑淡入，没有位置阶跃。
+- **接入**（将 `MapType` 由 0 写为 1/2/3）：内部类型立即被设置，斜坡计数器从 0 开始，以 [MapErrOnStep](MapErrOnStep.md) 设定的速率向等于控制频率的满刻度（`16384`，16,000 Hz 产品上为 `16000`）攀升，因此接入耗时 `1 / MapErrOnStep` 秒。在达到满刻度之前，修正值按 `counter / 满刻度` 缩放，因此修正值（以及 [MapErrOffset](MapErrOffset.md) 分量）平滑淡入，没有位置阶跃。
 - **退出**（将 `MapType` 写为 0）：用户值变为 0，但内部类型仍保持活动，修正值**向下**斜坡；只有当计数器达到 0 时，内部类型才恢复为关闭。当 [MapErrOnStep](MapErrOnStep.md) = 0 时，接入/退出转换是即时的（一个周期）。
 
 此斜坡逻辑由 `MapType`、[MapErrOnStep](MapErrOnStep.md)、[MapErrOffset](MapErrOffset.md) 和 [MapErrOffRamp](MapErrOffRamp.md) 共享。接入也可在回零序列期间自动执行。

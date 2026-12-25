@@ -21,34 +21,11 @@ attributes:
   default: 0
   scaling: 1.0
   implemented: final
-overrides:
-  agd155-ec:
-    units: scaling
-    scaling: 1.073741824
-  agd155-ec-var34:
-    units: scaling
-    scaling: 1.073741824
-  agd155-ec-var34-3:
-    units: scaling
-    scaling: 1.073741824
-  agd156-ec:
-    units: scaling
-    scaling: 1.073741824
-  agd101-ec-34a:
-    units: scaling
-    scaling: 1.073741824
-  agd101-ec-17a:
-    units: scaling
-    scaling: 1.073741824
-  agm800-ec:
-    units: scaling
-    scaling: 1.073741824
-last_updated: '2026-10-10'
-doc_revision: '2026.11'
+overrides: {}
+last_updated: '2026-12-18'
+doc_revision: '2026.12'
 ---
 # dddPosRef
-
-> **AGM800-EC** — The keyword conversion uses the 16,000 Hz control rate and an internal-to-external factor of `1.073741824`. Reads divide by this factor; accepted writes multiply by it, with rounding for integer values. Embedded `UsrUnits`, `AuxUsrUnits` and `PDUsrUnits` ratios do not scale this keyword on AGM800-EC. User-unit descriptions below apply to products that use embedded scaling; use the EC conversion described here for AGM800-EC. See [AGM800-EC timing and units](../../01-system/03-timing/AGM800-EC-units.md).
 
 Jerk reference, the third derivative of the position reference PosRef.
 
@@ -66,10 +43,10 @@ Unlike the velocity and acceleration references, `dddPosRef` is only *applied* w
 - **Derivative mode** (`FFWMode` = 0) — the jerk is the **first difference of the acceleration reference**, which makes it the third difference of the position reference:
 
 $$
-\text{dddPosRef} = \left( \text{ddPosRef}_k - \text{ddPosRef}_{k-1} \right) \times 2^{n}
+\text{dddPosRef} = \left( \text{ddPosRef}_k - \text{ddPosRef}_{k-1} \right) \times f_s
 $$
 
-where $n$ is the sample-rate exponent (`SAMPLE_FREQUENCY_TWO_POWER`, 14 at the standard 16 kHz control rate, 15 at 32 kHz, 16 at 64 kHz).
+where $f_s$ is the control rate in samples per second (16,384 on most products, 16,000 on AGM800-EC, AGD155-EC, AGD156-EC and AGD101-EC), so the result is in counts/s³.
 
 The mode-selection conditions are described under [ddPosRef](ddPosRef.md) — trajectory mode requires a smooth profile with input shaping, the profiler jerk limit and the position-reference filter all off.
 

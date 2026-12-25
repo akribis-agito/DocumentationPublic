@@ -20,17 +20,12 @@ attributes:
   default: 0
   scaling: 1.0
   implemented: final
-overrides:
-  agm800-ec:
-    units: scaling
-    scaling: 1.024
-last_updated: '2026-11-30'
-doc_revision: '2026.11'
+overrides: {}
+last_updated: '2026-12-13'
+doc_revision: '2026.12'
 language: zh-CN
 ---
 # FricVStribNeg
-
-> **AGM800-EC** — 关键字换算采用 16,000 Hz 控制频率，内部值与外部值之间的比例为 `1.024`。读取时除以此系数；允许的写入操作乘以此系数，整数值需舍入。参见 [AGM800-EC 时间与单位](../../02-keywords/01-system/03-timing/AGM800-EC-units.zh.md)。
 
 负方向的 Stribeck 速度，单位为 counts/s（方法 1 和 5）。
 

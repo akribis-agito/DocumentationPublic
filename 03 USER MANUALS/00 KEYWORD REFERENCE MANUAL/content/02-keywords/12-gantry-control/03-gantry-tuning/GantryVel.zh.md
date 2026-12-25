@@ -27,27 +27,6 @@ overrides:
     range:
     - -2251799813685248
     - 2251799813685247
-  agd155-ec:
-    units: scaling
-    scaling: 1.024
-  agd155-ec-var34:
-    units: scaling
-    scaling: 1.024
-  agd155-ec-var34-3:
-    units: scaling
-    scaling: 1.024
-  agd156-ec:
-    units: scaling
-    scaling: 1.024
-  agd101-ec-34a:
-    units: scaling
-    scaling: 1.024
-  agd101-ec-17a:
-    units: scaling
-    scaling: 1.024
-  agm800-ec:
-    units: scaling
-    scaling: 1.024
 last_updated: '2026-11-30'
 doc_revision: '2026.11'
 language: zh-CN

@@ -21,35 +21,12 @@ attributes:
   default: 0
   scaling: 1.0
   implemented: final
-overrides:
-  agd155-ec:
-    units: scaling
-    scaling: 1.073741824
-  agd155-ec-var34:
-    units: scaling
-    scaling: 1.073741824
-  agd155-ec-var34-3:
-    units: scaling
-    scaling: 1.073741824
-  agd156-ec:
-    units: scaling
-    scaling: 1.073741824
-  agd101-ec-34a:
-    units: scaling
-    scaling: 1.073741824
-  agd101-ec-17a:
-    units: scaling
-    scaling: 1.073741824
-  agm800-ec:
-    units: scaling
-    scaling: 1.073741824
+overrides: {}
 last_updated: '2026-10-10'
 doc_revision: '2026.11'
 language: zh-CN
 ---
 # dddPosRef
-
-> **AGM800-EC** — 关键字换算采用 16,000 Hz 控制频率，内部值与外部值之间的比例为 `1.073741824`。读取时除以此系数；允许的写入操作乘以此系数，整数值需舍入。在 AGM800-EC 上，嵌入式 `UsrUnits`、`AuxUsrUnits` 和 `PDUsrUnits` 比例不缩放此关键字。下文的用户单位说明适用于使用嵌入式缩放的产品；AGM800-EC 应采用此处的 EC 换算。 参见 [AGM800-EC 时间与单位](../../01-system/03-timing/AGM800-EC-units.zh.md)。
 
 加加速度参考，即位置参考 PosRef 的三阶微分。
 
@@ -67,10 +44,10 @@ language: zh-CN
 - **微分模式**（`FFWMode` = 0）——加加速度为**加速度参考的一阶差分**，因而是位置参考的三阶差分：
 
 $$
-\text{dddPosRef} = \left( \text{ddPosRef}_k - \text{ddPosRef}_{k-1} \right) \times 2^{n}
+\text{dddPosRef} = \left( \text{ddPosRef}_k - \text{ddPosRef}_{k-1} \right) \times f_s
 $$
 
-其中 $n$ 为采样率指数（`SAMPLE_FREQUENCY_TWO_POWER`，在标准 16 kHz 控制周期下为 14，32 kHz 下为 15，64 kHz 下为 16）。
+其中 $f_s$ 为控制频率（每秒采样数：大多数产品为 16,384，AGM800-EC、AGD155-EC、AGD156-EC 和 AGD101-EC 为 16,000），因此结果以计数/s³ 表示。
 
 模式选择条件见 [ddPosRef](ddPosRef.md)——轨迹模式要求平滑轮廓，且输入整形、轮廓发生器加加速度限制和位置参考滤波器均关闭。
 

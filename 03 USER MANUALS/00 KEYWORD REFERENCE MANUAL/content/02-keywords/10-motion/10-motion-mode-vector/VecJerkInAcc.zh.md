@@ -21,28 +21,7 @@ attributes:
   default: 100000000.0
   scaling: 1.0
   implemented: final
-overrides:
-  agd155-ec:
-    units: scaling
-    scaling: 1.073741824
-  agd155-ec-var34:
-    units: scaling
-    scaling: 1.073741824
-  agd155-ec-var34-3:
-    units: scaling
-    scaling: 1.073741824
-  agd156-ec:
-    units: scaling
-    scaling: 1.073741824
-  agd101-ec-34a:
-    units: scaling
-    scaling: 1.073741824
-  agd101-ec-17a:
-    units: scaling
-    scaling: 1.073741824
-  agm800-ec:
-    units: scaling
-    scaling: 1.073741824
+overrides: {}
 last_updated: '2026-11-30'
 doc_revision: '2026.11'
 language: zh-CN

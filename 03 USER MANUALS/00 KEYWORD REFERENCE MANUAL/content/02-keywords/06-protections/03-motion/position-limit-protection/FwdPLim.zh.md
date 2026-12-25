@@ -25,8 +25,12 @@ overrides:
   ci-master:
     data_type: int64
     range:
-    - -2251799813685248
-    - 2251799813685247
+    - -562949953421312
+    - 562949953421311
+  agm800-ec:
+    range:
+    - -576460752303424
+    - 576460752303423
 last_updated: '2026-11-30'
 doc_revision: '2026.11'
 language: zh-CN
@@ -50,10 +54,10 @@ language: zh-CN
 **1. 预先制动（在限位处规划停止）。** 当点到点 / 点动曲线正在运行时，规划器通过停止距离的平方根公式，持续计算在当前减速度下仍能恰好停在 `FwdPLim` 处的最大速度：
 
 ```text
-DecelerationSpeed = -Decel·T + sqrt(Decel²·T² + 2·Decel·(FwdPLim·2^k - PosRef)·T)
+DecelerationSpeed = -Decel·T + sqrt(Decel²·T² + 2·Decel·(FwdPLim - PosRef))
 ```
 
-其中 `T` 是控制周期时间，`k` 是固件的采样频率二的幂常数（默认 16 kHz 版本为 14，快速采样 65 kHz 版本为 16）。如果规划速度超过 `DecelerationSpeed`，则将其钳位到该值，从而使轴减速并以零速度到达 `FwdPLim`，而不会过冲。
+其中 `T` 是控制周期（大多数产品为 1/16,384 s，AGM800-EC、AGD155-EC、AGD156-EC 和 AGD101-EC 为 1/16,000 s），距离 `FwdPLim - PosRef` 以计数为单位，包括参考的小数部分。如果规划速度超过 `DecelerationSpeed`，则将其钳位到该值，从而使轴减速并以零速度到达 `FwdPLim`，而不会过冲。
 
 **2. 参考越过限位时的停止请求。** 如果整形/滤波后的参考在正向运动时确实越过了 `FwdPLim`，规划器会在 [MotionStat](../../../10-motion/05-motion-status/MotionStat.md) 中发出停止请求，并记录 [MotionReason](../../../10-motion/05-motion-status/MotionReason.md) = 7（运动在正向软件限位处结束）。当该原因生效时，停止使用紧急减速 `EmrgDec`，而非常规的 `Decel`。
 
@@ -83,7 +87,7 @@ DecelerationSpeed = -Decel·T + sqrt(Decel²·T² + 2·Decel·(FwdPLim·2^k - Po
 - **未到达限位但参考已越过：** 硬钳位在每个周期都生效，因此即使规划器配置错误，参考位置也不能超过 `FwdPLim`。
 - **不引发故障：** 位置限位制动是一次受控减速；它**不会**引发 [ConFlt](../../../07-status-and-faults/ConFlt.md)，也不与 [ProtectMask](../../01-general-protection/ProtectMask.md) 交互。其原因仅出现在 [MotionReason](../../../10-motion/05-motion-status/MotionReason.md) 中。
 - **运动中无法更改：** `FwdPLim` 受 `ok_in_motion: false` 门控——运动期间写入会被拒绝。
-- **范围溢出：** v4 关键字范围为 `−2147483648…2147483647`；v5 扩展到 ±2^51（参见前置数据 `central-i.v5` 覆盖）。
+- **范围溢出：** 驱动器上的关键字范围为 `−2147483648…2147483647`。在 Central-i 主站上为 `−562949953421312…562949953421311`（±2^49 计数），在 AGM800-EC 上为 `−576460752303424…576460752303423`：即 64 位参考在该控制频率下所能保存的最大位置。
 
 ## 示例
 

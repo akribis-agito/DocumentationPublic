@@ -32,7 +32,7 @@ language: zh-CN
 
 ## 概述
 
-`RefOffsetSamp` 设置在斜坡接入位置修正时，施加参考偏置所经历的伺服采样数。它与 [RefOffsetStep](RefOffsetStep.md)（设置每采样偏置量）配合工作，二者共同控制将位置修正逐步引入参考轨迹的渐进程度。它是轴相关参数，不保存至闪存，可在任意时刻更改，包括运动期间。
+`RefOffsetSamp` 设置在斜坡接入位置修正时，施加参考偏置所经历的伺服采样数。它与 [RefOffsetStep](RefOffsetStep.md)（设置修正的速度）配合工作，二者共同控制将位置修正逐步引入参考轨迹的渐进程度。它是轴相关参数，不保存至闪存，可在任意时刻更改，包括运动期间。
 
 ## 工作原理
 
@@ -41,7 +41,7 @@ language: zh-CN
 1. 将 `RefOffsetSamp` 减一，且
 2. 将 [RefOffsetStep](RefOffsetStep.md) 累加至高精度参考累加器（然后据此重新导出 [PosRef](../01-kinematics-status/PosRef.md)）。
 
-因此注入的总位置偏移约为 `RefOffsetStep × RefOffsetSamp`（以累加器单位计），按每周期一步分摊，叠加在规划器生成的内容之上。该注入直接加到参考上，因此**不**受 [Accel](Accel.md)/[Decel](Decel.md) 的速率限制——应保持 `RefOffsetStep` 较小，使由此产生的速度突变保持在伺服的能力范围内。
+因此注入的总位置偏移为 `RefOffsetStep × RefOffsetSamp / 控制频率` 个计数，按每周期一步分摊，叠加在规划器生成的内容之上。该注入直接加到参考上，因此**不**受 [Accel](Accel.md)/[Decel](Decel.md) 的速率限制——应保持 `RefOffsetStep` 较小，使由此产生的速度突变保持在伺服的能力范围内。
 
 该修正**仅在运动进行期间**施加。若在计数耗尽前运动结束（或请求停止），控制器会将 `RefOffsetSamp = 0`，以免残留偏置带入下一次运动。
 
@@ -69,5 +69,5 @@ ARefOffsetSamp      ; query current value
 
 ## 另请参阅
 
-- [RefOffsetStep](RefOffsetStep.md) — 每采样偏置量
+- [RefOffsetStep](RefOffsetStep.md) — 修正的速度
 - [PosRef](../01-kinematics-status/PosRef.md) — 偏置注入的目标参考

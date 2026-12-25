@@ -22,8 +22,8 @@ attributes:
   scaling: 1.0
   implemented: final
 overrides: {}
-last_updated: '2026-05-29'
-doc_revision: '2026.06'
+last_updated: '2026-12-18'
+doc_revision: '2026.12'
 ---
 # dPosRefFilt
 
@@ -46,7 +46,7 @@ $$
 - **Range / default:** `20000` to `1000000` (i.e. 200 Hz to 10000 Hz), default `1000000`.
 - **Units:** Hz/100.
 
-**Note:** the low-pass filter is bypassed (no filtering) when the cutoff exceeds 8192 Hz; at the default of `1000000` the reference velocity passes through unfiltered.
+**Note:** the low-pass filter is bypassed (no filtering) when the cutoff is above half the control rate: 8192 Hz on a 16,384 Hz product, 8000 Hz on a 16,000 Hz product. At the default the reference velocity passes through unfiltered.
 
 ## Examples
 
@@ -57,7 +57,7 @@ AdPosRefFilt        ; read the reference-velocity filter cutoff
 
 ### Worked example: choosing a cut-off
 
-Suppose the motion profile generates reference-velocity steps with significant content up to a few kHz, and the position loop is operating with a bandwidth around 200 Hz. A cut-off of `dPosRefFilt = 100000` (1000 Hz) leaves the velocity feed-forward following all profile content the position loop can react to while filtering quantisation jitter above 1 kHz. Increasing the cut-off above the bypass threshold (`dPosRefFilt > 819200`, i.e. 8192 Hz) — for example the default `1000000` — leaves the reference velocity unfiltered.
+Suppose the motion profile generates reference-velocity steps with significant content up to a few kHz, and the position loop is operating with a bandwidth around 200 Hz. A cut-off of `dPosRefFilt = 100000` (1000 Hz) leaves the velocity feed-forward following all profile content the position loop can react to while filtering quantisation jitter above 1 kHz. Increasing the cut-off above the bypass threshold (`dPosRefFilt > 819200`, i.e. 8192 Hz, on a 16,384 Hz product) — for example the default — leaves the reference velocity unfiltered.
 
 ## See also
 

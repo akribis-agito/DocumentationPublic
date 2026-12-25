@@ -25,10 +25,14 @@ overrides:
   ci-master:
     data_type: int64
     range:
-    - -2251799813685248
-    - 2251799813685247
-last_updated: '2026-11-30'
-doc_revision: '2026.11'
+    - -562949953421312
+    - 562949953421311
+  agm800-ec:
+    range:
+    - -576460752303424
+    - 576460752303423
+last_updated: '2026-12-18'
+doc_revision: '2026.12'
 ---
 # RevPLim
 
@@ -73,7 +77,7 @@ Beyond the one-shot [MotionReason](../../../10-motion/05-motion-status/MotionRea
 
 On central-i v5 the limit is stored as a 64-bit position, extending the usable travel range beyond the 32-bit range used on standalone v5 and v4 (see the frontmatter `range` override). The braking and clamping logic is otherwise identical.
 
-> **Formula note (asymmetry):** the reverse-direction firmware formula above does not include the `·2^k` position scaling or the trailing `·T` factor that appear in the forward-direction formula on [FwdPLim](FwdPLim.md). This asymmetry is present in the firmware itself, not an editorial difference.
+> **Formula note:** the reverse-direction formula above mirrors the forward one on [FwdPLim](FwdPLim.md): the firmware computes both from the same distance to the limit, in counts.
 
 ### Edge cases
 
@@ -81,7 +85,7 @@ On central-i v5 the limit is stored as a 64-bit position, extending the usable t
 - **Mode dependency:** the pre-emptive braking and stop-request mechanisms apply to indirect/profiled motion modes. Direct streaming modes drive the reference outside the profiler — the hard clamp still pins it to `RevPLim`, but you do not get a pre-emptive ramp.
 - **No fault raised:** position-limit braking is a controlled deceleration; it does **not** raise a [ConFlt](../../../07-status-and-faults/ConFlt.md) and does not interact with [ProtectMask](../../01-general-protection/ProtectMask.md). The cause appears in [MotionReason](../../../10-motion/05-motion-status/MotionReason.md) only.
 - **Cannot change while in motion:** `RevPLim` is gated `ok_in_motion: false` — writes are rejected during motion.
-- **Range overflow:** v4 keyword range is `−2147483648…2147483647`; v5 extends to ±2^51 (see frontmatter `central-i.v5` override).
+- **Range overflow:** the keyword range is `−2147483648…2147483647` on a drive. On a Central-i master it is `−562949953421312…562949953421311` (±2^49 counts), and on AGM800-EC `−576460752303424…576460752303423`: the largest position the 64-bit reference holds at the control rate.
 
 ## Examples
 

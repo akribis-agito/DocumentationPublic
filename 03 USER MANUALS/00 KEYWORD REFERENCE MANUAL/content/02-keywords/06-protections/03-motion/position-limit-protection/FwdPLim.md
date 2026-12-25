@@ -25,10 +25,14 @@ overrides:
   ci-master:
     data_type: int64
     range:
-    - -2251799813685248
-    - 2251799813685247
-last_updated: '2026-11-30'
-doc_revision: '2026.11'
+    - -562949953421312
+    - 562949953421311
+  agm800-ec:
+    range:
+    - -576460752303424
+    - 576460752303423
+last_updated: '2026-12-18'
+doc_revision: '2026.12'
 ---
 # FwdPLim
 
@@ -49,10 +53,10 @@ The profiler enforces the forward limit in several layered ways:
 **1. Pre-emptive braking (planned stop at the limit).** When a point-to-point / jog profile is running, the profiler continuously computes the maximum velocity from which it could still stop exactly at `FwdPLim` using the active deceleration, via a square-root distance-to-stop formula:
 
 ```text
-DecelerationSpeed = -Decel·T + sqrt(Decel²·T² + 2·Decel·(FwdPLim·2^k - PosRef)·T)
+DecelerationSpeed = -Decel·T + sqrt(Decel²·T² + 2·Decel·(FwdPLim - PosRef))
 ```
 
-where `T` is the control sample time and `k` is the firmware's sample-frequency-two-power constant (14 on the default 16 kHz build, 16 on the fast-sampling 65 kHz build). If the profiled velocity exceeds `DecelerationSpeed`, it is clamped to it, so the axis ramps down and arrives at `FwdPLim` at zero speed rather than overshooting.
+where `T` is the control period (1/16,384 s on most products, 1/16,000 s on AGM800-EC, AGD155-EC, AGD156-EC and AGD101-EC) and the distance `FwdPLim - PosRef` is in counts, including the fractional part of the reference. If the profiled velocity exceeds `DecelerationSpeed`, it is clamped to it, so the axis ramps down and arrives at `FwdPLim` at zero speed rather than overshooting.
 
 **2. Stop request when the reference crosses the limit.** If the shaped/filtered reference does pass `FwdPLim` while moving forward, the profiler raises a stop request in [MotionStat](../../../10-motion/05-motion-status/MotionStat.md) and records [MotionReason](../../../10-motion/05-motion-status/MotionReason.md) = 7 (motion ended at the forward software limit). When that reason is active, the stop uses the emergency deceleration `EmrgDec` rather than the normal `Decel`.
 
@@ -82,7 +86,7 @@ On central-i v5 the limit is stored as a 64-bit position, extending the usable t
 - **Limit not reached but reference past it:** the hard clamp applies on every cycle, so the reference position cannot exceed `FwdPLim` even if the profiler is misconfigured.
 - **No fault raised:** position-limit braking is a controlled deceleration; it does **not** raise a [ConFlt](../../../07-status-and-faults/ConFlt.md) and does not interact with [ProtectMask](../../01-general-protection/ProtectMask.md). The cause appears in [MotionReason](../../../10-motion/05-motion-status/MotionReason.md) only.
 - **Cannot change while in motion:** `FwdPLim` is gated `ok_in_motion: false` — writes are rejected during motion.
-- **Range overflow:** v4 keyword range is `−2147483648…2147483647`; v5 extends to ±2^51 (see frontmatter `central-i.v5` override).
+- **Range overflow:** the keyword range is `−2147483648…2147483647` on a drive. On a Central-i master it is `−562949953421312…562949953421311` (±2^49 counts), and on AGM800-EC `−576460752303424…576460752303423`: the largest position the 64-bit reference holds at the control rate.
 
 ## Examples
 

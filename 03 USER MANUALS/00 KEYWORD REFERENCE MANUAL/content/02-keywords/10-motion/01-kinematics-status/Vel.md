@@ -27,33 +27,10 @@ overrides:
     range:
     - -2251799813685248
     - 2251799813685247
-  agd155-ec:
-    units: scaling
-    scaling: 1.024
-  agd155-ec-var34:
-    units: scaling
-    scaling: 1.024
-  agd155-ec-var34-3:
-    units: scaling
-    scaling: 1.024
-  agd156-ec:
-    units: scaling
-    scaling: 1.024
-  agd101-ec-34a:
-    units: scaling
-    scaling: 1.024
-  agd101-ec-17a:
-    units: scaling
-    scaling: 1.024
-  agm800-ec:
-    units: scaling
-    scaling: 1.024
-last_updated: '2026-11-30'
-doc_revision: '2026.11'
+last_updated: '2026-12-18'
+doc_revision: '2026.12'
 ---
 # Vel
-
-> **AGM800-EC** — The keyword conversion uses the 16,000 Hz control rate and an internal-to-external factor of `1.024`. Reads divide by this factor; accepted writes multiply by it, with rounding for integer values. Embedded `UsrUnits`, `AuxUsrUnits` and `PDUsrUnits` ratios do not scale this keyword on AGM800-EC. User-unit descriptions below apply to products that use embedded scaling; use the EC conversion described here for AGM800-EC. See [AGM800-EC timing and units](../../01-system/03-timing/AGM800-EC-units.md).
 
 Feedback-velocity array; each element is a different velocity-estimation method.
 
@@ -67,7 +44,7 @@ Feedback-velocity array; each element is a different velocity-estimation method.
 
 ### Array elements
 
-All elements are in main user units per second. The base estimate is the per-cycle position change scaled by the sample frequency, i.e. `ΔPos × samples-per-second`. Because the sample rate is a power of two, this scaling is implemented as a left-shift (by 14 bits at the standalone sample rate, by 16 bits at the fast-sampling rate) rather than a multiply.
+All elements are in main user units per second. The base estimate is the per-cycle position change scaled by the sample frequency, i.e. `ΔPos × samples-per-second`. The firmware multiplies by the control rate, 16,384 samples per second on most products and 16,000 on AGM800-EC, AGD155-EC, AGD156-EC and AGD101-EC, so the result is in counts/s at either rate.
 
 | Index | Method |
 |-------|--------|

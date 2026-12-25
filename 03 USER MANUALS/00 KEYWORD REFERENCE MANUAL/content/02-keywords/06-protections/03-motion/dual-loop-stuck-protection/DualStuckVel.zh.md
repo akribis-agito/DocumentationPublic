@@ -21,35 +21,12 @@ attributes:
   default: 40000
   scaling: 1.0
   implemented: final
-overrides:
-  agd155-ec:
-    units: scaling
-    scaling: 1.024
-  agd155-ec-var34:
-    units: scaling
-    scaling: 1.024
-  agd155-ec-var34-3:
-    units: scaling
-    scaling: 1.024
-  agd156-ec:
-    units: scaling
-    scaling: 1.024
-  agd101-ec-34a:
-    units: scaling
-    scaling: 1.024
-  agd101-ec-17a:
-    units: scaling
-    scaling: 1.024
-  agm800-ec:
-    units: scaling
-    scaling: 1.024
+overrides: {}
 last_updated: '2026-11-24'
 doc_revision: '2026.11'
 language: zh-CN
 ---
 # DualStuckVel
-
-> **AGM800-EC** — 关键字换算采用 16,000 Hz 控制频率，内部值与外部值之间的比例为 `1.024`。读取时除以此系数；允许的写入操作乘以此系数，整数值需舍入。在 AGM800-EC 上，嵌入式 `UsrUnits`、`AuxUsrUnits` 和 `PDUsrUnits` 比例不缩放此关键字。下文的用户单位说明适用于使用嵌入式缩放的产品；AGM800-EC 应采用此处的 EC 换算。 参见 [AGM800-EC 时间与单位](../../../01-system/03-timing/AGM800-EC-units.zh.md)。
 
 双环两路反馈之间容许的最大速度差。
 
@@ -87,7 +64,7 @@ if dual-loop is enabled
 - **清除故障：** ConFlt 码 1049 在重新使能（[MotorOn](../../../08-axis-operation/01-general-keywords/MotorOn.md) = 1）或写入 `AConFlt=0` 时清除；[ErrLog](../../../07-status-and-faults/ErrLog.md) 条目仍保留。
 - **HWProtectBits / ProtectMask：** 双环堵转跳闸不可通过 [ProtectMask](../../01-general-protection/ProtectMask.md) 屏蔽（该掩码仅覆盖硬件保护位）。
 
-多轴 CONTROLLER 驱动器在 `DualLoopOn = 1` 且 `AuxAsPDPosOn = 0` 时，使用下一轴经 `DualLoopFact` 缩放的编码器速度进行比较。增益为 1 时，每采样周期 37 个计数对应两个编码器使用的内部 Q14 速度值 606208。早期固件对第二编码器使用未缩放的每周期增量（37）。如果保护阈值是在该固件上整定的，请重新核对，并按本产品规定的单位输入阈值。
+多轴 CONTROLLER 驱动器在 `DualLoopOn = 1` 且 `AuxAsPDPosOn = 0` 时，使用下一轴经 `DualLoopFact` 缩放的编码器速度进行比较。两个速度均以计数/s 表示：增益为 1 时，每周期 37 个计数在 16,384 Hz 下为 606208 计数/s，在 16,000 Hz 下为 592000 计数/s。早期固件对第二编码器使用未缩放的每周期增量（37）。如果保护阈值是在该固件上整定的，请重新核对，并按本产品规定的单位输入阈值。
 
 ## 示例
 

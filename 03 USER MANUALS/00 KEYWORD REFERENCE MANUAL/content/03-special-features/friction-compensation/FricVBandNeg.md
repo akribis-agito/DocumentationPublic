@@ -20,16 +20,11 @@ attributes:
   default: 0
   scaling: 1.0
   implemented: final
-overrides:
-  agm800-ec:
-    units: scaling
-    scaling: 1.024
-last_updated: '2026-12-13'
+overrides: {}
+last_updated: '2026-12-16'
 doc_revision: '2026.12'
 ---
 # FricVBandNeg
-
-> **AGM800-EC** — The keyword conversion uses the 16,000 Hz control rate and an internal-to-external factor of `1.024`. Reads divide by this factor; accepted writes multiply by it, with rounding for integer values. See [AGM800-EC timing and units](../../02-keywords/01-system/03-timing/AGM800-EC-units.md).
 
 Zero-crossing band on the negative side, in counts/s.
 

@@ -22,12 +22,12 @@ attributes:
   scaling: 1.0
   implemented: final
 overrides: {}
-last_updated: '2026-10-10'
-doc_revision: '2026.11'
+last_updated: '2026-12-18'
+doc_revision: '2026.12'
 ---
 # FIFOPushParP
 
-> **AGM800-EC** — Use **16,000 controller cycles/s (62.5 µs/cycle)** for elapsed-time calculations on this product. The 16,384 Hz time conversions and examples below describe the legacy configuration. Fixed-point scales such as `2^14` remain unchanged. See [AGM800-EC timing and units](../../01-system/03-timing/AGM800-EC-units.md).
+> **AGM800-EC, AGD155-EC, AGD156-EC, AGD101-EC** — Use **16,000 controller cycles/s (62.5 µs/cycle)** for elapsed-time calculations on these products. The 16,384 Hz time conversions and examples below describe 16,384 Hz products. See [Timing and units at 16,000 Hz](../../01-system/03-timing/AGM800-EC-units.md).
 
 Pushes a parabolic segment defined by a position value into the FIFO motion queue.
 
@@ -43,7 +43,7 @@ See [FIFOType](FIFOType.md) for a full description of FIFO motion mode and all r
 
 When the controller reaches this segment, it computes the constant acceleration needed to travel the requested delta over the active [FIFOCycleTime](FIFOCycleTime.md), starting from the current velocity. It then ramps the velocity by that acceleration each control sample, advancing the position reference accordingly, so the delta is reached on the final sample. The evolving velocity and acceleration are reported in [FIFOStatus](FIFOStatus.md) (indexes 4 and 5).
 
-If the delta and cycle time resolve to an acceleration of magnitude below 16 384 counts/s² (one control-sample frequency at the standard 16 384 Hz rate — the smallest acceleration the per-sample velocity step can resolve), the segment faults the motion (motor off, fault 1031). Because the resolved acceleration is not known until the segment runs, this cannot be caught at push time the way [FIFOPushParA](FIFOPushParA.md) is.
+If the delta and cycle time resolve to an acceleration of magnitude below 16 384 counts/s² (one control-sample frequency at the standard 16 384 Hz rate — the smallest acceleration the per-sample velocity step can resolve; 16 000 counts/s² on a 16 000 Hz product), the segment faults the motion (motor off, fault 1031). Because the resolved acceleration is not known until the segment runs, this cannot be caught at push time the way [FIFOPushParA](FIFOPushParA.md) is.
 
 ### Worked example
 

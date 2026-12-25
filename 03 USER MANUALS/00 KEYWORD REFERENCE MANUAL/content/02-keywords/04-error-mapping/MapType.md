@@ -22,12 +22,12 @@ attributes:
   implemented: final
 overrides: {}
 summary: Selects the error-mapping dimension (off, 1D, 2D, or 3D).
-last_updated: '2026-11-21'
-doc_revision: '2026.11'
+last_updated: '2026-12-18'
+doc_revision: '2026.12'
 ---
 # MapType
 
-> **AGM800-EC** — Use **16,000 controller cycles/s (62.5 µs/cycle)** for elapsed-time calculations on this product. The 16,384 Hz time conversions and examples below describe the legacy configuration. Fixed-point scales such as `2^14` remain unchanged. See [AGM800-EC timing and units](../01-system/03-timing/AGM800-EC-units.md).
+> **AGM800-EC, AGD155-EC, AGD156-EC, AGD101-EC** — Use **16,000 controller cycles/s (62.5 µs/cycle)** for elapsed-time calculations on these products. The 16,384 Hz time conversions and examples below describe 16,384 Hz products. See [Timing and units at 16,000 Hz](../01-system/03-timing/AGM800-EC-units.md).
 
 Selects the error-mapping dimension (off, 1D, 2D, or 3D).
 
@@ -54,7 +54,7 @@ Each cycle the controller records `PosBeforeMap` (the decoded main-encoder posit
 
 Writing `MapType` does **not** switch the correction on or off abruptly. The controller keeps a separate internal copy of the active type and a 0..1 ramp counter:
 
-- **Engaging** (write `MapType` 1/2/3 from 0): the internal type is set immediately and the ramp counter starts at 0, climbing toward a full scale of `16384` (one second at the 16 kHz base sampling rate) at a rate set by [MapErrOnStep](MapErrOnStep.md). Until it reaches full scale the correction is scaled by `counter / 16384`, so the correction (and the [MapErrOffset](MapErrOffset.md) component) fades in smoothly with no position step.
+- **Engaging** (write `MapType` 1/2/3 from 0): the internal type is set immediately and the ramp counter starts at 0, climbing toward a full scale equal to the control rate (`16384`, or `16000` on a 16,000 Hz product) at a rate set by [MapErrOnStep](MapErrOnStep.md), so engagement takes `1 / MapErrOnStep` seconds. Until it reaches full scale the correction is scaled by `counter / full scale`, so the correction (and the [MapErrOffset](MapErrOffset.md) component) fades in smoothly with no position step.
 - **Disengaging** (write `MapType` 0): the user value goes to 0 but the internal type stays active and the correction ramps **down**; only when the counter reaches 0 does the internal type revert to off. With [MapErrOnStep](MapErrOnStep.md) = 0 the engage / disengage transition is immediate (one cycle).
 
 This ramp logic is shared by all of `MapType`, [MapErrOnStep](MapErrOnStep.md), [MapErrOffset](MapErrOffset.md), and [MapErrOffRamp](MapErrOffRamp.md). Engaging can also be performed automatically during a homing sequence.

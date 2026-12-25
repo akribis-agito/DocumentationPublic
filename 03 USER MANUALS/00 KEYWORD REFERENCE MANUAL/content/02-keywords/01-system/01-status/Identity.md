@@ -22,7 +22,7 @@ attributes:
   scaling: 1.0
   implemented: final
 overrides: {}
-last_updated: '2026-12-13'
+last_updated: '2026-12-18'
 doc_revision: '2026.12'
 ---
 # Identity
@@ -112,6 +112,8 @@ Additional internal type codes exist for non-standard products; the codes above 
 ### Feature-flag words (indices 25 and 62)
 
 `Identity[25]` and `Identity[62]` are bitfields in which each bit advertises support for a specific firmware capability. Host software tests these bits to decide which features are available, rather than inferring capability from the firmware version number. Word 1 (`Identity[25]`) carries the bulk of the flags — for example learn-commutation, additional CNC segment features, vector motion mode, true-jerk CNC, smooth auto-phase, dynamic (indirect) array indexing, and Halls-only commutation. Word 2 (`Identity[62]`) carries newer flags as word 1 fills up. For example, bit `0x40` of word 2 is set when the firmware supports [push events](../06-push-events/00-overview.md).
+
+Bit `0x400` of `Identity[62]` (word 2) is set when the firmware follows the **continuous-domain convention**. Gains, feedforwards and filters keep their meaning at any control rate, except the few that act per sample, such as MasterFilt and HallOnlyFilt. Every time-based keyword is in physical units (counts, counts/s, counts/s², seconds) or explicitly per sample. The keyword pages of this manual describe firmware that sets this bit; released firmware sets it from v5.3.0-rc8 on. Firmware that does not set it keeps the earlier conventions; on the 16,000 Hz products they are summarised in [Timing and units at 16,000 Hz](../03-timing/AGM800-EC-units.md).
 
 To test a capability, mask the word with the bit for that feature; a non-zero result means the feature is present. Because the bit assignments grow with each release, treat any bit that the running firmware does not set as "not supported".
 

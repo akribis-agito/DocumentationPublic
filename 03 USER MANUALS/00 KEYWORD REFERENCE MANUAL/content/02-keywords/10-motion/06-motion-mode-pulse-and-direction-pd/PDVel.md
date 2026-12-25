@@ -21,34 +21,11 @@ attributes:
   default: 0
   scaling: 1.0
   implemented: final
-overrides:
-  agd155-ec:
-    units: scaling
-    scaling: 1.024
-  agd155-ec-var34:
-    units: scaling
-    scaling: 1.024
-  agd155-ec-var34-3:
-    units: scaling
-    scaling: 1.024
-  agd156-ec:
-    units: scaling
-    scaling: 1.024
-  agd101-ec-34a:
-    units: scaling
-    scaling: 1.024
-  agd101-ec-17a:
-    units: scaling
-    scaling: 1.024
-  agm800-ec:
-    units: scaling
-    scaling: 1.024
-last_updated: '2026-10-10'
-doc_revision: '2026.11'
+overrides: {}
+last_updated: '2026-12-18'
+doc_revision: '2026.12'
 ---
 # PDVel
-
-> **AGM800-EC** — The keyword conversion uses the 16,000 Hz control rate and an internal-to-external factor of `1.024`. Reads divide by this factor; accepted writes multiply by it, with rounding for integer values. Embedded `UsrUnits`, `AuxUsrUnits` and `PDUsrUnits` ratios do not scale this keyword on AGM800-EC. User-unit descriptions below apply to products that use embedded scaling; use the EC conversion described here for AGM800-EC. See [AGM800-EC timing and units](../../01-system/03-timing/AGM800-EC-units.md).
 
 Read-only rate of change of the scaled P/D counter PDPos, in P/D units per second.
 
@@ -62,7 +39,7 @@ Read-only rate of change of the scaled P/D counter PDPos, in P/D units per secon
 
 In direct mode the velocity also feeds direction-dependent decisions (for example limit-switch handling and friction-compensation sign), so `PDVel` reflects the instantaneous P/D command rate.
 
-Numerically, `PDVel` is the per-cycle change in `PDPos` multiplied by the fixed sample rate of **16,384 Hz** (the scaled change is taken over one ~61 us cycle and expressed per second). Because of this, when the incoming pulse rate is low you may see `PDVel` step between discrete values from one cycle to the next — for example, a steady one pulse per cycle (with `PDFact/PDFactDen = 1`) reads as about 16,384 units/s — rather than varying smoothly. The controller carries the fractional part of the scaled change forward between cycles, so over time `PDVel` resolves finer gradations than a single per-cycle step and tracks the true average rate.
+Numerically, `PDVel` is the per-cycle change in `PDPos` multiplied by the control rate: **16,384 Hz** on most products, **16,000 Hz** on AGM800-EC, AGD155-EC, AGD156-EC and AGD101-EC (the scaled change is taken over one cycle of about 61 µs or 62.5 µs and expressed per second). Because of this, when the incoming pulse rate is low you may see `PDVel` step between discrete values from one cycle to the next — for example, a steady one pulse per cycle (with `PDFact/PDFactDen = 1`) reads as about 16,384 units/s, or 16,000 units/s at 16,000 Hz — rather than varying smoothly. The controller carries the fractional part of the scaled change forward between cycles, so over time `PDVel` resolves finer gradations than a single per-cycle step and tracks the true average rate.
 
 Like `PDPos`, `PDVel` is an internal-count value converted to pulse-direction user units when queried over a communication channel — see [PDUsrUnits](PDUsrUnits.md).
 

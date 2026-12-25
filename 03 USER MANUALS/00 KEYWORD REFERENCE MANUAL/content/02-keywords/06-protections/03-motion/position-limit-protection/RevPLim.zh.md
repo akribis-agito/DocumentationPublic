@@ -25,8 +25,12 @@ overrides:
   ci-master:
     data_type: int64
     range:
-    - -2251799813685248
-    - 2251799813685247
+    - -562949953421312
+    - 562949953421311
+  agm800-ec:
+    range:
+    - -576460752303424
+    - 576460752303423
 last_updated: '2026-11-30'
 doc_revision: '2026.11'
 language: zh-CN
@@ -74,7 +78,7 @@ DecelerationSpeed = Decel·T - sqrt(Decel²·T² + 2·Decel·(PosRef - RevPLim))
 
 在 central-i v5 上，限位以 64 位位置存储，将可用行程范围扩展到超过 独立式 v5 及 v4 所用的 32 位范围（参见前置数据中的 `range` 覆盖）。除此之外，制动与钳位逻辑完全相同。
 
-> **公式说明（不对称性）：** 上述反向方向的固件公式不包含正向方向公式（见 [FwdPLim](FwdPLim.md)）中出现的 `·2^k` 位置缩放或末尾的 `·T` 因子。这种不对称性存在于固件本身，并非编辑上的差异。
+> **公式说明：** 上述反向方向的公式与 [FwdPLim](FwdPLim.md) 上的正向公式相对应：固件根据到限位的同一距离（以计数为单位）计算两者。
 
 ### 边界情况
 
@@ -82,7 +86,7 @@ DecelerationSpeed = Decel·T - sqrt(Decel²·T² + 2·Decel·(PosRef - RevPLim))
 - **模式相关性：** 预先制动和停止请求机制适用于间接/规划运动模式。直接流式模式在规划器之外驱动参考——硬钳位仍会将其固定在 `RevPLim`，但不会获得预先减速斜坡。
 - **不引发故障：** 位置限位制动是一次受控减速；它**不会**引发 [ConFlt](../../../07-status-and-faults/ConFlt.md)，也不与 [ProtectMask](../../01-general-protection/ProtectMask.md) 交互。其原因仅出现在 [MotionReason](../../../10-motion/05-motion-status/MotionReason.md) 中。
 - **运动中无法更改：** `RevPLim` 受 `ok_in_motion: false` 门控——运动期间写入会被拒绝。
-- **范围溢出：** v4 关键字范围为 `−2147483648…2147483647`；v5 扩展到 ±2^51（参见前置数据 `central-i.v5` 覆盖）。
+- **范围溢出：** 驱动器上的关键字范围为 `−2147483648…2147483647`。在 Central-i 主站上为 `−562949953421312…562949953421311`（±2^49 计数），在 AGM800-EC 上为 `−576460752303424…576460752303423`：即 64 位参考在该控制频率下所能保存的最大位置。
 
 ## 示例
 

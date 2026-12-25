@@ -22,8 +22,8 @@ attributes:
   scaling: 1.0
   implemented: final
 overrides: {}
-last_updated: '2026-05-29'
-doc_revision: '2026.06'
+last_updated: '2026-12-16'
+doc_revision: '2026.12'
 ---
 # FIFOStatus
 
@@ -44,8 +44,8 @@ The elements report the following:
 | 1 | Playback pointer — the queue index of the entry currently being played back. |
 | 2 | Number of **free** entries in the queue. The queue holds 128 usable entries, so a freshly cleared queue reports 128; each push decrements this and each consumed entry increments it. The queue is **full** when this reaches 0 (further pushes are rejected) and **empty** when it reaches 128. |
 | 3 | Count-down for the active segment — the number of control samples remaining before the current segment ends and the next entry is taken. |
-| 4 | Velocity reference of the segment currently being played. |
-| 5 | Acceleration reference of the segment currently being played (0 for linear segments). |
+| 4 | Velocity reference of the segment currently being played, in counts/s. |
+| 5 | Acceleration reference of the segment currently being played, in counts/s² (0 for linear segments). |
 | 6–8 | Reserved. |
 
 ### Deriving depth, empty and full

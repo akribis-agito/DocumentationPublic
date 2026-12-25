@@ -72,8 +72,8 @@ overrides:
     - 2813.0
     default: 2812.5
     scaling: 3.125
-last_updated: '2026-11-23'
-doc_revision: '2026.11'
+last_updated: '2026-12-13'
+doc_revision: '2026.12'
 language: zh-CN
 ---
 # MaxPWM

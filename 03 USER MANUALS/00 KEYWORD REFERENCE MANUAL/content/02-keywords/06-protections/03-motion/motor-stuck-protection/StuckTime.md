@@ -36,12 +36,12 @@ overrides:
     scaling: 16.0
   agm800-ec:
     scaling: 16.0
-last_updated: '2026-10-10'
-doc_revision: '2026.11'
+last_updated: '2026-12-18'
+doc_revision: '2026.12'
 ---
 # StuckTime
 
-> **AGM800-EC** — This keyword remains in milliseconds. AGM800-EC converts at **16 samples/ms** (62.5 µs per sample), with integer rounding where required. The 16.384 samples/ms calculations below apply to the legacy 16,384 Hz configuration. The default remains 4096 internal samples: **256 ms on AGM800-EC**, versus 250 ms on legacy AGM800. Other product-dependent raw sample limits must be read from the controller metadata. See [AGM800-EC timing and units](../../../01-system/03-timing/AGM800-EC-units.md).
+> **AGM800-EC, AGD155-EC, AGD156-EC, AGD101-EC** — This keyword remains in milliseconds. These products convert at **16 samples/ms** (62.5 µs per sample), with integer rounding where required. The 16.384 samples/ms calculations below apply to 16,384 Hz products. The default remains 4096 internal samples: **256 ms on AGM800-EC**, versus 250 ms on AGM800. Other product-dependent raw sample limits must be read from the controller metadata. See [Timing and units at 16,000 Hz](../../../01-system/03-timing/AGM800-EC-units.md).
 
 Duration the stuck condition must persist before the axis is flagged stuck.
 

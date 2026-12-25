@@ -1,6 +1,6 @@
 # Data recording
 
-> **AGM800-EC** — Use **16,000 controller cycles/s (62.5 µs/cycle)** for elapsed-time calculations on this product. The 16,384 Hz time conversions and examples below describe the legacy configuration. Fixed-point scales such as `2^14` remain unchanged. See [AGM800-EC timing and units](../01-system/03-timing/AGM800-EC-units.md).
+> **AGM800-EC, AGD155-EC, AGD156-EC, AGD101-EC** — Use **16,000 controller cycles/s (62.5 µs/cycle)** for elapsed-time calculations on these products. The 16,384 Hz time conversions and examples below describe 16,384 Hz products. See [Timing and units at 16,000 Hz](../01-system/03-timing/AGM800-EC-units.md).
 
 Data recording lets the user record a time series of any set of parameters. The recorded data are stored within the controller and can be streamed to the PC afterwards.
 

@@ -27,7 +27,7 @@ overrides:
     range:
     - -2251799813685248
     - 2251799813685247
-last_updated: '2026-12-13'
+last_updated: '2026-12-18'
 doc_revision: '2026.12'
 ---
 # PosRef
@@ -44,7 +44,7 @@ Position reference into the position loop, after profiler post-processing.
 
 ### Reference pipeline
 
-The motion profiler produces a raw target each control cycle; that value is then post-processed through several internal stages before it reaches the loop. Each stage is carried internally as a 64-bit fixed-point value scaled by `2^14`, and `PosRef` is reported by shifting the **shaped** reference back down to user units:
+The motion profiler produces a raw target each control cycle; that value is then post-processed through several internal stages before it reaches the loop. Each stage is carried internally as a 64-bit fixed-point value scaled by the control rate (16384, or 16000 on a 16,000 Hz product), and `PosRef` is reported by scaling the **shaped** reference back down to user units:
 
 ```text
 profiler ─► raw reference ─► (offset / moving-average) ─► smoothed reference
@@ -59,7 +59,7 @@ profiler ─► raw reference ─► (offset / moving-average) ─► smoothed r
 
 In AGM800 and AGM800-EC firmware 5.3.0 and later, the final first- and second-order low-pass reference filters retain extra fractional state to correct low-frequency endpoint loss. The reference passed to the existing control and derivative calculations remains in the same fixed-point units; the extra state does not change the absolute position range.
 
-The extra-precision result is first rounded to the nearest internal Q14 step (1/16384 count), with exact halves toward positive infinity. The reported integer position then keeps its existing rounding rule on that Q14 value: nearest integer, with exact halves toward positive infinity (`1.5 → 2`, `-1.5 → -1`). This differs from the virtual encoder's fractional-settling rule. An integer `PosRef` that has stopped changing does not prove all internal fractional state or derived feed-forward terms are constant. Filter settling also remains separate from profiler completion and physical arrival at the target.
+The extra-precision result is first rounded to the nearest step of that fixed-point scale (1/16384 count, or 1/16000 count on a 16,000 Hz product), with exact halves toward positive infinity. The reported integer position then keeps its existing rounding rule on that value: nearest integer, with exact halves toward positive infinity (`1.5 → 2`, `-1.5 → -1`). This differs from the virtual encoder's fractional-settling rule. An integer `PosRef` that has stopped changing does not prove all internal fractional state or derived feed-forward terms are constant. Filter settling also remains separate from profiler completion and physical arrival at the target.
 
 ### Software position-limit clamping
 

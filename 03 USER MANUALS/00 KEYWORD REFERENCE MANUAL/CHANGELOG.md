@@ -13,6 +13,34 @@ which pages changed between two revisions.
 > `doc_revision` tells you how current your copy of the *documentation* is; it
 > says nothing about firmware compatibility.
 
+## 2026.12 — unreleased
+
+Firmware that sets bit `0x400` of `Identity[62]` (word 2), the continuous-domain convention. Released firmware sets it from v5.3.0-rc8 on. The 16,000 Hz products are AGM800-EC and the C28388 drives AGD155-EC, AGD156-EC and AGD101-EC.
+
+### Changed
+
+- **Timing and units at 16,000 Hz** (was "AGM800-EC timing and units"): rewritten for the continuous-domain convention and for every 16,000 Hz product. Velocity, acceleration and jerk keywords are physical, `About` reports ranges and defaults in the keyword's units, and gains mean the same at every control rate except the few filters that act per sample. The conversion table now covers only firmware without the flag.
+- **Identity:** bit `0x400` of `Identity[62]` (word 2) documented; the keyword pages describe firmware that sets it.
+- **16,000 Hz callouts:** they name AGM800-EC, AGD155-EC, AGD156-EC and AGD101-EC, which all run at 16,000 Hz.
+
+- **Velocity, acceleration and jerk keywords:** the AGM800-EC callout is removed. These keywords are in counts and seconds, or in user units, on every product. `UsrUnits`, `AuxUsrUnits` and `PDUsrUnits` apply on the 16,000 Hz products too.
+- **Vel, PDVel, ddPosRef, dddPosRef:** the derivatives are scaled by the control rate, 16,384 or 16,000 samples per second, not by a power of two.
+- **MasterFilt, HallOnlyFilt, EncAbsErrTime:** they count control cycles on every product. At 16,000 Hz the same value is 2.4% longer than on a 16,384 Hz product.
+- **MapErrOnStep, MapType:** at 16,000 Hz the range is 0–16000 and the ramp's full scale is 16000. Engagement takes `1 / MapErrOnStep` seconds on every product.
+- **dPosRefFilt:** the filter is off above half the control rate: 8192 Hz on a 16,384 Hz product, 8000 Hz on a 16,000 Hz product. The range and default are unchanged.
+- **FIFOPushLinV, FIFOPushParA, FIFOStatus:** in counts/s and counts/s². At 16,000 Hz the smallest acceleration is 16000 counts/s².
+- **ECAMGap:** at 16,000 Hz consecutive table entries may differ by up to about 134217 user units.
+- **DualStuckVel:** both velocities are in counts/s.
+- **Keyword facts:** ranges, defaults and scaling refreshed from the firmware.
+- **CIStatus:** error code 17 documented: the remote's FPGA version is too old for the speed `CiLinkSpeed` requests.
+- "Legacy" in the 16,000 Hz callouts now reads "16,384 Hz products", so it is not mistaken for older firmware.
+
+### Fixed
+
+- **RefOffsetStep:** a velocity in counts/s, the same on every product. The total shift is `RefOffsetStep × RefOffsetSamp / control rate` counts. The range is ±163840 on a 16,384 Hz product and ±160000 on a 16,000 Hz product. **RefOffsetSamp** says the same in both languages.
+- **Engineering units, error 338:** `AuxVel` and `PDVel` are subject to the global-versus-embedded units check on every product; the exception for AGM800-EC is gone, as it is in the firmware.
+- **FwdPLim, RevPLim:** the braking formula uses the distance to the limit in counts, the same in both directions; the asymmetry note is removed. The range on a Central-i master is ±2^49 counts, not ±2^51.
+
 ## 2026.11 — 2026-11-01
 
 The firmware 5.3.0 additions since 2026.09, with every page checked against

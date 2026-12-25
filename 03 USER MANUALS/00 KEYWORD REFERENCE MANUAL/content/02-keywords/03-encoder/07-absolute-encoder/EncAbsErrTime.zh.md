@@ -22,11 +22,13 @@ attributes:
   scaling: 1.0
   implemented: final
 overrides: {}
-last_updated: '2026-11-23'
-doc_revision: '2026.11'
+last_updated: '2026-12-13'
+doc_revision: '2026.12'
 language: zh-CN
 ---
 # EncAbsErrTime
+
+> **AGM800-EC、AGD155-EC、AGD156-EC、AGD101-EC** — 该值按 62.5 µs 的控制周期计数，因此允许的时间为 `EncAbsErrTime / 16000` 秒。相同的值比 16,384 Hz 产品长 2.4%。参见 [16,000 Hz 下的时间与单位](../../01-system/03-timing/AGM800-EC-units.zh.md)。
 
 绝对式编码器错误/告警/CRC 状况在轴故障之前允许持续的控制周期数；-1 禁用监控。
 

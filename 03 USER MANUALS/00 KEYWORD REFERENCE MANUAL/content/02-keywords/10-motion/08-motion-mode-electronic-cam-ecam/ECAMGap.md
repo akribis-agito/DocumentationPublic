@@ -22,12 +22,12 @@ attributes:
   scaling: 1.0
   implemented: final
 overrides: {}
-last_updated: '2026-11-30'
-doc_revision: '2026.11'
+last_updated: '2026-12-18'
+doc_revision: '2026.12'
 ---
 # ECAMGap
 
-> **AGM800-EC** — The physical control rate is 16,000 Hz; the cam interpolation retains its `2^14` fixed-point domain. The numeric interpolation limit below is not rescaled merely because the physical clock differs. See [AGM800-EC timing and units](../../01-system/03-timing/AGM800-EC-units.md).
+> **AGM800-EC, AGD155-EC, AGD156-EC, AGD101-EC** — The control rate is 16,000 Hz, so consecutive cam-table entries may differ by up to about `134 217` user units, instead of the limit given below. See [Timing and units at 16,000 Hz](../../01-system/03-timing/AGM800-EC-units.md).
 
 Linear spacing between successive ECAM master values; its sign sets pattern direction.
 
@@ -64,7 +64,7 @@ For a worked example, take `ECAMGap = 1000`, `GenData[i1] = 2000`, `GenData[i1+1
 
 The interpolated follower reference is further clamped to the software position limits every control cycle: if the computed `PosRef` would exceed [FwdPLim](../../06-protections/03-motion/position-limit-protection/FwdPLim.md) it is held at `FwdPLim`, and if it would fall below [RevPLim](../../06-protections/03-motion/position-limit-protection/RevPLim.md) it is held at `RevPLim`. This clamp is applied to the final reference (it is separate from the pre-start / post-end clamps to `GenData[ECAMStart]` / `GenData[ECAMEnd]` described in [ECAMStart](ECAMStart.md) / [ECAMEnd](ECAMEnd.md)), so a cam table whose values reach beyond the position limits will flatten the follower at the limit.
 
-Because the interpolation is computed at full internal precision, consecutive cam-table entries may not differ by more than an internal limit set by the product's sample-frequency. At the standard 16 384 Hz control rate (used on every shipping configuration of v4 and v5) the limit is approximately `131 071` user units; a pattern that violates this is rejected at [Begin](../04-motion-command/Begin.md).
+Because the interpolation is computed at full internal precision, consecutive cam-table entries may not differ by more than an internal limit set by the product's sample-frequency. At a control rate of 16 384 Hz the limit is approximately `131 071` user units, and at 16 000 Hz approximately `134 217`; a pattern that violates this is rejected at [Begin](../04-motion-command/Begin.md).
 
 ### Direction
 

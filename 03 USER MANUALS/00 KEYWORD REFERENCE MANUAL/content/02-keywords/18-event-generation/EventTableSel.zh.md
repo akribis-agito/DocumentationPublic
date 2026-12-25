@@ -24,8 +24,8 @@ attributes:
 overrides:
   ci-master:
     array_size: 65001
-last_updated: '2026-11-01'
-doc_revision: '2026.11'
+last_updated: '2026-12-13'
+doc_revision: '2026.12'
 language: zh-CN
 ---
 # EventTableSel

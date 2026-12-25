@@ -22,8 +22,8 @@ attributes:
   scaling: 1.0
   implemented: final
 overrides: {}
-last_updated: '2026-06-02'
-doc_revision: '2026.06'
+last_updated: '2026-12-16'
+doc_revision: '2026.12'
 ---
 # FIFOPushLinV
 
@@ -31,7 +31,7 @@ Pushes a constant-velocity (linear) segment into the FIFO motion queue.
 
 ## Overview
 
-`FIFOPushLinV` appends a **linear-by-velocity** segment (type 2 in [FIFOType](FIFOType.md)) to the queue. The value is the velocity reference, held constant for the duration of the segment. The segment starts from the previous position reference and advances by a fixed per-sample step equal to that velocity.
+`FIFOPushLinV` appends a **linear-by-velocity** segment (type 2 in [FIFOType](FIFOType.md)) to the queue. The value is the velocity reference in counts/s, held constant for the duration of the segment. The segment starts from the previous position reference and advances by a fixed per-sample step equal to that velocity.
 
 It is one of the `FIFOPush*` functions used to fill the queue before or during motion. The entry is added at the tail. If the queue is full (no free entries), the push is rejected with error 105 and nothing is added.
 

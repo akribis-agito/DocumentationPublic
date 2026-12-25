@@ -21,35 +21,12 @@ attributes:
   default: 0
   scaling: 1.0
   implemented: final
-overrides:
-  agd155-ec:
-    units: scaling
-    scaling: 1.024
-  agd155-ec-var34:
-    units: scaling
-    scaling: 1.024
-  agd155-ec-var34-3:
-    units: scaling
-    scaling: 1.024
-  agd156-ec:
-    units: scaling
-    scaling: 1.024
-  agd101-ec-34a:
-    units: scaling
-    scaling: 1.024
-  agd101-ec-17a:
-    units: scaling
-    scaling: 1.024
-  agm800-ec:
-    units: scaling
-    scaling: 1.024
+overrides: {}
 last_updated: '2026-10-10'
 doc_revision: '2026.11'
 language: zh-CN
 ---
 # PDVel
-
-> **AGM800-EC** — 关键字换算采用 16,000 Hz 控制频率，内部值与外部值之间的比例为 `1.024`。读取时除以此系数；允许的写入操作乘以此系数，整数值需舍入。在 AGM800-EC 上，嵌入式 `UsrUnits`、`AuxUsrUnits` 和 `PDUsrUnits` 比例不缩放此关键字。下文的用户单位说明适用于使用嵌入式缩放的产品；AGM800-EC 应采用此处的 EC 换算。 参见 [AGM800-EC 时间与单位](../../01-system/03-timing/AGM800-EC-units.zh.md)。
 
 只读，经缩放的 P/D 计数器 PDPos 的变化率，单位为 P/D 用户单位每秒。
 
@@ -63,7 +40,7 @@ language: zh-CN
 
 在直接模式下，该速度还会影响与方向相关的决策（例如限位开关处理和摩擦补偿符号），因此 `PDVel` 反映了瞬时 P/D 指令速率。
 
-从数值上看，`PDVel` 是 `PDPos` 的每周期变化量乘以固定采样率 **16,384 Hz**（经缩放的变化量在约 61 us 的一个周期内取得并换算为每秒值）。因此，当输入脉冲频率较低时，`PDVel` 可能会从一个周期到下一个周期在离散值之间跳变——例如，稳定的每周期一个脉冲（`PDFact/PDFactDen = 1`）读数约为 16,384 单位/s——而非平滑变化。控制器会在周期间保留缩放变化量的小数部分，因此随时间推移，`PDVel` 能分辨出比单周期步长更细的精度，并跟踪真实平均速率。
+从数值上看，`PDVel` 是 `PDPos` 的每周期变化量乘以控制频率：大多数产品为 **16,384 Hz**，AGM800-EC、AGD155-EC、AGD156-EC 和 AGD101-EC 为 **16,000 Hz**（经缩放的变化量在约 61 µs 或 62.5 µs 的一个周期内取得并换算为每秒值）。因此，当输入脉冲频率较低时，`PDVel` 可能会从一个周期到下一个周期在离散值之间跳变——例如，稳定的每周期一个脉冲（`PDFact/PDFactDen = 1`）读数约为 16,384 单位/s（16,000 Hz 下为 16,000 单位/s）——而非平滑变化。控制器会在周期间保留缩放变化量的小数部分，因此随时间推移，`PDVel` 能分辨出比单周期步长更细的精度，并跟踪真实平均速率。
 
 与 `PDPos` 类似，`PDVel` 是一个内部计数值，通过通信通道查询时会转换为脉冲方向用户单位——参见 [PDUsrUnits](PDUsrUnits.md)。
 

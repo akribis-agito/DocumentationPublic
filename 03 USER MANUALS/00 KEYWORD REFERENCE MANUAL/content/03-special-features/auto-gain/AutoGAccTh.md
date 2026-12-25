@@ -34,10 +34,7 @@ attributes:
   default: 100000
   scaling: 1.0
   implemented: final
-overrides:
-  agm800-ec:
-    units: scaling
-    scaling: 1.048576
+overrides: {}
 last_updated: '2026-05-25'
 doc_revision: '2026.06'
 ---

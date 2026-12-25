@@ -22,13 +22,13 @@ attributes:
   scaling: 1.0
   implemented: final
 overrides: {}
-last_updated: '2026-11-23'
-doc_revision: '2026.11'
+last_updated: '2026-12-13'
+doc_revision: '2026.12'
 language: zh-CN
 ---
 # CalcIden
 
-> **AGM800-EC** — 此产品的经过时间应按 **16,000 个控制周期/s（每周期 62.5 µs）** 计算。下文的 16,384 Hz 时间换算和示例描述传统配置。`2^14` 等定点比例保持不变。 参见 [AGM800-EC 时间与单位](../01-system/03-timing/AGM800-EC-units.zh.md)。
+> **AGM800-EC、AGD155-EC、AGD156-EC、AGD101-EC** — 这些产品的经过时间应按 **16,000 个控制周期/s（每周期 62.5 µs）** 计算。下文的 16,384 Hz 时间换算和示例描述 16,384 Hz 产品。 参见 [16,000 Hz 下的时间与单位](../01-system/03-timing/AGM800-EC-units.zh.md)。
 
 用于计算正弦扫频辨识中输入/输出正弦关系的指令。
 

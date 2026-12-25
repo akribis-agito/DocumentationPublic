@@ -51,8 +51,8 @@ overrides:
     array_size: 9
   agd101-ec-17a:
     array_size: 9
-last_updated: '2026-11-30'
-doc_revision: '2026.11'
+last_updated: '2026-12-13'
+doc_revision: '2026.12'
 language: zh-CN
 ---
 # DOutSelect

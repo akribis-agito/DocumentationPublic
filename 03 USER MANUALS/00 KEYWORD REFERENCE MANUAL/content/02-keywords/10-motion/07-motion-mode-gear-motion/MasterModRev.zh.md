@@ -24,8 +24,8 @@ attributes:
 overrides:
   ci-master:
     data_type: int64
-last_updated: '2026-11-23'
-doc_revision: '2026.11'
+last_updated: '2026-12-13'
+doc_revision: '2026.12'
 language: zh-CN
 ---
 # MasterModRev

@@ -22,10 +22,12 @@ attributes:
   scaling: 1.0
   implemented: final
 overrides: {}
-last_updated: '2026-05-29'
-doc_revision: '2026.06'
+last_updated: '2026-12-18'
+doc_revision: '2026.12'
 ---
 # HallOnlyFilt
+
+> **AGM800-EC, AGD155-EC, AGD156-EC, AGD101-EC** — The filter runs once per control cycle of 62.5 µs. The same value gives a 2.4% longer time constant than on a 16,384 Hz product. See [Timing and units at 16,000 Hz](../01-system/03-timing/AGM800-EC-units.md).
 
 Digital filter applied to the Hall-sensor-based commutation angle in Hall-only commutation mode.
 
