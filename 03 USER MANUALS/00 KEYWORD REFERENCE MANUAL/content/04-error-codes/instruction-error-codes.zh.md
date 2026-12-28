@@ -351,6 +351,8 @@
 | 341 | **保留**：龙门模式开启时不允许此操作 |
 | 342 | 前馈滤波器超出了滤波器定义范围 |
 | 343 | 已跳过 MessageToController 请求：该方案的 DrawMsg 邮箱仍有上一个请求未处理 |
+| 344 | 批量消息在一条命令的中途结束；该命令及其后的所有内容均未执行 |
+| 345 | 远程单元的硬件信息（ID EEPROM）未写入或无效，不允许使能电机。请联系Agito客服 |
 | 346 | UPMRptCalc没有已记录的运动。请先在UPMRptOn = 1时运行一次运动，再调用UPMRptCalc |
 | 380 | 总行程不能为零 |
 | 381 | 总行程与预巡航行程必须方向一致 |
@@ -394,7 +396,7 @@
 | 419 | **保留** |
 | 420 | **保留** |
 | 421 | **保留** |
-| 422 | MotorOn refused: the SIN/COS encoder setup failed its check (ConFlt 1003 main, 1026 aux). SinCosSetup[21] or AuxSinCosSet[21] names the entry to correct _（中文待翻译）_ |
+| 422 | MotorOn 被拒绝：SIN/COS 编码器设置未通过检查（ConFlt 1003 为主编码器，1026 为辅助编码器）。需要更正的条目由 SinCosSetup[21] 或 AuxSinCosSet[21] 指出 |
 | 800 | 在其中一个SparkOn[x]打开的情况下，参数赋值或函数调用无效 |
 
 <!-- END generated error-code table -->

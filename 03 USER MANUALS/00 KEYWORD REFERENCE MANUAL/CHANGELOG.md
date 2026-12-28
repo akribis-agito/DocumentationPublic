@@ -32,7 +32,9 @@ Firmware that sets bit `0x400` of `Identity[62]` (word 2), the continuous-domain
 - **ECAMGap:** at 16,000 Hz consecutive table entries may differ by up to about 134217 user units.
 - **DualStuckVel:** both velocities are in counts/s.
 - **Keyword facts:** ranges, defaults and scaling refreshed from the firmware.
-- **CIStatus:** error code 17 documented: the remote's FPGA version is too old for the speed `CiLinkSpeed` requests.
+- **CiLinkSpeed, CIConnect, CIAutoConnect:** a port connects at 20 Mbps where the FPGAs of the master and the remote both support it. The pages say what happens where one does not, and how the port returns to 10 Mbps.
+- **AllStat, Identity:** bit 10 returns nine values, ending in `EncStatReg` and `Force`, on firmware that sets bit `0x2000` of `Identity[62]` (word 2).
+- **CIStatus:** `[7]` is the speed the port runs at, 10 or 20 Mbps. Error code 17 documented: the remote does not support the 20 Mbps that `CiLinkSpeed` requests. Codes 6, 15 and 16 say when a 20 Mbps request sets them.
 - "Legacy" in the 16,000 Hz callouts now reads "16,384 Hz products", so it is not mistaken for older firmware.
 
 ### Fixed

@@ -351,6 +351,8 @@ The following is the list of instruction error codes and their descriptions.
 | 341 | **RESERVED**: Not allowed when Gantry is on |
 | 342 | Out of range filter definitions at feedforward filter |
 | 343 | MessageToController request skipped: the scheme's DrawMsg mailbox still holds the previous request |
+| 344 | Bulk message ended in the middle of a command; that command and anything after it were not executed |
+| 345 | The remote unit's hardware info (ID EEPROM) is not programmed or is invalid; motor on is not allowed. Contact Agito support |
 | 346 | UPMRptCalc has no recorded motion. Run a motion with UPMRptOn = 1 before calling UPMRptCalc |
 | 380 | Total stroke cannot be zero |
 | 381 | Total and pre-cruise stroke must be in the same direction |

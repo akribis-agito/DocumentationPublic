@@ -32,7 +32,7 @@ language: zh-CN
 
 ## 概述
 
-`CIStatus` 是一个只读的轴相关数组（7 个可用元素，索引 1–7），报告所选轴上 Central-i 端口的实时状态：其连接状态、各通道的错误计数器、最后错误的时间和错误码，以及端口频率。它实时更新。若需跨所有端口的单值汇总，请使用 [CIGlobalStat](CIGlobalStat.md)；若需所连接设备的标识，请使用 [CIIdentity](CIIdentity.md)。
+`CIStatus` 是一个只读的轴相关数组（7 个可用元素，索引 1–7），报告所选轴上 Central-i 端口的实时状态：其连接状态、各通道的错误计数器、最后错误的时间和错误码，以及链路速率。它实时更新。若需跨所有端口的单值汇总，请使用 [CIGlobalStat](CIGlobalStat.md)；若需所连接设备的标识，请使用 [CIIdentity](CIIdentity.md)。
 
 ## 元素映射
 
@@ -44,7 +44,7 @@ language: zh-CN
 | [4] | 同步错误计数 | 同步消息（每周期）错误的数量（码 1–4） |
 | [5] | 最后错误时间 | 最后一次错误的时间（自上电起的秒数，参见 [Time](../03-timing/Time.md)） |
 | [6] | 最后错误码 | 最后一次错误的错误码——见下方错误码表 |
-| [7] | 端口频率 | Central-i 通道比特率，单位 MHz（默认 `10`） |
+| [7] | 链路速率 | 端口的运行速率，单位 Mbps：`10` 或 `20`（参见 [CiLinkSpeed](CiLinkSpeed.md)）。尚未识别到远程单元时为 `0` |
 
 ### 连接状态 — `CIStatus[1]`
 
@@ -66,7 +66,7 @@ language: zh-CN
 | 3 | 同步消息未发送 |
 | 4 | 同步错误超时 |
 | 5 | 离线消息错误 |
-| 6 | 意外的 Central-i 引擎版本。启动时，若自动连接端口的 [CiLinkSpeed](CiLinkSpeed.md) 请求了本固件不支持的速率，也会记录此代码 |
+| 6 | 意外的 Central-i 引擎版本。启动时，若自动连接端口的 [CiLinkSpeed](CiLinkSpeed.md) 为 20 而主站不支持 20 Mbps，也会记录此代码 |
 | 7 | 不支持的设备类型（请联系 Agito） |
 | 8 | 离线消息超时 |
 | 9 | 设备与 [CIDeviceType](CIDeviceType.md) 中声明的不一致 |
@@ -75,9 +75,9 @@ language: zh-CN
 | 12 | 从 E² 读取的设备与 FPGA 不一致（请联系 Agito） |
 | 13 | 驱动器要求 `AmpType` = built-in PWM |
 | 14 | 适配器要求 `AmpType` = linear-remote |
-| 15 | 连接序列期间远程时序写入未收到有效应答（未应答，或在当前主站 FPGA 上应答的 CRC 错误） |
-| 16 | 连接序列期间远程时序写入的应答被报告为错误 |
-| 17 | 远程单元的 FPGA 版本低于 5.0.0，不支持 [CiLinkSpeed](CiLinkSpeed.md) 请求的高于 10 Mbps 的速率。请改为请求 10 Mbps，或联系 Agito 更新远程单元。5.0.0 或更高版本可通过此项检查，但主站与远程单元还必须共同支持该速率。仅支持 10 Mbps 的固件会先拒绝该速率请求，不会进行此项检查 |
+| 15 | 连接序列期间远程时序写入未收到有效应答（未应答，或在当前主站 FPGA 上应答的 CRC 错误）。切换到 20 Mbps 的过程中远程单元未应答时，也会记录此代码 |
+| 16 | 连接序列期间远程时序写入的应答被报告为错误。切换到 20 Mbps 因未应答以外的原因失败时，也会记录此代码 |
+| 17 | [CiLinkSpeed](CiLinkSpeed.md) 为 20，但远程单元的 FPGA 不支持 20 Mbps。请将 `CiLinkSpeed` 设为 10，或联系 Agito 更新远程单元 |
 
 ### 何种情况会置入故障状态
 
@@ -109,4 +109,4 @@ ACIStatus[4]                   ; count of synchronous-message errors
 - [CIIdentity](CIIdentity.md) — 所连接设备的标识
 - [CIConnect](CIConnect.md) / [CIDisconnect](CIDisconnect.md) — 驱动状态机
 - [CIDeviceType](CIDeviceType.md) — 期望设备（错误码 9）
-- [CiLinkSpeed](CiLinkSpeed.md) — 请求的速率（启动时的错误码 6，以及错误码 17）
+- [CiLinkSpeed](CiLinkSpeed.md) — 请求的速率（启动时的错误码 6，以及错误码 15 至 17）

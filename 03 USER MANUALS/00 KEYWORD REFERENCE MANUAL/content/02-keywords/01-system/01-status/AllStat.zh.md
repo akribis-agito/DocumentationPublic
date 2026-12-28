@@ -83,9 +83,13 @@ AAMotion API 调用 `AllStat` 函数，在一次往返中读取多个轴的多�
 | 7 (0x080) | Lock & events | LockEn, LockCntr, LockVal, EventOn, EventCntr, EventNextPos, EventSelect |
 | 8 (0x100) | User parameters | UserParam[1]–[5] |
 | 9 (0x200) | Added extras | DInPortHigh, BoardTemp |
-| 10 (0x400, 1024) | 力与重复状态 | `MotionSamples[4]`, `ForceSamples[1]`, `ForceSamples[2]`, `ForceSamples[3]`, `ForceSamples[4]`, `ForceInTStat`, `RptCounter`, `EncStatReg` |
+| 10 (0x400, 1024) | 力与重复状态 | `MotionSamples[4]`, `ForceSamples[1]`, `ForceSamples[2]`, `ForceSamples[3]`, `ForceSamples[4]`, `ForceInTStat`, `RptCounter`, `EncStatReg`, `Force` |
 
-在支持组 10 的固件上，直接向固件发送 `AllStat` 查询时，每个选中的轴均按表中顺序返回这八个值。较早的固件会忽略 bit 10。如果解码器仅支持组 0–9，请将 bit 10 保持为 0，尤其是在读取多个轴时，因为额外的值会改变下一个轴的数据起始位置。
+固件位 10（`0x400`）对应 PCSuite 从 1 开始编号的第 11 组。当控制器的 [`Identity[62]`](Identity.zh.md) 位 13（`0x2000`）置位时，每个选中的轴按上表返回九个值。选择此组前，请检查所连接控制器的能力位。
+
+在此布局中，`Force` 表示与直接读取该关键字相同的力值。CAN 使用 IEEE 754 binary32 编码该值，以太网和 RS-232 使用 IEEE 754 binary64。上位机先解码，再执行上位机侧的用户单位换算（如适用）。
+
+支持位 10 但未置位该 `Identity[62]` 位的固件返回八个值。末项为 `EncStatReg` 或 `Force`，取决于固件版本，而回复本身无法区分。对于此类控制器，请将位 10 保持为 0，并分别读取所需的状态关键字。
 
 每个固件版本中，各组的属性列表是固定的。组内容可能在固件版本之间变化（[Identity](Identity.md) 特性标志字会通告其中一些变化），因此该块只应针对生成它的固件版本进行解析。
 

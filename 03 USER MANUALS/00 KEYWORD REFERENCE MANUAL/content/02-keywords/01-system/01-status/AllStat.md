@@ -40,8 +40,8 @@ overrides:
     array_size: 2
   agd101-ec-17a:
     array_size: 2
-last_updated: '2026-06-02'
-doc_revision: '2026.06'
+last_updated: '2026-12-26'
+doc_revision: '2026.12'
 ---
 # AllStat
 
@@ -82,9 +82,13 @@ The number of values returned therefore depends on the requested axes and groups
 | 7 (0x080) | Lock & events | LockEn, LockCntr, LockVal, EventOn, EventCntr, EventNextPos, EventSelect |
 | 8 (0x100) | User parameters | UserParam[1]–[5] |
 | 9 (0x200) | Added extras | DInPortHigh, BoardTemp |
-| 10 (0x400, 1024) | Force and repeat status | `MotionSamples[4]`, `ForceSamples[1]`, `ForceSamples[2]`, `ForceSamples[3]`, `ForceSamples[4]`, `ForceInTStat`, `RptCounter`, `EncStatReg` |
+| 10 (0x400, 1024) | Force and repeat status | `MotionSamples[4]`, `ForceSamples[1]`, `ForceSamples[2]`, `ForceSamples[3]`, `ForceSamples[4]`, `ForceInTStat`, `RptCounter`, `EncStatReg`, `Force` |
 
-On firmware that supports group 10, a raw `AllStat` query returns these eight values in the listed order for each selected axis. Older firmware ignores bit 10. Keep bit 10 clear if your decoder supports only groups 0–9, especially when reading multiple axes, because the extra values shift the start of the next axis's data.
+Firmware bit 10 (`0x400`) is Group 11 in PCSuite's one-based numbering. A controller with [`Identity[62]`](Identity.md) bit 13 (`0x2000`) set returns the nine values above for each selected axis. Check the capability on the connected controller before selecting this group.
+
+In this layout, `Force` represents the same force value as a direct keyword read. CAN carries that cell as IEEE 754 binary32. Ethernet and RS-232 carry it as IEEE 754 binary64. The host decodes the cell before applying any host-side user-unit conversion.
+
+Firmware that supports bit 10 but does not set this `Identity[62]` bit returns eight values. The last one is `EncStatReg` or `Force`, depending on the firmware build, and the reply does not show which. On such a controller, keep bit 10 clear and read the status keywords individually.
 
 The exact property list of each group is fixed for a given firmware version. Group contents may change between firmware releases (the [Identity](Identity.md) feature-flag words advertise some of these changes), so the block should only be parsed against the firmware version that produced it.
 

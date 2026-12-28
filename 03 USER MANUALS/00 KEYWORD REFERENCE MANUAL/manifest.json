@@ -1,7 +1,7 @@
 {
   "manual": "Keyword Reference Manual",
   "version": "2026.12",
-  "generated": "2026-12-23",
+  "generated": "2026-12-28",
   "document_count": 1001,
   "documents": [
     {
@@ -72,13 +72,13 @@
     {
       "path": "02-keywords/01-system/01-status/AllStat.md",
       "keyword": "AllStat",
-      "last_updated": "2026-06-02",
-      "doc_revision": "2026.06",
-      "sha256": "51faa3667b61598a0060d344c6f5f2b486d6c3e7b26683430d82fdb9c7bedef6",
+      "last_updated": "2026-12-26",
+      "doc_revision": "2026.12",
+      "sha256": "32e18a717cf69c246d12d94740e05f63c779b8a679dcbecb1a7c397c73dc7f0e",
       "variants": {
         "zh-CN": {
           "path": "02-keywords/01-system/01-status/AllStat.zh.md",
-          "sha256": "b48a6566c29bc051a63b4c9262d3e9f244e281863e5eb52ceec2b751d446469f"
+          "sha256": "c8d8392389e1c08204a81b9922db82d0595b287a78a9d966e56fc8c0f8c58bc8"
         }
       }
     },
@@ -111,13 +111,13 @@
     {
       "path": "02-keywords/01-system/01-status/Identity.md",
       "keyword": "Identity",
-      "last_updated": "2026-12-18",
+      "last_updated": "2026-12-20",
       "doc_revision": "2026.12",
-      "sha256": "c1b9647346a210b07c0ce99cee58be9586202867ea111e74bc5ec730bc759015",
+      "sha256": "3d03ac316cb0aa77ab863a1999c17d9562578882d25ed148872dbc7385a07f52",
       "variants": {
         "zh-CN": {
           "path": "02-keywords/01-system/01-status/Identity.zh.md",
-          "sha256": "a02c43e0bd1513b422a1b07c2913122a9ed35ab719db54ebd5a2f84b5a53ffb9"
+          "sha256": "a87028f00a381aae341879de21e4a4db87efb3c378415c3fd6005039a241d1cc"
         }
       }
     },
@@ -605,26 +605,26 @@
     {
       "path": "02-keywords/01-system/05-central-i/CIAutoConnect.md",
       "keyword": "CIAutoConnect",
-      "last_updated": "2026-12-11",
+      "last_updated": "2026-12-24",
       "doc_revision": "2026.12",
-      "sha256": "1fb11e9defa12f4dcef8facb329e5c215110e95212eb0065934ee9b2568f0769",
+      "sha256": "ba5012bf77dc1949ddfc86e32588db597f57a669795b9c74b43e24d7412e0354",
       "variants": {
         "zh-CN": {
           "path": "02-keywords/01-system/05-central-i/CIAutoConnect.zh.md",
-          "sha256": "90594b86fb442d816b606c9353654e3f2a1c7cb4c08bd7278d3a39572322fac6"
+          "sha256": "4b7f512735f04467a7abca491b76bd48dc85d25f80ccb290b022be0a1478543d"
         }
       }
     },
     {
       "path": "02-keywords/01-system/05-central-i/CIConnect.md",
       "keyword": "CIConnect",
-      "last_updated": "2026-12-11",
+      "last_updated": "2026-12-24",
       "doc_revision": "2026.12",
-      "sha256": "fb4e22e7a84d70ffefd015023e4525f4084d1ff209b3c4708783f6abe0f53dc3",
+      "sha256": "113e4876f9985ddbe82dd9847fef7538cbb5338db50021a67c31191637412909",
       "variants": {
         "zh-CN": {
           "path": "02-keywords/01-system/05-central-i/CIConnect.zh.md",
-          "sha256": "545287cd96a8565703b9a8edda51dc251e271722f203ca41544a0cf4494eff40"
+          "sha256": "a1df54869267c7e3396699e17184aa090a0dcabf94d437eebbbc551f46f1cdba"
         }
       }
     },
@@ -735,13 +735,13 @@
     {
       "path": "02-keywords/01-system/05-central-i/CIStatus.md",
       "keyword": "CIStatus",
-      "last_updated": "2026-12-23",
+      "last_updated": "2026-12-24",
       "doc_revision": "2026.12",
-      "sha256": "8220a614bcd75006acc7645d9342f00c39d6a285e1cd171546c0e74a73565ec7",
+      "sha256": "900d26ab91c15e2fd7bb53dbe284b57a27643b6d37e188576fd648bf2aaa035c",
       "variants": {
         "zh-CN": {
           "path": "02-keywords/01-system/05-central-i/CIStatus.zh.md",
-          "sha256": "353424a02ad836b78d00a70375dc961e68f7e7a4018dbabd5dd5504623a8978c"
+          "sha256": "b2c0d221903ea1eb16eb9745ee4dfe9e39c59b07dbaf7b84786006a9820ac6e5"
         }
       }
     },
@@ -761,13 +761,13 @@
     {
       "path": "02-keywords/01-system/05-central-i/CiLinkSpeed.md",
       "keyword": "CiLinkSpeed",
-      "last_updated": "2026-12-11",
+      "last_updated": "2026-12-24",
       "doc_revision": "2026.12",
-      "sha256": "5cd2c41e0765bf257b8b0685a07f5284651de3ca40859738b87c0917352a1874",
+      "sha256": "f193ecfdf544674e2f85acb0c2036e57317c7fddefcedeefd1fc0fafcbd7fa8f",
       "variants": {
         "zh-CN": {
           "path": "02-keywords/01-system/05-central-i/CiLinkSpeed.zh.md",
-          "sha256": "e726a29131048fca266f5839885f54e3b2f2d63fa538ac672a498699ce49eab4"
+          "sha256": "54c9812de6d5c917f56ba2bc5597a525424bbc37e9403e6f04f1bc0463f248d9"
         }
       }
     },
@@ -12903,13 +12903,13 @@
     {
       "path": "04-error-codes/instruction-error-codes.md",
       "keyword": "instruction-error-codes",
-      "last_updated": "2026-12-16",
+      "last_updated": "2026-12-17",
       "doc_revision": "2026.12",
-      "sha256": "7f76005fd4205028389d0d59117e703047085d2643e0d301fa312c817cbb56d1",
+      "sha256": "80bccadca6a2a31814c905bf538876db949ef198b6332ddf825b16e304ccc7e9",
       "variants": {
         "zh-CN": {
           "path": "04-error-codes/instruction-error-codes.zh.md",
-          "sha256": "bd13e87bc42e71fdf79044c77e73eb1c76ebd5471685ff9cad8daaab2545d2b7"
+          "sha256": "a868f47f11a3f74bc2b9edea7f30d4f41a301e7089b3cf10851c4fd8faf03762"
         }
       }
     },

@@ -22,7 +22,7 @@ attributes:
   scaling: 1.0
   implemented: final
 overrides: {}
-last_updated: '2026-12-23'
+last_updated: '2026-12-24'
 doc_revision: '2026.12'
 ---
 # CIStatus
@@ -31,7 +31,7 @@ Per-axis array reporting the live Central-i port state, error counters, and last
 
 ## Overview
 
-`CIStatus` is a read-only, axis-related array (7 usable elements, indices 1–7) that reports the live state of the Central-i port on the selected axis: its connection state, per-channel error counters, the time and code of the last error, and the port frequency. It is updated in real time. For a one-value summary across all ports use [CIGlobalStat](CIGlobalStat.md); for the connected device's identity use [CIIdentity](CIIdentity.md).
+`CIStatus` is a read-only, axis-related array (7 usable elements, indices 1–7) that reports the live state of the Central-i port on the selected axis: its connection state, per-channel error counters, the time and code of the last error, and the link speed. It is updated in real time. For a one-value summary across all ports use [CIGlobalStat](CIGlobalStat.md); for the connected device's identity use [CIIdentity](CIIdentity.md).
 
 ## Element map
 
@@ -43,7 +43,7 @@ Per-axis array reporting the live Central-i port state, error counters, and last
 | [4] | Sync error count | Number of synchronous-message (per-cycle) errors (codes 1–4) |
 | [5] | Last error time | Time of the last error (seconds since power-on, cf. [Time](../03-timing/Time.md)) |
 | [6] | Last error code | Code of the last error — see the error-code table below |
-| [7] | Port frequency | Central-i channel bit-rate in MHz (default `10`) |
+| [7] | Link speed | Speed the port runs at, in Mbps: `10` or `20` (see [CiLinkSpeed](CiLinkSpeed.md)). `0` until a remote has been identified |
 
 ### Connection state — `CIStatus[1]`
 
@@ -65,7 +65,7 @@ Per-axis array reporting the live Central-i port state, error counters, and last
 | 3 | Synchronous message not sent |
 | 4 | Synchronous error timeout |
 | 5 | Offline message error |
-| 6 | Unexpected Central-i engine version. Also recorded at start-up when an auto-connect port's [CiLinkSpeed](CiLinkSpeed.md) requests a speed this firmware does not support |
+| 6 | Unexpected Central-i engine version. Also recorded at start-up when an auto-connect port's [CiLinkSpeed](CiLinkSpeed.md) is 20 and the master does not support 20 Mbps |
 | 7 | Device type not supported (contact Agito) |
 | 8 | Offline message timeout |
 | 9 | Device differs from the one declared in [CIDeviceType](CIDeviceType.md) |
@@ -74,9 +74,9 @@ Per-axis array reporting the live Central-i port state, error counters, and last
 | 12 | Device read from E² differs from FPGA (contact Agito) |
 | 13 | Amplifier requires `AmpType` = built-in PWM |
 | 14 | Adapter requires `AmpType` = linear-remote |
-| 15 | No valid reply to a remote timing write during the connection sequence (unanswered, or, on the current master FPGA, a reply with a bad CRC) |
-| 16 | A remote timing write's reply was reported in error during the connection sequence |
-| 17 | The remote's FPGA version is older than 5.0.0, too old for a [CiLinkSpeed](CiLinkSpeed.md) above 10 Mbps. Request 10 Mbps, or contact Agito about updating the remote. Version 5.0.0 or later passes this check, but the master and the remote must also support the speed together. Firmware that supports only 10 Mbps refuses the speed request before it reaches this check |
+| 15 | No valid reply to a remote timing write during the connection sequence (unanswered, or, on the current master FPGA, a reply with a bad CRC). Also recorded when the remote does not reply during the change to 20 Mbps |
+| 16 | A remote timing write's reply was reported in error during the connection sequence. Also recorded when the change to 20 Mbps fails for a reason other than a missing reply |
+| 17 | [CiLinkSpeed](CiLinkSpeed.md) is 20 and the remote's FPGA does not support 20 Mbps. Set `CiLinkSpeed` to 10, or contact Agito about updating the remote |
 
 ### What sets the fault state
 
@@ -108,4 +108,4 @@ ACIStatus[4]                   ; count of synchronous-message errors
 - [CIIdentity](CIIdentity.md) — connected device identity
 - [CIConnect](CIConnect.md) / [CIDisconnect](CIDisconnect.md) — drive the state machine
 - [CIDeviceType](CIDeviceType.md) — expected device (error code 9)
-- [CiLinkSpeed](CiLinkSpeed.md) — requested speed (error code 6 at start-up, error code 17)
+- [CiLinkSpeed](CiLinkSpeed.md) — requested speed (error code 6 at start-up, error codes 15 to 17)

@@ -22,7 +22,7 @@ attributes:
   scaling: 1.0
   implemented: final
 overrides: {}
-last_updated: '2026-12-11'
+last_updated: '2026-12-24'
 doc_revision: '2026.12'
 ---
 # CIConnect
@@ -45,13 +45,13 @@ When a port reaches the connected state the firmware re-applies any per-device s
 
 The sequence is:
 
-1. **Reset** — the master pulses the remote reset, enables the link, sets the default channel bit-rate and the offline mailbox sizes, and clears stale mailbox status. `CIStatus[1]` becomes `1` (in process) and the port's connected bit in [CIGlobalStat](CIGlobalStat.md) is cleared.
+1. **Reset** — the master pulses the remote reset, enables the link at 10 Mbps, sets the offline mailbox sizes, and clears stale mailbox status. `CIStatus[1]` becomes `1` (in process) and the port's connected bit in [CIGlobalStat](CIGlobalStat.md) is cleared.
 2. **Get device** — the master queries the remote's Central-i engine version, product type/sub-type, and application/FPGA version through offline (mailbox) messages, filling [CIIdentity](CIIdentity.md).
 3. **Verify** — the engine version and device type are checked against [CIDeviceType](CIDeviceType.md). A mismatch, an unsupported engine version, or an `AmpType` that does not match the device class stops the sequence with an error (see the error-code table in [CIStatus](CIStatus.md)).
-4. **Configure** — link timing from [CILinkConfig](CILinkConfig.md) is written to the port and the synchronous mailbox is set up for cyclic exchange.
+4. **Configure** — link timing from [CILinkConfig](CILinkConfig.md) is written to the port and the synchronous mailbox is set up for cyclic exchange. If [CiLinkSpeed](CiLinkSpeed.md) is 20, the master and the remote then change to 20 Mbps.
 5. **Sync** — the link enters synchronised operation: `CIStatus[1]` becomes `3` (connected) and per-cycle data is exchanged.
 
-`CIConnect` rejects the request up front (returning an error, without changing state) when the port is already connected, when this firmware does not support the speed that [CiLinkSpeed](CiLinkSpeed.md) requests, when an amplifier device type is requested on a port that cannot drive a motor, or when the configured [CIDeviceType](CIDeviceType.md) class is incompatible with the axis's `AmpType`.
+`CIConnect` rejects the request up front (returning an error, without changing state) when the port is already connected, when [CiLinkSpeed](CiLinkSpeed.md) is 20 and the master does not support 20 Mbps, when an amplifier device type is requested on a port that cannot drive a motor, or when the configured [CIDeviceType](CIDeviceType.md) class is incompatible with the axis's `AmpType`.
 
 A simulation device type (see [CIDeviceType](CIDeviceType.md)) with a supported speed request skips the physical sequence: the port is marked connected immediately, [CIIdentity](CIIdentity.md) is filled with default channel counts so tools show a plausible interface, and the port's connected bit is set in [CIGlobalStat](CIGlobalStat.md).
 
@@ -84,14 +84,14 @@ ACIIdentity[5]       ; digital input count reported by the remote
 ACIGlobalStat        ; the port's connected bit is now set in the system-wide summary
 ```
 
-Common failures: `CIStatus[6] = 9` means the remote does not match `CIDeviceType`; `11`/`13`/`14` mean the remote needs a specific `AmpType`; `6` flags an unsupported Central-i engine version. For an automatic version of this sequence at power-up, set [CIAutoConnect](CIAutoConnect.md).
+Common failures: `CIStatus[6] = 9` means the remote does not match `CIDeviceType`; `11`/`13`/`14` mean the remote needs a specific `AmpType`; `6` flags an unsupported Central-i engine version; `17` means the remote does not support the 20 Mbps that `CiLinkSpeed` requests. For an automatic version of this sequence at power-up, set [CIAutoConnect](CIAutoConnect.md).
 
 ## Edge cases
 
 - **Motor on / in motion.** Rejected — `CIConnect` cannot be issued while the motor is enabled or moving. Stop the axis and disable the motor first.
 - **Already connected.** Rejected up front (command error `158`, no state change) — disconnect with [CIDisconnect](CIDisconnect.md) before reconnecting.
 - **Faulty FPGA.** If the controller has flagged a faulty internal FPGA, `CIConnect` is rejected up front before any of the other checks, returning error `244` ("A faulty FPGA has been detected") with no change to the state machine or [CIStatus](CIStatus.md).
-- **Unsupported speed request.** If [CiLinkSpeed](CiLinkSpeed.md) requests a speed this firmware does not support, `CIConnect` is rejected up front with error `237` ("This functionality is not yet supported by this FW version"), with no change to the state machine or [CIStatus](CIStatus.md). Set `CiLinkSpeed` to 10 and connect again.
+- **20 Mbps not supported.** If [CiLinkSpeed](CiLinkSpeed.md) is 20 and the master does not support 20 Mbps, `CIConnect` is rejected up front with error `237` ("This functionality is not yet supported by this FW version"), with no change to the state machine or [CIStatus](CIStatus.md). If the remote does not support it, the port goes to fault with `CIStatus[6] = 17`. In both cases, set `CiLinkSpeed` to 10 and connect again. A port in fault needs [CIDisconnect](CIDisconnect.md) first.
 - **Power-up.** When [CIAutoConnect](CIAutoConnect.md) is set for a port the firmware runs this same sequence during start-up, driving the state machine in a tight loop because interrupts are not yet active. The host can poll [CIStatus](CIStatus.md) afterwards.
 - **Standalone product.** Central-i is the master-side feature; on a standalone controller there are no Central-i ports to connect, so the keyword has no effect there.
 - **Simulation device type.** With [CIDeviceType](CIDeviceType.md) set to a simulation class and the requested speed supported, the physical reset/get-device/configure phases are skipped: the port is marked connected immediately, [CIIdentity](CIIdentity.md) is filled with default channel counts, and the port's connected bit is set in [CIGlobalStat](CIGlobalStat.md). The [CIGlobalStat](CIGlobalStat.md) simulation (high) bit is not set by connect; that bit is governed by [MotorType](../../02-motor-and-amplifier/MotorType.md) = simulation.
