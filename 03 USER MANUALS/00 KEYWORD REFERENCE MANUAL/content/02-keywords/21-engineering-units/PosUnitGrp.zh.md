@@ -10,7 +10,7 @@ attributes:
   scope: non-axis
   flash: false
   type: array
-  array_size: 41
+  array_size: 40
   data_type: int32
   ok_in_motion: true
   ok_motor_on: true
@@ -59,30 +59,30 @@ language: zh-CN
 | 13 | SetPosition |
 | 14 | PosBeforeMap |
 | 15 | AccShapeDist |
-| 16 | RefOffsetStep |
-| 17 | SchedulePos |
-| 18 | InTargetTol |
-| 19 | PosPosTh |
-| 20 | CurrPosErrTh |
-| 21 | SpeedChgPos |
-| 22 | Targets |
-| 23 | MaxPosErrOL |
-| 24 | EncAbsVal |
-| 25 | CurrPosTh |
-| 26 | ModeSwitchPos |
-| 27 | BuffPos |
-| 28 | ForcePosErrTh |
-| 29 | SpringPLow |
-| 30 | SpringPHigh |
-| 31 | RetractTarget |
-| 32 | GantryFdbk |
-| 33 | GantryOffset |
-| 34 | FIFOPosTrgt |
-| 35 | FIFOPosPosOf |
-| 36 | DualEncSwapOn |
-| 37 | DualEncRange |
-| 38 | SpringTableGp |
-| 39 | CompTbleGap |
+| 16 | SchedulePos |
+| 17 | InTargetTol |
+| 18 | PosPosTh |
+| 19 | CurrPosErrTh |
+| 20 | SpeedChgPos |
+| 21 | Targets |
+| 22 | MaxPosErrOL |
+| 23 | EncAbsVal |
+| 24 | CurrPosTh |
+| 25 | ModeSwitchPos |
+| 26 | BuffPos |
+| 27 | ForcePosErrTh |
+| 28 | SpringPLow |
+| 29 | SpringPHigh |
+| 30 | RetractTarget |
+| 31 | GantryFdbk |
+| 32 | GantryOffset |
+| 33 | FIFOPosTrgt |
+| 34 | FIFOPosPosOf |
+| 35 | DualEncSwapOn |
+| 36 | DualEncRange |
+| 37 | SpringTableGp |
+| 38 | CompTbleGap |
+| 39 | CompTbleInit |
 
 最高可用索引比数组大小少一。
 

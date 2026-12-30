@@ -38,6 +38,7 @@ Error `338` applies only when the accessed keyword uses embedded `UsrUnits`, `Au
 | Keyword | Summary |
 |---|---|
 | [UserUnitsEn](UserUnitsEn.md) | Master enable for the global engineering-units feature on an axis. |
+| [UserTimeUnit](UserTimeUnit.md) | Time unit in which host software shows velocity, acceleration and jerk for an axis. |
 | [PosUnitGrp](PosUnitGrp.md) | Lists the keywords in the position unit group. |
 | [PosUnitFct](PosUnitFct.md) | Scale factor between internal position units and the selected engineering unit. |
 | [PosUnitUnt](PosUnitUnt.md) | Display label for the position engineering unit. |

@@ -25,7 +25,7 @@ Below are the keywords related to motion kinematics.
 | 15 | [SpeedChgNew](SpeedChgNew.md) | New speed applied at the trigger. |
 | 16 | [SpeedChgDir](SpeedChgDir.md) | Direction in which the trigger is active. |
 | 17 | [RefOffsetSamp](RefOffsetSamp.md) | Number of servo samples over which a reference offset is ramped in. |
-| 18 | [RefOffsetStep](RefOffsetStep.md) | Per-sample magnitude of the reference offset. |
+| 18 | [RefOffsetStep](RefOffsetStep.md) | Velocity added to the position reference during a reference offset correction. |
 | 19 | [SetPosition](SetPosition.md) | Redefines the axis position without moving the motor. |
 | 20 | [ZeroPosErr](ZeroPosErr.md) | Zeroes the position error by snapping the reference to the feedback. |
 

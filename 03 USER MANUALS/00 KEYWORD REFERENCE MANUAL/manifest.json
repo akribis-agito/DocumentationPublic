@@ -1,8 +1,8 @@
 {
   "manual": "Keyword Reference Manual",
   "version": "2026.12",
-  "generated": "2026-12-28",
-  "document_count": 1001,
+  "generated": "2026-12-29",
+  "document_count": 1002,
   "documents": [
     {
       "path": "01-keyword-usage-and-syntax/complex-can-code.md",
@@ -1320,13 +1320,13 @@
     {
       "path": "02-keywords/03-encoder/01-general-settings/UsrUnits-AuxUsrUnits.md",
       "keyword": "UsrUnits-AuxUsrUnits",
-      "last_updated": "2026-12-16",
+      "last_updated": "2026-12-29",
       "doc_revision": "2026.12",
-      "sha256": "217cb50fcbb32c49e03d52f710c7368ad95b7252f0174ee2d4cd1e7f076a0ed1",
+      "sha256": "05f9f32f9af741c4e39d27259c60a8488b7b2d76f407d2bde437dd9bee067fe6",
       "variants": {
         "zh-CN": {
           "path": "02-keywords/03-encoder/01-general-settings/UsrUnits-AuxUsrUnits.zh.md",
-          "sha256": "aab19effc9fa2aa0f687a1123d9c662d9d4a70963c1a0d569f78b18198b69bc4"
+          "sha256": "ece4700ed95480c13a181394973d8affc71f14cf903b99e444eb3a8909ba2c9f"
         }
       }
     },
@@ -5168,13 +5168,13 @@
     {
       "path": "02-keywords/10-motion/03-kinematics-configuration/00-overview.md",
       "keyword": "00-overview",
-      "last_updated": "2026-05-28",
-      "doc_revision": "2026.06",
-      "sha256": "d2cd90aa4b74e5990eaf3c0e9d3dd120a9887915331860db13ebdeab27a62f3d",
+      "last_updated": "2026-12-29",
+      "doc_revision": "2026.12",
+      "sha256": "c099b1af74dbc494347668cc7ae0c6f0d6d5ffe9a58f759e95701dd445d5f2b0",
       "variants": {
         "zh-CN": {
           "path": "02-keywords/10-motion/03-kinematics-configuration/00-overview.zh.md",
-          "sha256": "44a7c9e0959e1513c10a823579ca452a3367c038e6de08770c529b8d3214530a"
+          "sha256": "44ea724f9f334d4624a8f3785f0925ccc06d49048271e975980ac81fce722a7d"
         }
       }
     },
@@ -5766,13 +5766,13 @@
     {
       "path": "02-keywords/10-motion/06-motion-mode-pulse-and-direction-pd/PDPos.md",
       "keyword": "PDPos",
-      "last_updated": "2026-12-18",
+      "last_updated": "2026-12-29",
       "doc_revision": "2026.12",
-      "sha256": "2e9721c664be40c7b1dae94d6a3617c0cbe787a1f57b54fe97a7c9407c7a4882",
+      "sha256": "9e5a1116da517bf0abd6e2f42ab9d3b9fcf954e4a15f0be6ff5161af5ca81376",
       "variants": {
         "zh-CN": {
           "path": "02-keywords/10-motion/06-motion-mode-pulse-and-direction-pd/PDPos.zh.md",
-          "sha256": "d4e1691f0eb516153ee0980c7508f2580ee64e823432bc6f1bd8facb368ffc1f"
+          "sha256": "e502d72baeb8114451c78efeba961ef2451a448ef97c7c63d3634b00b65cc828"
         }
       }
     },
@@ -5805,26 +5805,26 @@
     {
       "path": "02-keywords/10-motion/06-motion-mode-pulse-and-direction-pd/PDUsrUnits.md",
       "keyword": "PDUsrUnits",
-      "last_updated": "2026-12-16",
+      "last_updated": "2026-12-29",
       "doc_revision": "2026.12",
-      "sha256": "0fb6a46c57db3dd57cdd49349771052977509e3f3d907f674cd8f1cea084bf3b",
+      "sha256": "b18fee5091c966e42f2fd1a83405d9b356f058e62aba89b878d2f7afd7e9c81d",
       "variants": {
         "zh-CN": {
           "path": "02-keywords/10-motion/06-motion-mode-pulse-and-direction-pd/PDUsrUnits.zh.md",
-          "sha256": "7c51e9bd8c5c7c2a0d772f8bb96cb3ff34c1e60f8d9e2384902c552c4cdad958"
+          "sha256": "b1ec6c3c01580c2b2fb2ef5b171982a4a2f7f6a9fb7601c6989d2280df96a31b"
         }
       }
     },
     {
       "path": "02-keywords/10-motion/06-motion-mode-pulse-and-direction-pd/PDVel.md",
       "keyword": "PDVel",
-      "last_updated": "2026-12-18",
+      "last_updated": "2026-12-29",
       "doc_revision": "2026.12",
-      "sha256": "a1046caf586ba9263fb8af27d53704a97083f5edea571a7d8aa1b9d51bc5536c",
+      "sha256": "f0d6b52dc8420f6da4e3f2f64e690e74e0acd293b928fdc852262a38dc91b7bf",
       "variants": {
         "zh-CN": {
           "path": "02-keywords/10-motion/06-motion-mode-pulse-and-direction-pd/PDVel.zh.md",
-          "sha256": "9f5c441d2bf86748d805cfda9d0d8d741f8d3ff3328d3897c760b7ae80f3b194"
+          "sha256": "7b6308307c0474187053379c7dedfdf6dcf04bca98d49d2480d55a14ac6751e4"
         }
       }
     },
@@ -11343,13 +11343,13 @@
     {
       "path": "02-keywords/21-engineering-units/00-overview.md",
       "keyword": "00-overview",
-      "last_updated": "2026-12-18",
+      "last_updated": "2026-12-29",
       "doc_revision": "2026.12",
-      "sha256": "a1e4e68789846d0ae4e16a60f5c435bf4d3b2200f44b07c40dab96110c17b13e",
+      "sha256": "4669271afe1706e293d554597230f232bd8d1afa98d86de241de215bdc61ccae",
       "variants": {
         "zh-CN": {
           "path": "02-keywords/21-engineering-units/00-overview.zh.md",
-          "sha256": "1332109e6f21569c5b83ca336ec2400ce3225e50b91c202c4ada2e60e6ffffd4"
+          "sha256": "c9f169a208abd87d4d155522b3f47cfbf75c915a7aa85b9f8e8238333bab9674"
         }
       }
     },
@@ -11525,13 +11525,13 @@
     {
       "path": "02-keywords/21-engineering-units/PosUnitGrp.md",
       "keyword": "PosUnitGrp",
-      "last_updated": "2026-11-29",
-      "doc_revision": "2026.11",
-      "sha256": "52c103e77fa90fe9706440be1194ad1709f0a07acd5da193d55a2c24f80943c4",
+      "last_updated": "2026-12-29",
+      "doc_revision": "2026.12",
+      "sha256": "15a228c966ffb417fda2b84218cd180dc9d0cfded27b192935ebe4b1bffc6b97",
       "variants": {
         "zh-CN": {
           "path": "02-keywords/21-engineering-units/PosUnitGrp.zh.md",
-          "sha256": "46c470df9407ad734f92346b468c2078bfced08ced570ad7da0f9cb610a2921d"
+          "sha256": "b9a542e6680ed52209c86692d906ce8e6d44df9e53268340cf1db178c234255b"
         }
       }
     },
@@ -11558,6 +11558,19 @@
         "zh-CN": {
           "path": "02-keywords/21-engineering-units/UserAxis.zh.md",
           "sha256": "003154de0fffadcca63073611e44b9711c940ebf8c396ea55da9f72cccbb10f9"
+        }
+      }
+    },
+    {
+      "path": "02-keywords/21-engineering-units/UserTimeUnit.md",
+      "keyword": "UserTimeUnit",
+      "last_updated": "2026-12-29",
+      "doc_revision": "2026.12",
+      "sha256": "415c22a5920ca635db97b927c6410cff6abaedad7169203b5b63a67b175c79d1",
+      "variants": {
+        "zh-CN": {
+          "path": "02-keywords/21-engineering-units/UserTimeUnit.zh.md",
+          "sha256": "29498e2988ac485d3410f6ed17be376eb44b033eb0bacb946b9969ae514c7c88"
         }
       }
     },
@@ -11668,13 +11681,13 @@
     {
       "path": "02-keywords/21-engineering-units/VelUnitGrp.md",
       "keyword": "VelUnitGrp",
-      "last_updated": "2026-11-29",
-      "doc_revision": "2026.11",
-      "sha256": "225b6d37bf32e49e09220d15a289301e85e6670388928bd02917dba5185a9f9e",
+      "last_updated": "2026-12-29",
+      "doc_revision": "2026.12",
+      "sha256": "750d4a4d22edff5ee52018c825358b74fd858a236a94692ce749905168d7d081",
       "variants": {
         "zh-CN": {
           "path": "02-keywords/21-engineering-units/VelUnitGrp.zh.md",
-          "sha256": "1d49a509d19b1e9a81740eab20a9e48711993da1beb9aee70d8988e281ca97de"
+          "sha256": "70af0d59c6223aaeac8788891a88ba976c82e0824bdf34ed5ecacc36aecdab21"
         }
       }
     },

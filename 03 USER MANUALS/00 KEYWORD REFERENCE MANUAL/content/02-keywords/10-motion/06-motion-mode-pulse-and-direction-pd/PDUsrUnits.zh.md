@@ -32,7 +32,7 @@ language: zh-CN
 
 ## 概述
 
-`PDUsrUnits` 对内部脉冲方向变量 [PDPos](PDPos.md) 和 [PDVel](PDVel.md) 进行缩放，在通过通信通道查询这些状态时，将控制器内部计数转换为用户单位。它与反馈侧的 [UsrUnits](../../03-encoder/01-general-settings/UsrUnits-AuxUsrUnits.md) 类似，但仅适用于 P/D 状态组。该参数仅影响报告值，不影响内部控制计算。默认值 `65536` 表示每用户单位对应一个计数。
+`PDUsrUnits` 对内部脉冲方向变量 [PDPos](PDPos.md) 和 [PDVel](PDVel.md) 进行缩放，在上位机或用户程序读取这些状态时，将控制器内部计数转换为用户单位。它与反馈侧的 [UsrUnits](../../03-encoder/01-general-settings/UsrUnits-AuxUsrUnits.md) 类似，但仅适用于 P/D 状态组。该参数仅影响报告值，不影响内部控制计算。默认值 `65536` 表示每用户单位对应一个计数。
 
 ## 工作原理
 
@@ -43,6 +43,8 @@ $$
 $$
 
 默认值 `65536` 对应因子 1（值直接以计数显示）。只有 `PDPos` 和 `PDVel` 属于 P/D 用户单位组，因此此缩放不影响其他关键字。
+
+用户程序读取 `PDPos` 或 `PDVel` 时，得到的缩放值会直接舍去小数部分，而不是四舍五入；通过指针读取时，得到的是存储的计数值。参见 [UsrUnits](../../03-encoder/01-general-settings/UsrUnits-AuxUsrUnits.md)。
 
 若要表示"*N* 个内部计数 = 1 用户单位"，请设置 `PDUsrUnits = N × 65536`。
 

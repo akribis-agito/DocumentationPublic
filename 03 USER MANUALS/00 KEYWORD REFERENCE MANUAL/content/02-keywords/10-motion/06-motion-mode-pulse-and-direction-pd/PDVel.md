@@ -22,7 +22,7 @@ attributes:
   scaling: 1.0
   implemented: final
 overrides: {}
-last_updated: '2026-12-18'
+last_updated: '2026-12-29'
 doc_revision: '2026.12'
 ---
 # PDVel
@@ -41,7 +41,7 @@ In direct mode the velocity also feeds direction-dependent decisions (for exampl
 
 Numerically, `PDVel` is the per-cycle change in `PDPos` multiplied by the control rate: **16,384 Hz** on most products, **16,000 Hz** on AGM800-EC, AGD155-EC, AGD156-EC and AGD101-EC (the scaled change is taken over one cycle of about 61 µs or 62.5 µs and expressed per second). Because of this, when the incoming pulse rate is low you may see `PDVel` step between discrete values from one cycle to the next — for example, a steady one pulse per cycle (with `PDFact/PDFactDen = 1`) reads as about 16,384 units/s, or 16,000 units/s at 16,000 Hz — rather than varying smoothly. The controller carries the fractional part of the scaled change forward between cycles, so over time `PDVel` resolves finer gradations than a single per-cycle step and tracks the true average rate.
 
-Like `PDPos`, `PDVel` is an internal-count value converted to pulse-direction user units when queried over a communication channel — see [PDUsrUnits](PDUsrUnits.md).
+Like `PDPos`, `PDVel` is an internal-count value converted to pulse-direction user units when a host or a user program reads it — see [PDUsrUnits](PDUsrUnits.md).
 
 ## Examples
 

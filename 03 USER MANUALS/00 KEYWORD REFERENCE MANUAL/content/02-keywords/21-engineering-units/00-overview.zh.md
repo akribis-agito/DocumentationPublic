@@ -38,6 +38,7 @@
 | 关键字 | 说明 |
 |---|---|
 | [UserUnitsEn](UserUnitsEn.md) | 某轴上全局工程单位功能的主使能。 |
+| [UserTimeUnit](UserTimeUnit.md) | 上位机软件显示某轴速度、加速度和加加速度时使用的时间单位。 |
 | [PosUnitGrp](PosUnitGrp.md) | 列出位置单位组中的关键字。 |
 | [PosUnitFct](PosUnitFct.md) | 内部位置单位与所选工程单位之间的缩放因子。 |
 | [PosUnitUnt](PosUnitUnt.md) | 位置工程单位的显示标签。 |

@@ -20,6 +20,8 @@ Firmware that sets bit `0x400` of `Identity[62]` (word 2), the continuous-domain
 ### Changed
 
 - **Timing and units at 16,000 Hz** (was "AGM800-EC timing and units"): rewritten for the continuous-domain convention and for every 16,000 Hz product. Velocity, acceleration and jerk keywords are physical, `About` reports ranges and defaults in the keyword's units, and gains mean the same at every control rate except the few filters that act per sample. The conversion table now covers only firmware without the flag.
+- **UserTimeUnit:** new page. It stores, per axis, whether host software shows velocity, acceleration and jerk per second, per millisecond or per sample.
+- **PosUnitGrp, VelUnitGrp:** `RefOffsetStep` is a velocity and moves from the position group to the velocity group, so the entries after it in `PosUnitGrp` move up by one. `CompTbleInit` was missing from the position list. Earlier firmware lists `RefOffsetStep` at `PosUnitGrp[16]`: read the group from the controller.
 - **Identity:** bit `0x400` of `Identity[62]` (word 2) documented; the keyword pages describe firmware that sets it.
 - **16,000 Hz callouts:** they name AGM800-EC, AGD155-EC, AGD156-EC and AGD101-EC, which all run at 16,000 Hz.
 
@@ -41,6 +43,7 @@ Firmware that sets bit `0x400` of `Identity[62]` (word 2), the continuous-domain
 
 - **RefOffsetStep:** a velocity in counts/s, the same on every product. The total shift is `RefOffsetStep × RefOffsetSamp / control rate` counts. The range is ±163840 on a 16,384 Hz product and ±160000 on a 16,000 Hz product. **RefOffsetSamp** says the same in both languages.
 - **Engineering units, error 338:** `AuxVel` and `PDVel` are subject to the global-versus-embedded units check on every product; the exception for AGM800-EC is gone, as it is in the firmware.
+- **UsrUnits, AuxUsrUnits, PDUsrUnits:** the ratio also applies when a user program reads or writes a keyword. A program's read of an integer keyword cuts off the fraction, where the host's read rounds, and a read through a pointer returns the stored counts. **PDPos, PDVel** say the same about reads.
 - **FwdPLim, RevPLim:** the braking formula uses the distance to the limit in counts, the same in both directions; the asymmetry note is removed. The range on a Central-i master is ±2^49 counts, not ±2^51.
 
 ## 2026.11 — 2026-11-01

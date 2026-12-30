@@ -25,7 +25,7 @@
 | 15 | [SpeedChgNew](SpeedChgNew.md) | 在触发点应用的新速度。 |
 | 16 | [SpeedChgDir](SpeedChgDir.md) | 触发生效的方向。 |
 | 17 | [RefOffsetSamp](RefOffsetSamp.md) | 参考偏置接入所历经的伺服采样数。 |
-| 18 | [RefOffsetStep](RefOffsetStep.md) | 参考偏置的逐采样幅值。 |
+| 18 | [RefOffsetStep](RefOffsetStep.md) | 参考偏置修正期间叠加到位置参考的速度。 |
 | 19 | [SetPosition](SetPosition.md) | 在不移动电机的情况下重新定义轴位置。 |
 | 20 | [ZeroPosErr](ZeroPosErr.md) | 通过将参考对齐到反馈来将位置误差清零。 |
 

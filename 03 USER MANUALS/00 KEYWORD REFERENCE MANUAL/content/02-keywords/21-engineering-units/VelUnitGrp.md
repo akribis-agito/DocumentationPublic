@@ -10,7 +10,7 @@ attributes:
   scope: non-axis
   flash: false
   type: array
-  array_size: 17
+  array_size: 18
   data_type: int32
   ok_in_motion: true
   ok_motor_on: true
@@ -22,8 +22,8 @@ attributes:
   scaling: 1.0
   implemented: final
 overrides: {}
-last_updated: '2026-11-29'
-doc_revision: '2026.11'
+last_updated: '2026-12-29'
+doc_revision: '2026.12'
 ---
 # VelUnitGrp
 
@@ -59,6 +59,7 @@ The velocity group contains the following keywords:
 | 14 | RetractSpeed |
 | 15 | FIFOPosVelOf |
 | 16 | StuckVel |
+| 17 | RefOffsetStep |
 
 The highest usable index is one less than the array size.
 

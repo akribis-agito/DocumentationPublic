@@ -22,7 +22,7 @@ attributes:
   scaling: 1.0
   implemented: final
 overrides: {}
-last_updated: '2026-12-16'
+last_updated: '2026-12-29'
 doc_revision: '2026.12'
 ---
 # PDUsrUnits
@@ -31,7 +31,7 @@ Counts-per-user-unit scale for converting PDPos and PDVel to user units on query
 
 ## Overview
 
-`PDUsrUnits` scales the internal pulse-and-direction variables [PDPos](PDPos.md) and [PDVel](PDVel.md) from the controller's internal counts to user units when these statuses are queried over a communication channel. It parallels the feedback-side [UsrUnits](../../03-encoder/01-general-settings/UsrUnits-AuxUsrUnits.md) but applies only to the P/D status group. It affects the reported value only, not the internal control computation. The default `65536` is a scale of one count per user unit.
+`PDUsrUnits` scales the internal pulse-and-direction variables [PDPos](PDPos.md) and [PDVel](PDVel.md) from the controller's internal counts to user units when a host or a user program reads these statuses. It parallels the feedback-side [UsrUnits](../../03-encoder/01-general-settings/UsrUnits-AuxUsrUnits.md) but applies only to the P/D status group. It affects the reported value only, not the internal control computation. The default `65536` is a scale of one count per user unit.
 
 ## How it works
 
@@ -42,6 +42,8 @@ $$
 $$
 
 The default `65536` means a factor of 1 (values shown directly in counts). Only `PDPos` and `PDVel` belong to the P/D user-units group, so this scaling does not affect any other keyword.
+
+A user program that reads `PDPos` or `PDVel` gets the scaled value with its fraction cut off, not rounded, and a read through a pointer returns the stored counts; see [UsrUnits](../../03-encoder/01-general-settings/UsrUnits-AuxUsrUnits.md).
 
 To express "*N* internal counts = 1 user unit", set `PDUsrUnits = N × 65536`.
 

@@ -10,7 +10,7 @@ attributes:
   scope: non-axis
   flash: false
   type: array
-  array_size: 17
+  array_size: 18
   data_type: int32
   ok_in_motion: true
   ok_motor_on: true
@@ -60,6 +60,7 @@ language: zh-CN
 | 14 | RetractSpeed |
 | 15 | FIFOPosVelOf |
 | 16 | StuckVel |
+| 17 | RefOffsetStep |
 
 最高可用索引比数组大小小 1。
 

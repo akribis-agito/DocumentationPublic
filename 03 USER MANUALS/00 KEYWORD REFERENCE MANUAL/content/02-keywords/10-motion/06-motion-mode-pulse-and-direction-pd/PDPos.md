@@ -22,7 +22,7 @@ attributes:
   scaling: 1.0
   implemented: final
 overrides: {}
-last_updated: '2026-12-18'
+last_updated: '2026-12-29'
 doc_revision: '2026.12'
 ---
 # PDPos
@@ -74,7 +74,7 @@ If [ModRev](../../03-encoder/04-modulo-mode/ModRev.md) ≠ 0, when the feedback 
 
 ### Reading in user units
 
-When queried over a communication channel, `PDPos` is converted from internal counts to pulse-direction user units by [PDUsrUnits](PDUsrUnits.md). This scaling affects the reported value only, not the internal computation.
+When a host or a user program reads it, `PDPos` is converted from internal counts to pulse-direction user units by [PDUsrUnits](PDUsrUnits.md). This scaling affects the reported value only, not the internal computation.
 
 ## Examples
 

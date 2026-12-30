@@ -75,7 +75,7 @@ language: zh-CN
 
 ### 以用户单位读取
 
-通过通信通道查询时，`PDPos` 由 [PDUsrUnits](PDUsrUnits.md) 将内部计数转换为脉冲方向用户单位。该缩放仅影响报告值，不影响内部计算。
+上位机或用户程序读取时，`PDPos` 由 [PDUsrUnits](PDUsrUnits.md) 将内部计数转换为脉冲方向用户单位。该缩放仅影响报告值，不影响内部计算。
 
 ## 示例
 
