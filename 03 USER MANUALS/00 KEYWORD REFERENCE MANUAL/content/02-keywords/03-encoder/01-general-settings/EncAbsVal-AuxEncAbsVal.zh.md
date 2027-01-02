@@ -1,7 +1,7 @@
 ---
 summary: 经位掩码和方向处理后的绝对式编码器原始值。
-last_updated: '2026-11-24'
-doc_revision: '2026.11'
+last_updated: '2026-12-16'
+doc_revision: '2026.12'
 language: zh-CN
 ---
 # EncAbsVal/AuxEncAbsVal
@@ -17,7 +17,7 @@ language: zh-CN
 对于编码器接口提供的绝对字，固件执行以下处理：
 
 1. 右移 [EncAbsMB](EncAbsMB-AuxEncAbsMB.md) 位以丢弃未使用的低位。
-2. 若 [EncDir](EncDir-AuxEncDir.md) 为反向，则在一整圈范围内镜像：`Reading = ReadingCycle − Reading`，其中 `ReadingCycle = 2^(EncAbsBits − EncAbsMB)`。
+2. 若 [EncDir](EncDir-AuxEncDir.md) 为反向，则在一整圈范围内镜像：`Reading = ReadingCycle − Reading`，其中 `ReadingCycle = 2^(EncAbsBits − EncAbsMB)`；若 `EncAbsBits ≥ 32`，则为 0。
 3. 将结果存入 `EncAbsVal`。
 
 因此 `EncAbsVal` 是掩码、方向修正后的读数——正是固件随后用 [EncAbsOff](EncAbsOff-AuxEncAbsOff.md) 偏置并在上电时累积到位置中的值（参见 [EncAbsOff](EncAbsOff-AuxEncAbsOff.md) 和 [Pos](../../10-motion/01-kinematics-status/Pos.md)）。公开它是为了让应用程序能读取实时绝对字并做出决策（例如计算使选定物理点读数为零所需的偏置）。对 `EncAbsVal` 的写入会被拒绝——它是只读的。
@@ -46,6 +46,7 @@ AAuxEncAbsVal           ; read the processed auxiliary absolute value
 
 - **电机失能。** 只要编码器接口处于活动状态，绝对读数就会运行；处理无需使能电机，但这并不保证每周期都有新采集的编码器样本。
 - **上电初始化。** 在上电后的固定时段内，固件根据 `EncAbsVal + EncAbsOff` 初始化累积位置。独立控制器使用共享倒计时；Central-i 使用逐轴倒计时，并在端口配置期间重新置位。此倒计时并不检查首次样本是否有效；之后状态清零也不能验证初始化期间使用的值。例外：在 AGM800 和 AGM800-EC 上，活动的标准 AMP 主 Tamagawa 反馈在 [EncAbsErrTime](../07-absolute-encoder/EncAbsErrTime.md) `>= 0` 时不在倒计时期间初始化，而是保持先前位置；倒计时结束后，只有本控制周期新通过 Central-i CRC1 检查、且质量位全部清零的回复，才将位置设为绝对读数加 `EncAbsOff`。
+- **32 位字。** `EncAbsVal` 是有符号 32 位值。当 `EncAbsBits = 32` 且 `EncAbsMB = 0` 时，从 2^31 计数起读为负数。在含无符号字修复的 AGM800 和 AGM800-EC 固件上，上电位置使用无符号字，因此在该范围内为 `EncAbsVal + 2^32 + EncAbsOff`（[EncDir](EncDir-AuxEncDir.md) 为正常方向时）。参见 [EncAbsBits](EncAbsBits-AuxEncAbsBits.md)。
 - **启动读数。** 不要根据固定次数的主机读取或非零值判断反馈已就绪。链路和编码器启动期间，读数可能不可用或仍为保留值；本关键字不提供样本年龄或初始化有效性确认。
 - **编码器类型。** 对绝对式编码器（`EncType=3`、`6`、`8`）和模拟位置反馈（`EncType=7`，其模拟读数经过同一方向处理代码路径）有意义。对增量式/SIN-COS 类型不产生该值。
 - **Central-i 断连。** 断开的端口不会提供新接受的传输字。保留反馈修复不为非活动端口增加位置保持或初始化保证；仅凭本关键字无法确认反馈可用。

@@ -1,6 +1,6 @@
 ---
 summary: Raw absolute encoder value after bit-masking and direction handling.
-last_updated: '2026-12-13'
+last_updated: '2026-12-16'
 doc_revision: '2026.12'
 ---
 # EncAbsVal/AuxEncAbsVal
@@ -16,7 +16,7 @@ Read-only absolute encoder reading after bit-masking and direction handling.
 For an absolute word supplied by the encoder interface, the firmware:
 
 1. Right-shifts it by [EncAbsMB](EncAbsMB-AuxEncAbsMB.md) to drop the unused low bits.
-2. If [EncDir](EncDir-AuxEncDir.md) is reversed, mirrors it within one full turn: `Reading = ReadingCycle − Reading`, where `ReadingCycle = 2^(EncAbsBits − EncAbsMB)`.
+2. If [EncDir](EncDir-AuxEncDir.md) is reversed, mirrors it within one full turn: `Reading = ReadingCycle − Reading`, where `ReadingCycle = 2^(EncAbsBits − EncAbsMB)`, or 0 if `EncAbsBits ≥ 32`.
 3. Stores the result in `EncAbsVal`.
 
 So `EncAbsVal` is the masked, direction-corrected reading — exactly the value the firmware then offsets by [EncAbsOff](EncAbsOff-AuxEncAbsOff.md) and accumulates into the position at power-up (see [EncAbsOff](EncAbsOff-AuxEncAbsOff.md) and [Pos](../../10-motion/01-kinematics-status/Pos.md)). It is exposed so that an application can read the live absolute word and take decisions (such as computing the offset needed to make a chosen physical point read zero). Writing to `EncAbsVal` is rejected — it is read-only.
@@ -45,6 +45,7 @@ AAuxEncAbsVal           ; read the processed auxiliary absolute value
 
 - **Motor off.** The absolute reading runs whenever the encoder interface is active; processing does not require the motor to be enabled. This does not guarantee a fresh encoder sample on each cycle.
 - **Power-up seed.** For a fixed period after power-up the firmware seeds the accumulated position from `EncAbsVal + EncAbsOff`. The standalone controller uses a shared countdown; Central-i uses a per-axis countdown re-armed during port configuration. The countdown is not a qualified-first-sample check; a later clear status does not validate the value used during initialization. Exception: on AGM800 and AGM800-EC, active standard AMP main Tamagawa feedback with [EncAbsErrTime](../07-absolute-encoder/EncAbsErrTime.md) `>= 0` is not seeded during the countdown and keeps its preceding position; only after the countdown does a reply that passed the Central-i CRC1 check in the current control cycle with clear quality bits set the position to the absolute reading plus `EncAbsOff`.
+- **32-bit words.** `EncAbsVal` is a signed 32-bit value. With `EncAbsBits = 32` and `EncAbsMB = 0` it reads negative from 2^31 counts. On AGM800 and AGM800-EC firmware with the unsigned-word fix, the power-up position uses the unsigned word, so there it is `EncAbsVal + 2^32 + EncAbsOff` (with [EncDir](EncDir-AuxEncDir.md) normal). See [EncAbsBits](EncAbsBits-AuxEncAbsBits.md).
 - **Startup reading.** Do not infer readiness from a fixed number of host reads or from a nonzero value. Link and encoder startup can leave an unavailable or retained reading; this keyword does not expose sample age or qualified initialization.
 - **Encoder type.** Meaningful for absolute encoders (`EncType=3`, `6`, `8`) and for analog position feedback (`EncType=7`, where the analog reading is run through the same direction-handling code path). For incremental/SIN-COS types the value is not produced.
 - **Central-i disconnect.** A disconnected port supplies no new accepted transport word. The retained-feedback repair does not add a position-hold or initialization guarantee for inactive ports; this keyword alone does not establish usable feedback.
